@@ -2,9 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import Confetti from "react-confetti";
 import { useMedia, useWindowSize } from "react-use";
+
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 import { LogoMark } from "@/components/logo";
 import { PreviewBadge } from "@/components/preview-badge";
@@ -150,7 +152,7 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
             height={height}
           />
         )}
-        <div
+        <main
           data-testid="lesson-done"
           className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center gap-y-4 px-6 py-8 text-center lg:gap-y-8"
         >
@@ -204,7 +206,7 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
               </>
             )}
           </div>
-        </div>
+        </main>
 
         <Footer
           status="completed"
@@ -247,11 +249,11 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
     >
       <Header percentage={percentage} />
 
-      <div className="flex-1">
+      <main className="flex-1">
         <div className="flex h-full items-center justify-center">
           <div
             key={activeIndex}
-            className="animate-duo-slide-up flex w-full flex-col gap-y-10 px-6 pb-12 pt-8 lg:min-h-[350px] lg:w-[600px] lg:px-0"
+            className="animate-duo-slide-up flex w-full flex-col gap-y-6 px-6 pb-8 pt-6 lg:min-h-[350px] lg:w-[600px] lg:gap-y-8 lg:px-0"
           >
             <div className="space-y-3">
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wide text-wolf">
@@ -300,7 +302,7 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
 
       <Footer
         disabled={disabled}

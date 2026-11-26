@@ -88,6 +88,7 @@ export const LessonButton = ({
     <Link
       href={`/lesson/${slug}`}
       prefetch={locked ? false : undefined}
+      aria-label={label}
       aria-disabled={locked}
       tabIndex={locked ? -1 : undefined}
       data-testid={`lesson-${slug}`}
@@ -99,7 +100,14 @@ export const LessonButton = ({
         className="relative"
         style={{
           right: `${rightPosition}px`,
-          marginTop: isFirst && !isCompleted ? 52 : isPeakStep ? 20 : 12,
+          marginTop:
+            isFirst && !isCompleted
+              ? 52
+              : current
+                ? 36
+                : isPeakStep
+                  ? 20
+                  : 12,
         }}
       >
         {current ? (
@@ -110,7 +118,7 @@ export const LessonButton = ({
             <div
               className={`absolute -top-6 left-2.5 z-10 animate-bounce rounded-xl border-2 border-swan bg-white px-3 py-2.5 font-extrabold uppercase tracking-wide motion-reduce:animate-none ${theme.ink}`}
             >
-              Start
+              Start<span className="sr-only"> {title}</span>
               <div
                 className="absolute -bottom-2 left-1/2 h-0 w-0 -translate-x-1/2 transform border-x-8 border-t-8 border-x-transparent"
                 aria-hidden

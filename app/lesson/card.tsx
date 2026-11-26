@@ -14,6 +14,8 @@ type CardProps = {
   /** What the badge shows; defaults to the shortcut. */
   badge?: string;
   selected?: boolean;
+  /** Highlighted as the right answer after a wrong pick (without marking aria-checked). */
+  revealed?: boolean;
   onClick: () => void;
   status?: "correct" | "wrong" | "none";
   disabled?: boolean;
@@ -26,12 +28,14 @@ export const Card = ({
   shortcut,
   badge,
   selected,
+  revealed,
   onClick,
   status,
   disabled,
   type,
   testId,
 }: CardProps) => {
+  const highlighted = !!(selected || revealed);
   const handleClick = useCallback(() => {
     if (disabled) return;
 
@@ -59,14 +63,14 @@ export const Card = ({
       onKeyDown={onKeyDown}
       onClick={handleClick}
       data-testid={testId}
-      data-status={selected ? status : undefined}
+      data-status={highlighted ? status : undefined}
       className={cn(
         "h-full cursor-pointer rounded-[12px] border-2 border-b-4 border-swan bg-white p-4 transition-colors hover:bg-polar active:translate-y-[2px] active:border-b-2 lg:p-6",
-        selected && "border-sand-line bg-sand-soft hover:bg-sand-soft",
-        selected &&
+        highlighted && "border-sand-line bg-sand-soft hover:bg-sand-soft",
+        highlighted &&
           status === "correct" &&
           "animate-duo-pop border-success-line bg-success-soft hover:bg-success-soft",
-        selected &&
+        highlighted &&
           status === "wrong" &&
           "animate-duo-shake border-danger-line bg-danger-soft hover:bg-danger-soft",
         disabled && "pointer-events-none hover:bg-white"
@@ -76,9 +80,9 @@ export const Card = ({
         <p
           className={cn(
             "text-base font-semibold leading-snug text-eel lg:text-[19px]",
-            selected && "text-sand-ink",
-            selected && status === "correct" && "text-success",
-            selected && status === "wrong" && "text-danger"
+            highlighted && "text-sand-ink",
+            highlighted && status === "correct" && "text-success",
+            highlighted && status === "wrong" && "text-danger"
           )}
         >
           {text}
@@ -88,11 +92,13 @@ export const Card = ({
           aria-hidden
           className={cn(
             "ml-4 flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-lg border-2 border-swan text-xs font-bold text-hare lg:h-[30px] lg:w-[30px] lg:text-[15px]",
-            selected && "border-sand-line text-sand-ink",
-            selected &&
+            highlighted && "border-sand-line text-sand-ink",
+            highlighted &&
               status === "correct" &&
               "border-success-line text-success",
-            selected && status === "wrong" && "border-danger-line text-danger"
+            highlighted &&
+              status === "wrong" &&
+              "border-danger-line text-danger"
           )}
         >
           {badge ?? shortcut}

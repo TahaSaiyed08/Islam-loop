@@ -22,9 +22,8 @@ export const Header = () => {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="flex gap-x-1 sm:gap-x-3">
+        <nav aria-label="Main" className="flex items-center gap-x-1 sm:gap-x-3">
           <Button
-            size="sm"
             variant="ghost"
             asChild
             className="hidden sm:inline-flex"

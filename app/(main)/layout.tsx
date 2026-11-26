@@ -17,9 +17,11 @@ const MainLayout = ({ children }: PropsWithChildren) => {
       <Sidebar className="hidden lg:flex" />
       <main
         id="main"
-        className="h-full pb-24 pt-[58px] lg:pb-0 lg:pl-[256px] lg:pt-0"
+        className="min-h-full pt-[58px] lg:pl-[256px] lg:pt-0"
       >
-        <div className="mx-auto h-full max-w-[1056px] pt-6">{children}</div>
+        <div className="mx-auto min-h-full max-w-[1056px] pb-28 pt-6 lg:pb-8">
+          {children}
+        </div>
       </main>
       <MobileBottomNav />
     </>

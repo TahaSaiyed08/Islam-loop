@@ -2,10 +2,12 @@
 
 import { useRef, useState } from "react";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Confetti from "react-confetti";
 import { useMedia, useWindowSize } from "react-use";
+
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 import { Challenge } from "@/app/lesson/challenge";
 import { Footer } from "@/app/lesson/footer";
@@ -61,8 +63,8 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
   if (index === -1) {
     return wrapper(
       <>
-        <Header percentage={0} />
-        <div className="flex-1">
+        <Header percentage={0} exitLabel="Leave placement" />
+        <main className="flex-1">
           <div className="flex h-full items-center justify-center">
             <div className="flex w-full flex-col gap-y-8 px-6 py-8 lg:min-h-[350px] lg:w-[600px] lg:px-0">
               <h1 className="text-center text-2xl font-extrabold leading-tight text-eel lg:text-start lg:text-3xl">
@@ -85,7 +87,7 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
               </Button>
             </div>
           </div>
-        </div>
+        </main>
         <Footer
           status="none"
           label="Continue"
@@ -113,7 +115,7 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
             height={height}
           />
         )}
-        <div
+        <main
           data-testid="placement-result"
           data-start-tier={result.startTier}
           className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center gap-y-4 px-6 py-8 text-center lg:gap-y-8"
@@ -150,7 +152,7 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
               </li>
             ))}
           </ul>
-        </div>
+        </main>
         <Footer
           status="completed"
           doneLabel="Go to my path"
@@ -209,8 +211,11 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
 
   return wrapper(
     <>
-      <Header percentage={Math.round((index / questions.length) * 100)} />
-      <div className="flex-1">
+      <Header
+        percentage={Math.round((index / questions.length) * 100)}
+        exitLabel="Leave placement"
+      />
+      <main className="flex-1">
         <div className="flex h-full items-center justify-center">
           <div className="flex w-full flex-col gap-y-12 px-6 py-8 lg:min-h-[350px] lg:w-[600px] lg:px-0">
             <div className="space-y-3">
@@ -234,7 +239,7 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
       <Footer
         disabled={!selectedOption}
         status={status}

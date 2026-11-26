@@ -50,7 +50,8 @@ export const Challenge = ({
               id={option.id}
               text={option.text}
               shortcut={`${i + 1}`}
-              selected={picked || reveal}
+              selected={picked}
+              revealed={reveal}
               onClick={() => onSelect(option.id)}
               status={reveal ? "correct" : status}
               disabled={disabled}

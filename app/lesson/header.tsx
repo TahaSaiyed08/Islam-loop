@@ -5,9 +5,13 @@ import { useExitModal } from "@/store/use-exit-modal";
 
 type HeaderProps = {
   percentage: number;
+  exitLabel?: string;
 };
 
-export const Header = ({ percentage }: HeaderProps) => {
+export const Header = ({
+  percentage,
+  exitLabel = "Leave the lesson",
+}: HeaderProps) => {
   const { open } = useExitModal();
 
   return (
@@ -15,7 +19,7 @@ export const Header = ({ percentage }: HeaderProps) => {
       <button
         type="button"
         onClick={open}
-        aria-label="Leave the lesson"
+        aria-label={exitLabel}
         className="flex size-11 shrink-0 items-center justify-center rounded-md text-wolf transition hover:bg-polar"
       >
         <X className="size-7 stroke-[2.5]" />
