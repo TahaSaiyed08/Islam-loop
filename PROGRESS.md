@@ -1,6 +1,6 @@
 # Progress
 
-**Phase:** Signed-in Duolingo `/learn` measurement pass applied (`1280px` and `360px`, DECISION 44). **Status:** `/learn`, lesson, modal, button, rail, and mobile-nav geometry aligned to extracted Duolingo metrics while keeping Roadmap brand tokens; Al-Islam.org content still blocked (see REWORK_REPORT.md, MANUAL_FETCH.md).
+**Phase:** Full Duolingo parity pass — dark mode, animated Islamic-cap kid companion, Guidebook modal, combo streaks, and micro-interactions (DECISION 45). **Status:** Light & dark modes WCAG AA verified, 100/100/100/100 Lighthouse, Al-Islam.org content still blocked (see REWORK_REPORT.md, MANUAL_FETCH.md).
 
 | Phase | Status |
 |---|---|

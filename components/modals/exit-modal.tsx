@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-import { LogoMark } from "@/components/logo";
+import { KidCompanion } from "@/components/kid-companion";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -26,8 +26,8 @@ export const ExitModal = () => {
     <Dialog open={isOpen} onOpenChange={close}>
       <DialogContent className="max-w-[400px] rounded-[20px] p-8 sm:rounded-[20px]">
         <DialogHeader className="space-y-3">
-          <div className="mb-3 flex w-full items-center justify-center">
-            <LogoMark className="size-20" />
+          <div className="mb-2 flex w-full items-center justify-center">
+            <KidCompanion mood="encouraging" className="size-24" />
           </div>
 
           <DialogTitle className="text-center text-[22px] font-extrabold leading-[28px] text-eel">

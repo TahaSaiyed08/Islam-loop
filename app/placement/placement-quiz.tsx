@@ -13,7 +13,7 @@ import { Challenge } from "@/app/lesson/challenge";
 import { Footer } from "@/app/lesson/footer";
 import { Header } from "@/app/lesson/header";
 import { ResultCard } from "@/app/lesson/result-card";
-import { LogoMark } from "@/components/logo";
+import { KidCompanion } from "@/components/kid-companion";
 import { Button } from "@/components/ui/button";
 import type { PlacementQuestion } from "@/content/schema";
 import type { Challenge as ChallengeData } from "@/lib/challenges";
@@ -120,7 +120,11 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
           data-start-tier={result.startTier}
           className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center gap-y-4 px-6 py-8 text-center lg:gap-y-8"
         >
-          <LogoMark className="size-[100px]" />
+          <KidCompanion
+            mood="celebrating"
+            pose="cheer"
+            className="size-[132px]"
+          />
           <h1 className="text-2xl font-extrabold text-eel lg:text-[32px]">
             Start at Tier {result.startTier}
           </h1>

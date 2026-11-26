@@ -28,7 +28,7 @@ export const UserProgress = () => {
 
       <Button
         variant="ghost"
-        className="cursor-default text-lg text-[#5B2EC7]"
+        className="cursor-default text-lg text-[#5B2EC7] dark:text-[#C4A8FF]"
         title="Points"
       >
         <Star

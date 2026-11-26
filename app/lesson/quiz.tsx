@@ -8,7 +8,7 @@ import { useMedia, useWindowSize } from "react-use";
 
 const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
-import { LogoMark } from "@/components/logo";
+import { KidCompanion } from "@/components/kid-companion";
 import { PreviewBadge } from "@/components/preview-badge";
 import { lessonToChallenges } from "@/lib/challenges";
 import { passMark, type PlayableLesson } from "@/lib/content";
@@ -53,6 +53,7 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
   const [placed, setPlaced] = useState<number[]>([]);
   const [status, setStatus] = useState<"none" | "wrong" | "correct">("none");
   const [results, setResults] = useState<Record<string, boolean>>({});
+  const [combo, setCombo] = useState(0);
 
   const practiceChecked = useRef(false);
   const recorded = useRef(false);
@@ -119,12 +120,14 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
       ok = placed.every((idx, pos) => idx === pos);
     }
     setResults((r) => ({ ...r, [challenge.id]: ok }));
+    setCombo((c) => (ok ? c + 1 : 0));
     setStatus(ok ? "correct" : "wrong");
   };
 
   const onPractice = () => {
     recorded.current = false;
     setResults({});
+    setCombo(0);
     setActiveIndex(0);
     reset();
   };
@@ -156,12 +159,16 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
           data-testid="lesson-done"
           className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center gap-y-4 px-6 py-8 text-center lg:gap-y-8"
         >
-          <LogoMark className="size-[100px]" />
+          <KidCompanion
+            mood={passed ? "celebrating" : "encouraging"}
+            pose="cheer"
+            className="size-[132px]"
+          />
 
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className={`text-2xl font-extrabold outline-none lg:text-[32px] ${passed ? "text-[#C77700]" : "text-eel"}`}
+            className={`text-2xl font-extrabold outline-none lg:text-[32px] ${passed ? "text-[#C77700] dark:text-sand" : "text-eel"}`}
           >
             {lesson.isCheckpoint
               ? passed
@@ -247,7 +254,7 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
       data-hydrated={hydrated}
       data-lesson={lesson.slug}
     >
-      <Header percentage={percentage} />
+      <Header percentage={percentage} combo={combo} />
 
       <main className="flex-1">
         <div className="flex h-full items-center justify-center">
@@ -279,7 +286,16 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
 
             <div>
               {challenge.type === "SOURCE" && challenge.hook && (
-                <QuestionBubble question={challenge.hook} />
+                <QuestionBubble
+                  question={challenge.hook}
+                  mood={
+                    status === "correct"
+                      ? "celebrating"
+                      : status === "wrong"
+                        ? "encouraging"
+                        : "thinking"
+                  }
+                />
               )}
               {challenge.type === "SOURCE" && challenge.note && (
                 <p className="mb-6 text-base text-wolf">{challenge.note}</p>
@@ -299,6 +315,12 @@ export const Quiz = ({ lesson, nextSlug, tierName }: QuizProps) => {
                   setPlaced((p) => p.filter((x) => x !== i))
                 }
               />
+
+              {challenge.type === "SELECT" && status === "none" && (
+                <p className="mt-4 hidden text-center text-xs font-bold text-wolf lg:block">
+                  Tip: press 1–{challenge.options.length} to pick, Enter to check
+                </p>
+              )}
             </div>
           </div>
         </div>

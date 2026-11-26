@@ -39,11 +39,12 @@ const config = {
         success: { DEFAULT: hsl("success"), soft: hsl("success-soft"), line: hsl("success-line") },
         danger: { DEFAULT: hsl("danger"), soft: hsl("danger-soft"), line: hsl("danger-line") },
         // Neutral grey scale (eel text, wolf secondary text, hare disabled, swan borders, polar fills).
-        eel: "#4B4B4B",
-        wolf: "#6B6B6B",
-        hare: "#AFAFAF",
-        swan: "#E5E5E5",
-        polar: "#F7F7F7",
+        // Backed by CSS variables so light & dark themes swap seamlessly with WCAG AA contrast.
+        eel: hsl("eel"),
+        wolf: hsl("wolf"),
+        hare: hsl("hare"),
+        swan: hsl("swan"),
+        polar: hsl("polar"),
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -54,7 +54,7 @@ export const Footer = ({
       data-testid="footer"
       data-status={status}
       className={cn(
-        "sticky bottom-0 border-t-2 border-swan bg-white lg:min-h-[140px]",
+        "sticky bottom-0 border-t-2 border-swan bg-background transition-[max-height] duration-300 ease-in-out lg:min-h-[140px]",
         status === "correct" && "border-transparent bg-success-soft",
         status === "wrong" && "border-transparent bg-danger-soft"
       )}
@@ -67,7 +67,7 @@ export const Footer = ({
           >
             <div
               aria-hidden
-              className="hidden size-20 shrink-0 items-center justify-center rounded-full bg-white sm:flex"
+              className="animate-duo-pop hidden size-20 shrink-0 items-center justify-center rounded-full bg-card shadow-sm sm:flex"
             >
               {status === "correct" ? (
                 <Check className="size-10 stroke-[3.5] text-success" />

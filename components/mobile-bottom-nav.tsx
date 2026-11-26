@@ -19,7 +19,7 @@ export const MobileBottomNav = () => {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed bottom-0 left-0 right-0 z-50 flex h-[82px] items-center justify-around border-t-2 border-swan bg-white px-4 lg:hidden"
+      className="fixed bottom-0 left-0 right-0 z-50 flex h-[82px] items-center justify-around border-t-2 border-swan bg-background px-4 lg:hidden"
     >
       {ITEMS.map(({ href, label, icon: Icon }) => {
         const active = pathname === href || pathname.startsWith(`${href}/`);

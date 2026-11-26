@@ -65,7 +65,7 @@ export const Card = ({
       data-testid={testId}
       data-status={highlighted ? status : undefined}
       className={cn(
-        "h-full cursor-pointer rounded-[12px] border-2 border-b-4 border-swan bg-white p-4 transition-colors hover:bg-polar active:translate-y-[2px] active:border-b-2 lg:p-6",
+        "h-full cursor-pointer rounded-[12px] border-2 border-b-4 border-swan bg-card p-4 transition-colors hover:bg-polar active:translate-y-[2px] active:border-b-2 lg:p-6",
         highlighted && "border-sand-line bg-sand-soft hover:bg-sand-soft",
         highlighted &&
           status === "correct" &&
@@ -73,7 +73,7 @@ export const Card = ({
         highlighted &&
           status === "wrong" &&
           "animate-duo-shake border-danger-line bg-danger-soft hover:bg-danger-soft",
-        disabled && "pointer-events-none hover:bg-white"
+        disabled && "pointer-events-none hover:bg-card"
       )}
     >
       <div className="flex items-center justify-between">

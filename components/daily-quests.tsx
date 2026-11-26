@@ -38,15 +38,22 @@ export const DailyQuests = () => {
     },
   ];
 
+  const allDone = quests.every((q) => q.current >= q.target);
+
   return (
     <div
-      className="space-y-4 rounded-2xl border-2 border-swan bg-white p-5"
+      className="space-y-4 rounded-2xl border-2 border-swan bg-card p-5"
       data-testid="daily-quests"
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <h3 className="text-[19px] font-extrabold leading-7 text-eel">
           Daily Quests
         </h3>
+        {allDone && (
+          <span className="animate-duo-pop rounded-lg bg-success-soft px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-success">
+            All done!
+          </span>
+        )}
       </div>
 
       <ul className="space-y-4">

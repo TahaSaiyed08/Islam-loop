@@ -26,7 +26,7 @@ export const TierCard = ({
 
   return (
     <div
-      className="space-y-4 rounded-2xl border-2 border-swan bg-white p-5"
+      className="space-y-4 rounded-2xl border-2 border-swan bg-card p-5"
       data-testid="tier-card"
     >
       <div className="flex w-full items-center justify-between space-y-2">

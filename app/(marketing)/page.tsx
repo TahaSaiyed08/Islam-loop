@@ -33,7 +33,7 @@ export default function MarketingPage() {
           <Button
             size="lg"
             variant="default"
-            className="w-full text-brand"
+            className="w-full text-primary"
             asChild
           >
             <Link href="/learn" prefetch data-testid="cta-start">

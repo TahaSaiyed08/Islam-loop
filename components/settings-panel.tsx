@@ -2,12 +2,22 @@
 
 import { useState } from "react";
 
+import { Monitor, Moon, Sun } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { useHydrated } from "@/lib/use-hydrated";
 import { useProgress } from "@/store/use-progress";
+import { type ThemeMode, useTheme } from "@/store/use-theme";
+
+const THEME_OPTIONS: { mode: ThemeMode; label: string; icon: typeof Sun }[] = [
+  { mode: "light", label: "Light", icon: Sun },
+  { mode: "dark", label: "Dark", icon: Moon },
+  { mode: "system", label: "System", icon: Monitor },
+];
 
 export function SettingsPanel() {
   const { ready, completed, points, streak, placement, reset } = useProgress();
+  const { mode, setMode } = useTheme();
   const hydrated = useHydrated();
   const [confirming, setConfirming] = useState(false);
   const [done, setDone] = useState(false);
@@ -15,7 +25,43 @@ export function SettingsPanel() {
   return (
     <div className="space-y-8" data-hydrated={hydrated}>
       <section
-        className="rounded-xl border bg-card p-6"
+        className="rounded-2xl border-2 border-swan bg-card p-6"
+        aria-labelledby="appearance"
+      >
+        <h2 id="appearance" className="text-xl font-extrabold text-eel">
+          Appearance
+        </h2>
+        <p className="mt-1 text-wolf">
+          Choose light mode, dark mode, or follow your device setting.
+        </p>
+        <div
+          className="mt-4 grid grid-cols-3 gap-3"
+          role="radiogroup"
+          aria-label="Theme"
+        >
+          {THEME_OPTIONS.map(({ mode: value, label, icon: Icon }) => {
+            const active = hydrated && mode === value;
+            return (
+              <Button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                variant={active ? "sidebarOutline" : "default"}
+                data-testid={`theme-${value}`}
+                className="h-12 gap-2"
+                onClick={() => setMode(value)}
+              >
+                <Icon aria-hidden className="size-4 shrink-0" />
+                {label}
+              </Button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        className="rounded-2xl border-2 border-swan bg-card p-6"
         aria-labelledby="saved"
       >
         <h2 id="saved" className="text-xl font-bold">

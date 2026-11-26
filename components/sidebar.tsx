@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LogoMark } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { BASE_REPO_URL, SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
   return (
     <div
       className={cn(
-        "left-0 top-0 flex h-full flex-col border-r-2 bg-background px-4 lg:fixed lg:w-[256px]",
+        "left-0 top-0 flex h-full flex-col border-r-2 border-swan bg-background px-4 lg:fixed lg:w-[256px]",
         className
       )}
     >
@@ -22,7 +23,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
         <div className="flex items-center gap-x-3 pb-7 pl-4 pt-8">
           <LogoMark className="size-10" />
 
-          <span className="text-xl font-extrabold tracking-wide text-brand">
+          <span className="text-xl font-extrabold tracking-wide text-primary">
             {SITE_NAME}
           </span>
         </div>
@@ -36,7 +37,11 @@ export const Sidebar = ({ className }: SidebarProps) => {
         <SidebarItem label="Settings" href="/settings" icon="settings" />
       </nav>
 
-      <div className="space-y-1 p-4 text-sm text-wolf">
+      <div className="mb-2 border-t-2 border-swan pt-3">
+        <ThemeToggle />
+      </div>
+
+      <div className="space-y-1 p-4 pt-1 text-sm text-wolf">
         <p>Free and non-commercial</p>
         <p>
           Based on{" "}

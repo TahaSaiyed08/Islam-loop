@@ -17,7 +17,10 @@ export const MobileStats = () => {
         <span data-testid="streak-m">{ready ? streak : 0}</span>
         <span className="sr-only"> day streak</span>
       </span>
-      <span className="flex items-center gap-1 text-[#5B2EC7]" title="Points">
+      <span
+        className="flex items-center gap-1 text-[#5B2EC7] dark:text-[#C4A8FF]"
+        title="Points"
+      >
         <Star className="size-6 fill-[#8B5CF6] text-[#6236C4]" aria-hidden />
         <span data-testid="points-m">{ready ? points : 0}</span>
         <span className="sr-only"> points</span>

@@ -1,7 +1,10 @@
+import { KidCompanion, type KidPose } from "@/components/kid-companion";
 import type { UnitTheme } from "@/lib/unit-theme";
 
 import { LessonButton } from "./lesson-button";
 import { UnitBanner } from "./unit-banner";
+
+const POSES: KidPose[] = ["wave", "book", "cheer"];
 
 export type UnitLesson = {
   slug: string;
@@ -35,6 +38,11 @@ export const Unit = ({
   const open = lessons.find(
     (l) => l.state !== "locked" && l.state !== "complete"
   );
+  const placeOnRight = Math.floor(startIndex / 4) % 2 === 1;
+  const pose = POSES[Math.floor(startIndex / 2) % POSES.length];
+  const allComplete =
+    lessons.length > 0 && lessons.every((l) => l.state === "complete");
+
   return (
     <>
       <UnitBanner
@@ -43,9 +51,29 @@ export const Unit = ({
         theme={theme}
         href={open ? `/lesson/${open.slug}` : undefined}
         preview={lessons.some((l) => l.status === "PREVIEW")}
+        lessons={lessons}
       />
 
-      <div className="relative flex flex-col items-center">
+      <div className="relative flex flex-col items-center py-2">
+        {lessons.length >= 2 && (
+          <div
+            className={
+              placeOnRight
+                ? "pointer-events-auto absolute right-1 top-1/2 z-10 -translate-y-1/2 sm:right-8"
+                : "pointer-events-auto absolute left-1 top-1/2 z-10 -translate-y-1/2 sm:left-8"
+            }
+          >
+            <KidCompanion
+              interactive
+              mood={allComplete ? "celebrating" : "idle"}
+              pose={pose}
+              flip={placeOnRight}
+              accent={theme.ring}
+              className="h-[112px] w-[98px] sm:h-[132px] sm:w-[116px]"
+              label={`Cheer companion for ${label}`}
+            />
+          </div>
+        )}
         {lessons.map((lesson, i) => (
           <LessonButton
             key={lesson.slug}

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 import { hydrated, getCatalog, playLesson } from "./helpers";
@@ -272,4 +273,47 @@ test("pressing a path button sinks it without shifting the path", async ({
   await page.mouse.up();
   expect(pressed.y).toBe(before.y);
   expect(facePressed).toBe("8px");
+});
+
+test("dark mode toggles, persists, and passes axe WCAG A/AA on /learn and /lesson/1.1.1", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/learn");
+  const toggle = page.locator('[data-testid="theme-toggle"]:visible').first();
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+
+  for (const route of ["/learn", "/lesson/1.1.1"]) {
+    await page.goto(route);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(
+      violations.map(
+        (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`
+      ),
+      `dark mode axe violations on ${route}`
+    ).toEqual([]);
+  }
+  await page.goto("/learn");
+  fs.mkdirSync(SHOTS, { recursive: true });
+  await page.screenshot({ path: path.join(SHOTS, "learn-dark-1280.png") });
+});
+
+test("animated kid companion and unit guidebook work on /learn", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/learn");
+  const kid = page.getByTestId("kid-companion").first();
+  await expect(kid).toBeVisible();
+  await kid.click();
+  await expect(page.getByRole("status").first()).toBeVisible();
+
+  await page.getByRole("button", { name: /Guidebook for/i }).first().click();
+  await expect(page.getByRole("dialog")).toContainText("1.1.1");
 });

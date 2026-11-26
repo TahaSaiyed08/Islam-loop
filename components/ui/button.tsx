@@ -18,22 +18,23 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-white text-wolf border-swan border-2 border-b-4 hover:bg-polar active:border-b-2 active:translate-y-[2px]",
+          "bg-card text-wolf border-swan border-2 border-b-4 hover:bg-polar active:border-b-2 active:translate-y-[2px]",
 
         // custom
-        locked: "bg-swan text-hare border-[#CACACA] border-b-4 hover:bg-swan",
+        locked:
+          "bg-swan text-hare border-[#CACACA] dark:border-[#243139] border-b-4 hover:bg-swan",
 
         primary: `bg-sand text-accent-foreground border-sand-dark border-b-4 hover:brightness-105 ${sink}`,
-        primaryOutline: "bg-white text-sand-ink hover:bg-polar",
+        primaryOutline: "bg-card text-sand-ink hover:bg-polar",
 
         secondary: `bg-brand text-white border-brand-dark border-b-4 hover:brightness-110 ${sink}`,
-        secondaryOutline: "bg-white text-brand hover:bg-polar",
+        secondaryOutline: "bg-card text-primary hover:bg-polar",
 
         danger: `bg-rose-600 text-white border-rose-800 border-b-4 hover:brightness-110 ${sink}`,
-        dangerOutline: "bg-white text-rose-700 hover:bg-polar",
+        dangerOutline: "bg-card text-rose-700 dark:text-danger hover:bg-polar",
 
         super: `bg-brand-dark text-white border-black/60 border-b-4 hover:brightness-110 ${sink}`,
-        superOutline: "bg-white text-brand-dark hover:bg-polar",
+        superOutline: "bg-card text-primary hover:bg-polar",
 
         ghost:
           "bg-transparent text-wolf border-transparent border-0 hover:bg-polar",

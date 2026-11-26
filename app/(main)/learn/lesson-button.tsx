@@ -116,11 +116,16 @@ export const LessonButton = ({
             data-testid="current-lesson"
           >
             <div
-              className={`absolute -top-6 left-2.5 z-10 animate-bounce rounded-xl border-2 border-swan bg-white px-3 py-2.5 font-extrabold uppercase tracking-wide motion-reduce:animate-none ${theme.ink}`}
+              aria-hidden
+              className="animate-duo-pulse-ring pointer-events-none absolute inset-1 rounded-full border-4"
+              style={{ borderColor: theme.ring }}
+            />
+            <div
+              className={`animate-duo-bob absolute -top-6 left-2.5 z-10 rounded-xl border-2 border-swan bg-card px-3 py-2.5 font-extrabold uppercase tracking-wide shadow-sm motion-reduce:animate-none ${theme.ink}`}
             >
               Start<span className="sr-only"> {title}</span>
               <div
-                className="absolute -bottom-2 left-1/2 h-0 w-0 -translate-x-1/2 transform border-x-8 border-t-8 border-x-transparent"
+                className="absolute -bottom-2 left-1/2 h-0 w-0 -translate-x-1/2 transform border-x-8 border-t-8 border-x-transparent border-t-swan"
                 aria-hidden
               />
             </div>
@@ -131,7 +136,7 @@ export const LessonButton = ({
                   stroke: theme.ring,
                 },
                 trail: {
-                  stroke: "#E5E5E5",
+                  stroke: "hsl(var(--swan))",
                 },
               }}
             >

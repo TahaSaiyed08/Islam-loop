@@ -6,6 +6,7 @@ import { DailyQuests } from "@/components/daily-quests";
 import { FeedWrapper } from "@/components/feed-wrapper";
 import { Promo } from "@/components/promo";
 import { TierCard } from "@/components/quests";
+import { ScrollToCurrent } from "@/components/scroll-to-current";
 import { StickyWrapper } from "@/components/sticky-wrapper";
 import { UserProgress } from "@/components/user-progress";
 import { computePath, nextLessonSlug } from "@/lib/path";
@@ -143,6 +144,8 @@ export function LearnView({ tiers }: { tiers: LearnTier[] }) {
           );
         })}
       </FeedWrapper>
+
+      <ScrollToCurrent />
     </div>
   );
 }

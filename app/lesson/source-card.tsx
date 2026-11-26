@@ -8,7 +8,7 @@ export const SourceCard = ({ source }: { source: Source }) => {
   return (
     <figure
       data-testid="source-card"
-      className="rounded-xl border-2 border-b-4 bg-white p-4 lg:p-6"
+      className="rounded-xl border-2 border-b-4 border-swan bg-card p-4 lg:p-6"
     >
       <blockquote className="border-l-4 border-sand pl-4 font-quote text-xl leading-relaxed text-eel lg:text-2xl">
         <p>{source.quote}</p>
@@ -22,7 +22,7 @@ export const SourceCard = ({ source }: { source: Source }) => {
               href="https://tanzil.net"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-brand underline underline-offset-4"
+              className="font-medium text-primary underline underline-offset-4"
             >
               Tanzil
             </a>
@@ -32,7 +32,7 @@ export const SourceCard = ({ source }: { source: Source }) => {
           href={source.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand underline underline-offset-4"
+          className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-primary underline underline-offset-4"
         >
           Read the full text
           <ExternalLink className="size-4" aria-hidden />
