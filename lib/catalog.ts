@@ -1,35 +1,36 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import placement from "@/content/placement.json";
-import tier1 from "@/content/tier-1.json";
-import tier2 from "@/content/tier-2.json";
-import tier3 from "@/content/tier-3.json";
-import tier4 from "@/content/tier-4.json";
-import tier5 from "@/content/tier-5.json";
-import tier6 from "@/content/tier-6.json";
-import tier7 from "@/content/tier-7.json";
-import tier8 from "@/content/tier-8.json";
-import tier9 from "@/content/tier-9.json";
-import tier10 from "@/content/tier-10.json";
 
 import { type Catalog, buildCatalog } from "./content";
 
-export const RAW_TIERS: unknown[] = [
-  tier1,
-  tier2,
-  tier3,
-  tier4,
-  tier5,
-  tier6,
-  tier7,
-  tier8,
-  tier9,
-  tier10,
-];
+const CONTENT_DIR = path.join(process.cwd(), "content");
+const TIER_FILE_RE = /^tier-(\d+)\.json$/;
+
+function loadRawTiers(): unknown[] {
+  const files = fs
+    .readdirSync(CONTENT_DIR)
+    .filter((name) => TIER_FILE_RE.test(name))
+    .sort((a, b) => {
+      const na = Number(TIER_FILE_RE.exec(a)![1]);
+      const nb = Number(TIER_FILE_RE.exec(b)![1]);
+      return na - nb;
+    });
+  if (files.length === 0) {
+    throw new Error(`No tier-*.json files found in ${CONTENT_DIR}`);
+  }
+  return files.map((file) =>
+    JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, file), "utf8"))
+  );
+}
+
 export const RAW_PLACEMENT: unknown = placement;
 
 let cached: Catalog | null = null;
 
 /** Loaded once at build time; returns only PREVIEW / APPROVED lessons. */
 export function getCatalog(): Catalog {
-  cached ??= buildCatalog(RAW_TIERS, RAW_PLACEMENT);
+  cached ??= buildCatalog(loadRawTiers(), RAW_PLACEMENT);
   return cached;
 }

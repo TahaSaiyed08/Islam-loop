@@ -6,13 +6,21 @@ export type PlacementResult = {
   tiers: { tier: number; passed: boolean }[];
 };
 
+export function maxCatalogTier(tiers: readonly { tier: number }[]): number {
+  return tiers.reduce((max, t) => Math.max(max, t.tier), 1);
+}
+
 /**
  * Walk the tiers from 1. A tier is passed when every question in it is
  * correct. The first failed tier stops the walk. Tiers with no questions are
  * not assessed and are stepped over. The learner starts at the tier after the
- * last passed tier (or Tier 1 if none), capped at Tier 10.
+ * last passed tier (or Tier 1 if none), capped at maxTier (defaults to
+ * max(10, highest tier in answers) when omitted).
  */
-export function computePlacement(answers: PlacementAnswer[]): PlacementResult {
+export function computePlacement(
+  answers: PlacementAnswer[],
+  maxTier?: number
+): PlacementResult {
   const tiers = [...new Set(answers.map((a) => a.tier))]
     .sort((a, b) => a - b)
     .map((tier) => ({
@@ -25,5 +33,9 @@ export function computePlacement(answers: PlacementAnswer[]): PlacementResult {
     if (!t.passed) break;
     last = t.tier;
   }
-  return { startTier: Math.min(last + 1, 10), tiers };
+  const cap =
+    maxTier !== undefined
+      ? Math.max(1, maxTier)
+      : Math.max(10, ...tiers.map((t) => t.tier));
+  return { startTier: Math.min(last + 1, cap), tiers };
 }

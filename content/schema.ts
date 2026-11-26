@@ -66,10 +66,12 @@ export const verificationSchema = z.object({
   evidence: z.array(z.string().nullable()).optional(),
 });
 
+export const tierNumberSchema = z.number().int().min(1).max(30);
+
 export const lessonSchema = z
   .object({
     slug: z.string().regex(/^\d+\.\d+\.\d+$/),
-    tier: z.number().int().min(1).max(10),
+    tier: tierNumberSchema,
     unit: z.number().int().min(1),
     title: z.string().min(1),
     objective: z.string().min(1),
@@ -131,7 +133,7 @@ export const lessonSchema = z
 
 export const tierFileSchema = z
   .object({
-    tier: z.number().int().min(1).max(10),
+    tier: tierNumberSchema,
     name: z.string().min(1),
     units: z.array(
       z.object({ unit: z.number().int(), name: z.string().optional() })
@@ -152,7 +154,7 @@ export const tierFileSchema = z
 
 export const placementQuestionSchema = z.object({
   id: z.string().min(1),
-  tier: z.number().int().min(1).max(10),
+  tier: tierNumberSchema,
   /** Slug of the lesson this question is built from; hidden unless that lesson is visible. */
   lesson: z.string().regex(/^\d+\.\d+\.\d+$/),
   prompt: z.string().min(1),

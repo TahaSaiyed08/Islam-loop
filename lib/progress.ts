@@ -7,6 +7,39 @@ export type Placement = {
 
 export type StreakState = { count: number; lastDay: string | null };
 
+export const DEFAULT_DAILY_GOAL_XP = 20;
+export const DAILY_GOAL_OPTIONS = [20, 50, 100] as const;
+
+export type TodayProgress = {
+  date: string;
+  xp: number;
+  lessons: number;
+};
+
+export type LessonStat = {
+  bestAccuracy: number; // 0..100
+  attempts: number;
+  lastPracticedAt: string; // ISO timestamp
+};
+
+export type CompleteLessonMeta = {
+  accuracy?: number; // 0..100
+  hadMistake?: boolean;
+  now?: Date;
+};
+
+export type ProgressData = {
+  completed: string[];
+  points: number;
+  streak: StreakState;
+  placement: Placement | null;
+  dailyGoalXp: number;
+  today: TodayProgress;
+  lessonStats: Record<string, LessonStat>;
+  missedSlugs: string[];
+  bookmarks: string[];
+};
+
 /**
  * The only thing the UI knows about progress. Swap the implementation
  * (e.g. an account-backed store) without touching any component.
@@ -15,28 +48,45 @@ export interface ProgressStore {
   getCompleted(): string[];
   markComplete(slug: string): void;
   getPoints(): number;
-  addPoints(n: number): void;
+  addPoints(n: number, now?: Date): void;
   getStreak(now?: Date): StreakState;
   touchStreak(now?: Date): StreakState;
   getPlacement(): Placement | null;
   setPlacement(p: Placement): void;
+  getDailyGoal(): number;
+  setDailyGoal(xp: number): void;
+  getToday(now?: Date): TodayProgress;
+  getLessonStats(): Record<string, LessonStat>;
+  getMissedSlugs(): string[];
+  getBookmarks(): string[];
+  toggleBookmark(slug: string): boolean;
+  completeLesson(
+    slug: string,
+    earnedPoints: number,
+    meta?: CompleteLessonMeta
+  ): void;
+  recordReview(
+    slugs: string[],
+    earnedPoints: number,
+    passedAll: boolean,
+    now?: Date
+  ): void;
+  getData(now?: Date): ProgressData;
   reset(): void;
 }
 
-type Data = {
-  completed: string[];
-  points: number;
-  streak: StreakState;
-  placement: Placement | null;
-};
-
 const KEY = "the-roadmap:progress:v1";
 
-const empty = (): Data => ({
+const empty = (now: Date = new Date()): ProgressData => ({
   completed: [],
   points: 0,
   streak: { count: 0, lastDay: null },
   placement: null,
+  dailyGoalXp: DEFAULT_DAILY_GOAL_XP,
+  today: { date: dayKey(now), xp: 0, lessons: 0 },
+  lessonStats: {},
+  missedSlugs: [],
+  bookmarks: [],
 });
 
 /** Local calendar day, e.g. "2026-11-24" (the learner's own timezone). */
@@ -46,8 +96,7 @@ export function dayKey(d: Date): string {
 }
 
 function addDays(d: Date, n: number): Date {
-  const c = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  return c;
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 }
 
 function defaultStorage(): Storage | null {
@@ -58,23 +107,153 @@ function defaultStorage(): Storage | null {
   }
 }
 
-function parse(raw: string | null): Data | null {
+function dedupeStrings(arr: unknown): string[] {
+  if (!Array.isArray(arr)) return [];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const item of arr) {
+    if (typeof item === "string" && item.length > 0 && !seen.has(item)) {
+      seen.add(item);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+function clampAccuracy(n: number): number {
+  return Math.max(0, Math.min(100, Math.round(n)));
+}
+
+function rollToday(today: TodayProgress, now: Date): TodayProgress {
+  const key = dayKey(now);
+  return today.date === key ? { ...today } : { date: key, xp: 0, lessons: 0 };
+}
+
+function computeStreak(s: StreakState, now: Date): StreakState {
+  if (!s.lastDay) return { count: 0, lastDay: null };
+  const alive =
+    s.lastDay === dayKey(now) || s.lastDay === dayKey(addDays(now, -1));
+  return { count: alive ? s.count : 0, lastDay: s.lastDay };
+}
+
+function nextStreak(s: StreakState, now: Date): StreakState {
+  const today = dayKey(now);
+  if (s.lastDay === today) return s;
+  const continues = s.lastDay === dayKey(addDays(now, -1));
+  return {
+    count: continues ? s.count + 1 : 1,
+    lastDay: today,
+  };
+}
+
+function cloneStats(
+  stats: Record<string, LessonStat>
+): Record<string, LessonStat> {
+  const out: Record<string, LessonStat> = {};
+  for (const [slug, stat] of Object.entries(stats)) {
+    out[slug] = { ...stat };
+  }
+  return out;
+}
+
+function parse(raw: string | null): ProgressData | null {
   if (!raw) return null;
   try {
-    const j = JSON.parse(raw) as Partial<Data>;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return null;
+    }
+    const j = parsed as Record<string, unknown>;
     const d = empty();
-    if (Array.isArray(j.completed))
-      d.completed = j.completed.filter(
-        (s): s is string => typeof s === "string"
-      );
-    if (typeof j.points === "number" && j.points >= 0) d.points = j.points;
-    if (j.streak && typeof j.streak.count === "number")
-      d.streak = {
-        count: j.streak.count,
-        lastDay: typeof j.streak.lastDay === "string" ? j.streak.lastDay : null,
-      };
-    if (j.placement && typeof j.placement.startTier === "number")
-      d.placement = j.placement;
+
+    d.completed = dedupeStrings(j.completed);
+    if (typeof j.points === "number" && Number.isFinite(j.points) && j.points >= 0) {
+      d.points = j.points;
+    }
+
+    if (j.streak && typeof j.streak === "object" && !Array.isArray(j.streak)) {
+      const s = j.streak as Record<string, unknown>;
+      if (typeof s.count === "number" && Number.isFinite(s.count) && s.count >= 0) {
+        d.streak = {
+          count: Math.floor(s.count),
+          lastDay: typeof s.lastDay === "string" ? s.lastDay : null,
+        };
+      }
+    }
+
+    if (
+      j.placement &&
+      typeof j.placement === "object" &&
+      !Array.isArray(j.placement)
+    ) {
+      const p = j.placement as Record<string, unknown>;
+      if (typeof p.startTier === "number" && Number.isFinite(p.startTier)) {
+        d.placement = {
+          startTier: p.startTier,
+          answeredAt: typeof p.answeredAt === "string" ? p.answeredAt : "",
+          skipped: Boolean(p.skipped),
+        };
+      }
+    }
+
+    if (
+      typeof j.dailyGoalXp === "number" &&
+      Number.isFinite(j.dailyGoalXp) &&
+      j.dailyGoalXp > 0
+    ) {
+      d.dailyGoalXp = Math.round(j.dailyGoalXp);
+    }
+
+    if (j.today && typeof j.today === "object" && !Array.isArray(j.today)) {
+      const t = j.today as Record<string, unknown>;
+      if (typeof t.date === "string" && t.date.length > 0) {
+        d.today = {
+          date: t.date,
+          xp:
+            typeof t.xp === "number" && Number.isFinite(t.xp) && t.xp >= 0
+              ? t.xp
+              : 0,
+          lessons:
+            typeof t.lessons === "number" &&
+            Number.isFinite(t.lessons) &&
+            t.lessons >= 0
+              ? Math.floor(t.lessons)
+              : 0,
+        };
+      }
+    }
+
+    if (
+      j.lessonStats &&
+      typeof j.lessonStats === "object" &&
+      !Array.isArray(j.lessonStats)
+    ) {
+      for (const [slug, rawStat] of Object.entries(
+        j.lessonStats as Record<string, unknown>
+      )) {
+        if (!slug || !rawStat || typeof rawStat !== "object" || Array.isArray(rawStat)) {
+          continue;
+        }
+        const st = rawStat as Record<string, unknown>;
+        const bestAccuracy =
+          typeof st.bestAccuracy === "number" && Number.isFinite(st.bestAccuracy)
+            ? clampAccuracy(st.bestAccuracy)
+            : 0;
+        const attempts =
+          typeof st.attempts === "number" &&
+          Number.isFinite(st.attempts) &&
+          st.attempts >= 0
+            ? Math.floor(st.attempts)
+            : 0;
+        const lastPracticedAt =
+          typeof st.lastPracticedAt === "string" ? st.lastPracticedAt : "";
+        d.lessonStats[slug] = { bestAccuracy, attempts, lastPracticedAt };
+      }
+    }
+
+    d.missedSlugs = dedupeStrings(j.missedSlugs);
+    d.bookmarks = dedupeStrings(j.bookmarks);
+
     return d;
   } catch {
     return null;
@@ -86,11 +265,11 @@ function parse(raw: string | null): Data | null {
  * kept in memory for the session so the site still works.
  */
 export class LocalProgressStore implements ProgressStore {
-  private mem: Data = empty();
+  private mem: ProgressData = empty();
 
   constructor(private getStorage: () => Storage | null = defaultStorage) {}
 
-  private read(): Data {
+  private read(): ProgressData {
     try {
       const parsed = parse(this.getStorage()?.getItem(KEY) ?? null);
       if (parsed) this.mem = parsed;
@@ -100,7 +279,7 @@ export class LocalProgressStore implements ProgressStore {
     return this.mem;
   }
 
-  private write(d: Data): void {
+  private write(d: ProgressData): void {
     this.mem = d;
     try {
       this.getStorage()?.setItem(KEY, JSON.stringify(d));
@@ -114,48 +293,205 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   markComplete(slug: string) {
+    if (!slug) return;
     const d = this.read();
-    if (!d.completed.includes(slug))
+    if (!d.completed.includes(slug)) {
       this.write({ ...d, completed: [...d.completed, slug] });
+    }
   }
 
   getPoints() {
     return this.read().points;
   }
 
-  addPoints(n: number) {
-    if (n <= 0) return;
+  addPoints(n: number, now: Date = new Date()) {
+    if (!Number.isFinite(n) || n <= 0) return;
     const d = this.read();
-    this.write({ ...d, points: d.points + n });
+    const today = rollToday(d.today, now);
+    this.write({
+      ...d,
+      points: d.points + n,
+      today: { ...today, xp: today.xp + n },
+    });
   }
 
   getStreak(now: Date = new Date()): StreakState {
-    const s = this.read().streak;
-    if (!s.lastDay) return { count: 0, lastDay: null };
-    const alive =
-      s.lastDay === dayKey(now) || s.lastDay === dayKey(addDays(now, -1));
-    return { count: alive ? s.count : 0, lastDay: s.lastDay };
+    return computeStreak(this.read().streak, now);
   }
 
   touchStreak(now: Date = new Date()): StreakState {
     const d = this.read();
-    const today = dayKey(now);
-    if (d.streak.lastDay === today) return d.streak;
-    const continues = d.streak.lastDay === dayKey(addDays(now, -1));
-    const streak = {
-      count: continues ? d.streak.count + 1 : 1,
-      lastDay: today,
-    };
+    const streak = nextStreak(d.streak, now);
+    if (streak === d.streak) return streak;
     this.write({ ...d, streak });
     return streak;
   }
 
   getPlacement() {
-    return this.read().placement;
+    const p = this.read().placement;
+    return p ? { ...p } : null;
   }
 
   setPlacement(p: Placement) {
-    this.write({ ...this.read(), placement: p });
+    this.write({ ...this.read(), placement: { ...p } });
+  }
+
+  getDailyGoal(): number {
+    return this.read().dailyGoalXp;
+  }
+
+  setDailyGoal(xp: number): void {
+    if (!Number.isFinite(xp) || xp <= 0) return;
+    const d = this.read();
+    this.write({ ...d, dailyGoalXp: Math.round(xp) });
+  }
+
+  getToday(now: Date = new Date()): TodayProgress {
+    return rollToday(this.read().today, now);
+  }
+
+  getLessonStats(): Record<string, LessonStat> {
+    return cloneStats(this.read().lessonStats);
+  }
+
+  getMissedSlugs(): string[] {
+    return [...this.read().missedSlugs];
+  }
+
+  getBookmarks(): string[] {
+    return [...this.read().bookmarks];
+  }
+
+  toggleBookmark(slug: string): boolean {
+    const trimmed = slug.trim();
+    if (!trimmed) return false;
+    const d = this.read();
+    const exists = d.bookmarks.includes(trimmed);
+    const bookmarks = exists
+      ? d.bookmarks.filter((s) => s !== trimmed)
+      : [...d.bookmarks, trimmed];
+    this.write({ ...d, bookmarks });
+    return !exists;
+  }
+
+  completeLesson(
+    slug: string,
+    earnedPoints: number,
+    meta?: CompleteLessonMeta
+  ): void {
+    const trimmed = slug.trim();
+    if (!trimmed) return;
+    const now = meta?.now ?? new Date();
+    const d = this.read();
+    const today = rollToday(d.today, now);
+    const safeXp =
+      Number.isFinite(earnedPoints) && earnedPoints > 0 ? earnedPoints : 0;
+
+    const completed = d.completed.includes(trimmed)
+      ? d.completed
+      : [...d.completed, trimmed];
+
+    const hasAccuracy =
+      typeof meta?.accuracy === "number" && Number.isFinite(meta.accuracy);
+    const accuracy = hasAccuracy
+      ? clampAccuracy(meta!.accuracy!)
+      : meta?.hadMistake
+        ? 0
+        : 100;
+    const hadMistake = meta?.hadMistake ?? (hasAccuracy ? accuracy < 100 : false);
+
+    const prev = d.lessonStats[trimmed];
+    const lessonStats: Record<string, LessonStat> = {
+      ...d.lessonStats,
+      [trimmed]: {
+        bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, accuracy),
+        attempts: (prev?.attempts ?? 0) + 1,
+        lastPracticedAt: now.toISOString(),
+      },
+    };
+
+    const missedSlugs = hadMistake
+      ? d.missedSlugs.includes(trimmed)
+        ? d.missedSlugs
+        : [...d.missedSlugs, trimmed]
+      : d.missedSlugs.filter((s) => s !== trimmed);
+
+    this.write({
+      ...d,
+      completed,
+      points: d.points + safeXp,
+      streak: nextStreak(d.streak, now),
+      today: {
+        date: today.date,
+        xp: today.xp + safeXp,
+        lessons: today.lessons + 1,
+      },
+      lessonStats,
+      missedSlugs,
+    });
+  }
+
+  recordReview(
+    slugs: string[],
+    earnedPoints: number,
+    passedAll: boolean,
+    now: Date = new Date()
+  ): void {
+    const uniqueSlugs = dedupeStrings(slugs.map((s) => s.trim()));
+    const d = this.read();
+    const today = rollToday(d.today, now);
+    const safeXp =
+      Number.isFinite(earnedPoints) && earnedPoints > 0 ? earnedPoints : 0;
+
+    const streak =
+      uniqueSlugs.length > 0 || safeXp > 0 ? nextStreak(d.streak, now) : d.streak;
+
+    const lessonStats = cloneStats(d.lessonStats);
+    const nowIso = now.toISOString();
+    for (const slug of uniqueSlugs) {
+      const prev = lessonStats[slug];
+      lessonStats[slug] = {
+        bestAccuracy: passedAll
+          ? Math.max(prev?.bestAccuracy ?? 0, 100)
+          : prev?.bestAccuracy ?? 0,
+        attempts: (prev?.attempts ?? 0) + 1,
+        lastPracticedAt: passedAll
+          ? nowIso
+          : prev?.lastPracticedAt ?? nowIso,
+      };
+    }
+
+    const reviewedSet = new Set(uniqueSlugs);
+    const missedSlugs = passedAll
+      ? d.missedSlugs.filter((s) => !reviewedSet.has(s))
+      : d.missedSlugs;
+
+    this.write({
+      ...d,
+      points: d.points + safeXp,
+      streak,
+      today: {
+        ...today,
+        xp: today.xp + safeXp,
+      },
+      lessonStats,
+      missedSlugs,
+    });
+  }
+
+  getData(now: Date = new Date()): ProgressData {
+    const d = this.read();
+    return {
+      completed: [...d.completed],
+      points: d.points,
+      streak: computeStreak(d.streak, now),
+      placement: d.placement ? { ...d.placement } : null,
+      dailyGoalXp: d.dailyGoalXp,
+      today: rollToday(d.today, now),
+      lessonStats: cloneStats(d.lessonStats),
+      missedSlugs: [...d.missedSlugs],
+      bookmarks: [...d.bookmarks],
+    };
   }
 
   reset() {

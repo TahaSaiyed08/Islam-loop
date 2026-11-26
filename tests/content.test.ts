@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { lessonSchema } from "@/content/schema";
+import {
+  lessonSchema,
+  placementQuestionSchema,
+  tierFileSchema,
+  tierNumberSchema,
+} from "@/content/schema";
+import { getCatalog } from "@/lib/catalog";
 import {
   buildCatalog,
   effectiveStatus,
@@ -67,6 +73,52 @@ describe("lesson schema", () => {
       lessonSchema.safeParse(makeLesson({ mechanic: "timeline_builder" }))
         .success
     ).toBe(false);
+  });
+
+  it("supports tier numbers 11..30 and rejects 0 or 31", () => {
+    expect(tierNumberSchema.safeParse(11).success).toBe(true);
+    expect(tierNumberSchema.safeParse(30).success).toBe(true);
+    expect(tierNumberSchema.safeParse(0).success).toBe(false);
+    expect(tierNumberSchema.safeParse(31).success).toBe(false);
+
+    const l14 = makeLesson({ slug: "14.1.1", tier: 14 });
+    expect(lessonSchema.safeParse(l14).success).toBe(true);
+    expect(tierFileSchema.safeParse(tierFile(14, [l14])).success).toBe(true);
+    expect(
+      placementQuestionSchema.safeParse({
+        id: "p14",
+        tier: 14,
+        lesson: "14.1.1",
+        prompt: "p",
+        options: ["a", "b", "c"],
+        correct: 0,
+        explanation: "e",
+      }).success
+    ).toBe(true);
+  });
+});
+
+describe("dynamic catalog", () => {
+  it("sorts tier files numerically even past Tier 10", () => {
+    const c = buildCatalog(
+      [
+        tierFile(11, [makeLesson({ slug: "11.1.1", tier: 11 })]),
+        tierFile(2, [makeLesson({ slug: "2.1.1", tier: 2 })]),
+        tierFile(14, [makeLesson({ slug: "14.1.1", tier: 14 })]),
+        tierFile(1, [makeLesson({ slug: "1.1.1", tier: 1 })]),
+      ],
+      { questions: [] }
+    );
+    expect(c.tiers.map((t) => t.tier)).toEqual([1, 2, 11, 14]);
+  });
+
+  it("loads all real content/tier-*.json files sorted numerically", () => {
+    const c = getCatalog();
+    expect(c.tiers.length).toBeGreaterThanOrEqual(10);
+    const tierNums = c.tiers.map((t) => t.tier);
+    const sorted = [...tierNums].sort((a, b) => a - b);
+    expect(tierNums).toEqual(sorted);
+    expect(c.lessons.length).toBeGreaterThan(0);
   });
 });
 

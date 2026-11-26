@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { computePath, nextLessonSlug } from "@/lib/path";
-import { computePlacement } from "@/lib/placement";
+import { computePlacement, maxCatalogTier } from "@/lib/placement";
 
 const tiers = [
   {
@@ -57,6 +57,26 @@ describe("computePath", () => {
       "1.1.2"
     );
   });
+
+  it("supports paths with more than 10 tiers", () => {
+    const many = Array.from({ length: 12 }, (_, i) => ({
+      tier: i + 1,
+      lessons: [
+        { slug: `${i + 1}.1.1`, isCheckpoint: false },
+        { slug: `${i + 1}.4.3`, isCheckpoint: true },
+      ],
+    }));
+    const p = computePath(many, new Set(), 11);
+    expect(p[9].skipped).toBe(true);
+    expect(p[10].open).toBe(true);
+    expect(p[10].skipped).toBe(false);
+    expect(state(p, "11.1.1")).toBe("available");
+    expect(p[11].open).toBe(false);
+
+    const p2 = computePath(many, new Set(["11.1.1", "11.4.3"]), 11);
+    expect(p2[11].open).toBe(true);
+    expect(state(p2, "12.1.1")).toBe("available");
+  });
 });
 
 describe("computePlacement", () => {
@@ -81,13 +101,26 @@ describe("computePlacement", () => {
       ]).startTier
     ).toBe(1);
   });
-  it("steps over tiers with no questions and caps at Tier 10", () => {
+  it("steps over tiers with no questions and respects dynamic maxTier", () => {
     expect(
       computePlacement([
         { tier: 1, correct: true },
         { tier: 4, correct: true },
       ]).startTier
     ).toBe(5);
-    expect(computePlacement([{ tier: 10, correct: true }]).startTier).toBe(10);
+    expect(computePlacement([{ tier: 10, correct: true }], 10).startTier).toBe(
+      10
+    );
+    expect(computePlacement([{ tier: 10, correct: true }], 14).startTier).toBe(
+      11
+    );
+    expect(computePlacement([{ tier: 14, correct: true }], 14).startTier).toBe(
+      14
+    );
+    expect(computePlacement([{ tier: 11, correct: true }], 14).startTier).toBe(
+      12
+    );
+    expect(computePlacement([{ tier: 14, correct: true }]).startTier).toBe(14);
+    expect(maxCatalogTier([{ tier: 1 }, { tier: 14 }, { tier: 8 }])).toBe(14);
   });
 });
