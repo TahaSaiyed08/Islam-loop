@@ -24,9 +24,12 @@ type LessonButtonProps = {
   theme: UnitTheme;
 };
 
-// Ported from sanidhyy/duolingo-clone (MIT): the same zigzag (cycleLength 8, 40px
-// steps), 70px round 3D buttons, Start bubble and progress ring. The lesson id
-// became a slug and the states come from the ProgressStore.
+// Measured sinusoidal zigzag offsets (px) from signed-in Duolingo /learn
+// inspection (cycle of 8: 0, ±45, ±70, ±45) with tighter 12px/20px vertical gaps.
+const ZIGZAG_OFFSETS = [0, -45, -70, -45, 0, 45, 70, 45] as const;
+
+// Ported from sanidhyy/duolingo-clone (MIT): 70px round 3D buttons, Start bubble
+// and progress ring, tuned to Duolingo's measured curve and vertical rhythm.
 export const LessonButton = ({
   slug,
   title,
@@ -38,17 +41,10 @@ export const LessonButton = ({
   isFirst,
   theme,
 }: LessonButtonProps) => {
-  const cycleLength = 8;
-  const cycleIndex = index % cycleLength;
-
-  let indentationLevel;
-
-  if (cycleIndex <= 2) indentationLevel = cycleIndex;
-  else if (cycleIndex <= 4) indentationLevel = 4 - cycleIndex;
-  else if (cycleIndex <= 6) indentationLevel = 4 - cycleIndex;
-  else indentationLevel = cycleIndex - 8;
-
-  const rightPosition = indentationLevel * 40;
+  const cycleIndex = index % ZIGZAG_OFFSETS.length;
+  const rightPosition = ZIGZAG_OFFSETS[cycleIndex];
+  const isPeakStep =
+    cycleIndex === 2 || cycleIndex === 3 || cycleIndex === 6 || cycleIndex === 7;
 
   const locked = state === "locked";
   const isCompleted = state === "complete";
@@ -103,7 +99,7 @@ export const LessonButton = ({
         className="relative"
         style={{
           right: `${rightPosition}px`,
-          marginTop: isFirst && !isCompleted ? 60 : 24,
+          marginTop: isFirst && !isCompleted ? 52 : isPeakStep ? 20 : 12,
         }}
       >
         {current ? (

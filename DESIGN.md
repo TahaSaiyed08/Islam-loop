@@ -33,7 +33,7 @@ Nunito (self-hosted with `@fontsource-variable/nunito`, so builds need no networ
 - **Progress bar**: `16px` grey track, bright teal fill with a light highlight stripe.
 - **Feedback bar** (`app/lesson/footer.tsx`): `140px` desktop height; after Check, the bar turns teal or coral with `duo-slide-up`, an icon disc, a bold `24px/30px` verdict, the one-line reason, and a `150px+` `17px` uppercase Continue button (full width on phones).
 - **Modals** (`components/modals/`): `400px` max-width, `20px` radius, `32px` padding, centered `22px/28px` title, stacked `50px` 3D primary CTA and flat uppercase secondary action.
-- **Path & Navigation** (`app/(main)/learn/`, `components/mobile-bottom-nav.tsx`): 70px round nodes with an 8px edge in a zigzag (cycle of 8, 40px steps), a bouncing Start bubble and a progress ring on the current lesson, a crown on the checkpoint, Daily Quests card in the sticky rail, and a fixed `64px` bottom tab bar on mobile (`< lg`).
+- **Path & Navigation** (`app/(main)/learn/`, `components/mobile-bottom-nav.tsx`, `components/mobile-header.tsx`): 70px round nodes with an 8px edge along Duolingo's measured sinusoidal zigzag (`0, ±45, ±70, ±45` px; `12px`/`20px` vertical rhythm), a bouncing Start bubble and progress ring on the current lesson, a crown on the checkpoint, split desktop/mobile unit banners (`118px` desktop with `54px` Continue button; `98px` mobile with `56px` icon-only Continue action and `16px` side margin), `20px`-padded right-rail cards (`18px` Daily Quests progress bars, `44px` stats bar with `24px` gap below), a fixed `58px` mobile top bar, and a fixed `82px` mobile bottom tab bar (`< lg`).
 - **Sidebar**: original flat colour icons in place of the upstream art.
 
 ## Interaction

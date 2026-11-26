@@ -17,7 +17,7 @@ const MainLayout = ({ children }: PropsWithChildren) => {
       <Sidebar className="hidden lg:flex" />
       <main
         id="main"
-        className="h-full pb-20 pt-[50px] lg:pb-0 lg:pl-[256px] lg:pt-0"
+        className="h-full pb-24 pt-[58px] lg:pb-0 lg:pl-[256px] lg:pt-0"
       >
         <div className="mx-auto h-full max-w-[1056px] pt-6">{children}</div>
       </main>

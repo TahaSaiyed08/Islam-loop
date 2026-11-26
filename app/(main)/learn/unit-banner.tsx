@@ -30,12 +30,12 @@ export const UnitBanner = ({
     <div
       data-testid="unit-banner"
       className={cn(
-        "flex w-full items-center justify-between gap-x-4 rounded-2xl border-b-4 p-5 text-white",
+        "flex min-h-[98px] w-full items-center justify-between overflow-hidden rounded-2xl border-b-4 text-white lg:min-h-[118px] lg:gap-x-4 lg:p-4",
         theme.banner
       )}
     >
-      <div className="space-y-1.5">
-        <p className="flex flex-wrap items-center gap-x-3 text-[15px] font-extrabold uppercase tracking-wide">
+      <div className="space-y-1 px-4 py-3 lg:space-y-1.5 lg:p-0">
+        <p className="flex flex-wrap items-center gap-x-3 text-[15px] font-extrabold uppercase leading-6 tracking-wide">
           {label}
           {preview && (
             <span
@@ -46,21 +46,34 @@ export const UnitBanner = ({
             </span>
           )}
         </p>
-        <h3 className="text-[22px] font-extrabold leading-tight">{title}</h3>
+        <h3 className="text-[18px] font-extrabold leading-[22px] lg:text-[22px] lg:leading-[28px]">
+          {title}
+        </h3>
       </div>
 
       {href && (
-        <Link href={href} prefetch className="shrink-0">
-          <Button
-            size="lg"
-            variant="secondary"
-            tabIndex={-1}
-            className="hidden border-2 border-b-4 border-black/20 bg-transparent px-4 hover:bg-white/10 active:border-b-2 active:border-t-2 xl:flex"
+        <>
+          <Link
+            href={href}
+            prefetch
+            aria-label={`Continue ${label}`}
+            className="flex min-h-[44px] w-[56px] shrink-0 items-center justify-center self-stretch border-l-2 border-black/15 transition hover:bg-white/10 lg:hidden"
           >
-            <NotebookText className="mr-2" />
-            Continue
-          </Button>
-        </Link>
+            <NotebookText aria-hidden className="size-6" />
+          </Link>
+
+          <Link href={href} prefetch className="hidden shrink-0 lg:block">
+            <Button
+              size="lg"
+              variant="secondary"
+              tabIndex={-1}
+              className="flex h-[54px] gap-x-3 border-2 border-b-4 border-black/20 bg-transparent px-4 hover:bg-white/10 active:border-b-2 active:border-t-2"
+            >
+              <NotebookText aria-hidden className="size-6" />
+              Continue
+            </Button>
+          </Link>
+        </>
       )}
     </div>
   );

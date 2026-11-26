@@ -40,11 +40,13 @@ export const DailyQuests = () => {
 
   return (
     <div
-      className="space-y-4 rounded-2xl border-2 border-swan bg-white p-6"
+      className="space-y-4 rounded-2xl border-2 border-swan bg-white p-5"
       data-testid="daily-quests"
     >
       <div className="flex items-center justify-between">
-        <h3 className="text-xl font-extrabold text-eel">Daily Quests</h3>
+        <h3 className="text-[19px] font-extrabold leading-7 text-eel">
+          Daily Quests
+        </h3>
       </div>
 
       <ul className="space-y-4">
@@ -55,11 +57,11 @@ export const DailyQuests = () => {
 
           return (
             <li key={q.id} className="flex items-center gap-x-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-polar">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-polar">
                 {complete ? (
-                  <CheckCircle2 aria-hidden className="size-6 text-brand" />
+                  <CheckCircle2 aria-hidden className="size-7 text-brand" />
                 ) : (
-                  <Icon aria-hidden className={`size-6 ${q.iconColor}`} />
+                  <Icon aria-hidden className={`size-7 ${q.iconColor}`} />
                 )}
               </div>
 
@@ -72,7 +74,7 @@ export const DailyQuests = () => {
                 </div>
                 <Progress
                   value={pct}
-                  className="h-3"
+                  className="h-[18px]"
                   indicatorClassName={complete ? "bg-brand" : "bg-sand"}
                   aria-label={q.title}
                 />

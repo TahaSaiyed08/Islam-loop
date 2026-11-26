@@ -13,7 +13,7 @@ export const UserProgress = () => {
 
   return (
     <div
-      className="flex w-full items-center justify-between gap-x-2"
+      className="mb-2 flex h-[44px] w-full items-center justify-between gap-x-4"
       data-testid="stats"
     >
       <Button
