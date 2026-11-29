@@ -380,7 +380,9 @@ export function KidCompanion({
       {cheering && (
         <div
           role="status"
-          className="animate-duo-pop pointer-events-none absolute -top-9 z-20 whitespace-nowrap rounded-xl border-2 border-swan bg-card px-3 py-1 text-xs font-extrabold text-eel shadow-sm"
+          className={`animate-duo-pop pointer-events-none absolute -top-9 z-20 whitespace-nowrap rounded-xl border-2 border-swan bg-card px-3 py-1 text-xs font-extrabold text-eel shadow-sm ${
+            flip ? "right-0 sm:right-auto" : "left-0 sm:left-auto"
+          }`}
         >
           {ENCOURAGEMENTS[lineIndex]}
         </div>

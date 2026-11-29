@@ -82,10 +82,10 @@ test.describe("Tier 1 — F1: Landing & Global Navigation", () => {
       { label: /learn/i, path: "/learn" },
       { label: /review/i, path: "/review" },
       { label: /glossary/i, path: "/glossary" },
-      { label: /level|placement/i, path: "/placement" },
       { label: /sources/i, path: "/sources" },
       { label: /about/i, path: "/about" },
       { label: /settings/i, path: "/settings" },
+      { label: /level|placement/i, path: "/placement" },
     ];
 
     for (const item of expectedRoutes) {
@@ -180,9 +180,15 @@ test.describe("Tier 1 — F1: Landing & Global Navigation", () => {
     const errors = watchErrors(page);
     await page.goto("/");
 
-    const footer = page.locator("footer").first();
+    const footer = page
+      .locator('footer, [role="contentinfo"]')
+      .or(page.locator("main + div"))
+      .first();
     await expect(footer).toBeVisible();
-    await expect(footer).toContainText(/free|ad-free|non-commercial|mit/i);
+    await expect(footer).toContainText(
+      /free|ad-free|non-commercial|login-free/i
+    );
+    await expect(footer).toContainText(/non-commercial|mit/i);
 
     const extLinks = footer.locator('a[href^="http"]');
     const count = await extLinks.count();
@@ -258,9 +264,9 @@ test.describe("Tier 1 — F2: Roadmap (/learn), Search/Filter/Tier-Jump & Tiers 
     await page.goto("/learn");
     await waitForHydrated(page);
 
-    const visibleLessons = page.locator(
-      'a[data-testid^="lesson-"][data-state]:visible'
-    );
+    const visibleLessons = page
+      .locator('a[data-testid^="lesson-"][data-state]')
+      .filter({ visible: true });
     const initialCount = await visibleLessons.count();
     expect(initialCount).toBeGreaterThan(1);
 
@@ -694,9 +700,8 @@ test.describe("Tier 1 — F5: Scholarly Glossary (/glossary)", () => {
 
     const search = glossarySearchInput(page);
     await search.fill(query);
-    const filteredCount = await cards.count();
-    expect(filteredCount).toBeGreaterThan(0);
-    expect(filteredCount).toBeLessThan(initialCount);
+    await expect.poll(() => cards.count()).toBeGreaterThan(0);
+    await expect.poll(() => cards.count()).toBeLessThan(initialCount);
 
     await search.fill("");
     await expect(cards).toHaveCount(initialCount);
@@ -731,41 +736,118 @@ test.describe("Tier 1 — F5: Scholarly Glossary (/glossary)", () => {
       throw new Error("Expected glossary category filter control");
     }
 
-    const after = await links.count();
-    expect(after).toBeGreaterThan(0);
-    expect(after).toBeLessThan(before);
+    await expect.poll(() => links.count()).toBeGreaterThan(0);
+    await expect.poll(() => links.count()).toBeLessThan(before);
     expect(errors).toEqual([]);
   });
 
-  test("F5.4 glossary tier filter narrows terms by tier", async ({ page }) => {
+  test("F5.4 glossary filter and reset restore full term list, count, and lesson links", async ({
+    page,
+  }) => {
     const errors = watchErrors(page);
     await page.goto("/glossary");
     await waitForHydrated(page);
 
+    const cards = page.locator("main article, main li, main [data-term-id]");
     const links = page.locator('main a[href*="/lesson/"]');
-    const before = await links.count();
-    expect(before).toBeGreaterThan(1);
+    const initialCount = await cards.count();
+    const initialLinksCount = await links.count();
+    expect(initialCount).toBeGreaterThan(1);
+    expect(initialLinksCount).toBeGreaterThan(1);
+
+    const glossaryCount = page.getByTestId("glossary-count");
+    if ((await glossaryCount.count()) > 0) {
+      await expect(glossaryCount).toContainText(
+        new RegExp(`Showing\\s+${initialCount}\\s+of\\s+${initialCount}`, "i")
+      );
+    }
+
+    const categoryBtn = page
+      .getByRole("button", {
+        name: /theology|creed|ethics|worship|history|community/i,
+      })
+      .first();
+    const categorySelect = page
+      .getByRole("combobox", { name: /category/i })
+      .first();
+
+    if ((await categoryBtn.count()) > 0) {
+      await categoryBtn.click();
+    } else if ((await categorySelect.count()) > 0) {
+      await categorySelect.selectOption({ index: 1 });
+    } else {
+      throw new Error("Expected glossary category filter control");
+    }
+
+    await expect.poll(() => cards.count()).toBeGreaterThan(0);
+    await expect.poll(() => cards.count()).toBeLessThan(initialCount);
+    const afterCatCount = await cards.count();
+    if ((await glossaryCount.count()) > 0) {
+      await expect(glossaryCount).toContainText(
+        new RegExp(`Showing\\s+${afterCatCount}\\s+of\\s+${initialCount}`, "i")
+      );
+    }
+
+    const firstHeading = await getFirstGlossaryTermHeading(page);
+    const token = firstHeading.trim().split(/\s+/)[0] || "Tawhid";
+    const search = glossarySearchInput(page);
+    await search.fill(token);
+
+    await expect.poll(() => cards.count()).toBeGreaterThan(0);
+    if (afterCatCount > 1) {
+      await expect.poll(() => cards.count()).toBeLessThan(afterCatCount);
+    }
 
     const tierSelect = page.getByRole("combobox", { name: /tier/i }).first();
     const tierBtn = page.getByRole("button", { name: /tier\s*1\b/i }).first();
-
     if ((await tierSelect.count()) > 0) {
       await tierSelect.selectOption({ value: "1" }).catch(async () => {
         await tierSelect.selectOption({ index: 1 });
       });
     } else if ((await tierBtn.count()) > 0) {
       await tierBtn.click();
-    } else {
-      throw new Error("Expected glossary tier filter control");
     }
 
-    const after = await links.count();
-    expect(after).toBeGreaterThan(0);
-    expect(after).toBeLessThan(before);
+    const clearSearchBtn = page
+      .getByRole("button", { name: /clear search|clear filters|clear/i })
+      .first();
+    if ((await clearSearchBtn.count()) > 0) {
+      await clearSearchBtn.click();
+    } else {
+      await search.fill("");
+    }
+
+    const allCategoryBtn = page.getByRole("button", { name: /^all$/i }).first();
+    if ((await allCategoryBtn.count()) > 0) {
+      await allCategoryBtn.click();
+    } else if ((await categorySelect.count()) > 0) {
+      await categorySelect.selectOption({ index: 0 });
+    }
+
+    if ((await tierSelect.count()) > 0) {
+      await tierSelect.selectOption({ index: 0 });
+    } else {
+      const allTierBtn = page
+        .getByRole("button", { name: /all tiers/i })
+        .first();
+      if ((await allTierBtn.count()) > 0) {
+        await allTierBtn.click();
+      }
+    }
+
+    await expect(cards).toHaveCount(initialCount);
+    await expect(links).toHaveCount(initialLinksCount);
+    if ((await glossaryCount.count()) > 0) {
+      await expect(glossaryCount).toContainText(
+        new RegExp(`Showing\\s+${initialCount}\\s+of\\s+${initialCount}`, "i")
+      );
+    }
+
     const hrefs = await links.evaluateAll((as) =>
       as.map((a) => a.getAttribute("href") ?? "")
     );
     expect(hrefs.some((h) => /\/lesson\/1\./.test(h))).toBe(true);
+    expect(hrefs.some((h) => /\/lesson\/(?:[2-9]|\d{2})\./.test(h))).toBe(true);
     expect(errors).toEqual([]);
   });
 

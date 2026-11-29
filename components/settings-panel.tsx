@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { DAILY_GOAL_OPTIONS, DEFAULT_DAILY_GOAL_XP } from "@/lib/progress";
 import { useHydrated } from "@/lib/use-hydrated";
 import { useProgress } from "@/store/use-progress";
 import { type ThemeMode, useTheme } from "@/store/use-theme";
@@ -16,11 +17,21 @@ const THEME_OPTIONS: { mode: ThemeMode; label: string; icon: typeof Sun }[] = [
 ];
 
 export function SettingsPanel() {
-  const { ready, completed, points, streak, placement, reset } = useProgress();
+  const {
+    ready,
+    completed,
+    points,
+    streak,
+    placement,
+    dailyGoalXp,
+    setDailyGoal,
+    reset,
+  } = useProgress();
   const { mode, setMode } = useTheme();
   const hydrated = useHydrated();
   const [confirming, setConfirming] = useState(false);
   const [done, setDone] = useState(false);
+  const activeGoal = ready ? dailyGoalXp : DEFAULT_DAILY_GOAL_XP;
 
   return (
     <div className="space-y-8" data-hydrated={hydrated}>
@@ -62,6 +73,41 @@ export function SettingsPanel() {
 
       <section
         className="rounded-2xl border-2 border-swan bg-card p-6"
+        aria-labelledby="daily-goal"
+      >
+        <h2 id="daily-goal" className="text-xl font-extrabold text-eel">
+          Daily goal
+        </h2>
+        <p className="mt-1 text-wolf">
+          Choose how much XP to aim for each day in your Daily Quests.
+        </p>
+        <div
+          className="mt-4 grid grid-cols-3 gap-3"
+          role="radiogroup"
+          aria-label="Daily goal"
+        >
+          {DAILY_GOAL_OPTIONS.map((xp) => {
+            const active = activeGoal === xp;
+            return (
+              <Button
+                key={xp}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                variant={active ? "sidebarOutline" : "default"}
+                data-testid={`daily-goal-${xp}`}
+                className="h-12 min-h-[44px] px-2 sm:px-4"
+                onClick={() => setDailyGoal(xp)}
+              >
+                {xp} XP
+              </Button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        className="rounded-2xl border-2 border-swan bg-card p-6"
         aria-labelledby="saved"
       >
         <h2 id="saved" className="text-xl font-bold">
@@ -78,6 +124,8 @@ export function SettingsPanel() {
           <dd data-testid="stat-placement">
             {ready && placement ? placement.startTier : 1}
           </dd>
+          <dt className="text-muted-foreground">Daily XP goal</dt>
+          <dd data-testid="stat-daily-goal">{activeGoal} XP</dd>
         </dl>
       </section>
 

@@ -2,7 +2,7 @@
 
 Version 1.0 · 2026-11-24 · Owner: Taha
 
-This file holds the content rules (Part 1) and the quiz rules (Part 3) that every lesson follows. The lessons themselves live in `content/tier-1.json` … `content/tier-10.json` (the original Part 2 plans and Part 4 locked lessons were converted into that JSON), and the placement questions in `content/placement.json`.
+This file holds the content rules (Part 1) and the quiz rules (Part 3) that every lesson follows. The lessons themselves live in `content/tier-1.json` … `content/tier-14.json` (the original Part 2 plans and Part 4 locked lessons were converted into that JSON), and the placement questions in `content/placement.json`.
 
 ---
 
@@ -47,7 +47,7 @@ All Al-Islam.org content is for non-commercial use only, with the permission of 
 
 ### 1.4 Lesson template (every lesson has all of these)
 
-`slug` · `title` · `objective` · `hook` (a question) · `sources[]` (book, author, translator, edition, locator, url, quote) · `summary` · `familyNote` (optional; only when quoting the Prophet or a member of his family) · `mechanic` · `questions[]` (2–3 SELECT questions, 3 options each, exactly one correct) · `status`
+`slug` · `title` · `objective` · `hook` (a question) · `sources[]` (book, author, translator, edition, locator, url, quote) · `summary` · `familyNote` (optional; only when quoting the Prophet or a member of his family) · `mechanic` · `questions[]` (2–3 `SELECT` or `ORDER` questions: `SELECT` has 3 options with one correct, and `ORDER` / `timeline_builder` has 3–5 items in sequence) · `status`
 
 **Mechanics:**
 
@@ -63,14 +63,14 @@ All Al-Islam.org content is for non-commercial use only, with the permission of 
 
 ### 3.1 Placement quiz (on the landing page and in the "Start" flow; about 90 seconds)
 
-- **Q1–Q6** are the six questions drawn from Tiers 1–3.
-- **Q7–Q13**: one per tier from 4 to 10, each a conceptual question built from a **verified** lesson in that tier, using only that lesson's quote and summary.
+- **20 placement questions** live in `content/placement.json` (**14** currently visible across Tiers 1–14, with **6** remaining hidden until their linked `DRAFT` lessons are verified).
+- **Q1–Q6** (plus **Q1b**, **Q3b**, and **Q4b** as verified Qur'an-backed equivalents) cover Tiers 1–3, and **Q7–Q17** cover one per tier from 4 to 14 (**20** total in `content/placement.json`, with Q1–Q6 hidden while their linked Al-Islam.org lessons remain `DRAFT`), each a conceptual question built from a lesson in that tier using only its quote and summary.
 - **Placement rule:** a learner starts at the tier after the last tier whose questions they answered correctly in a row from Tier 1. Earlier tiers are marked "skipped". They aren't completed, and the learner can still open them.
 - Learners can skip the quiz and start at Tier 1.
 
 ### 3.2 Lesson questions
 
-Every lesson has 2–3 SELECT questions, 3 options each, exactly one correct, drawn only from its quote and summary. Wrong answers show the correct answer and a one-line explanation. No hearts and no penalties.
+Every lesson has 2–3 questions (`SELECT` with 3 options and one correct answer, or `ORDER` / `timeline_builder` with 3–5 items to place in sequence), drawn only from its quote and summary. Wrong answers show the correct answer and a one-line explanation. No hearts and no penalties.
 
 ### 3.3 Tier checkpoints
 

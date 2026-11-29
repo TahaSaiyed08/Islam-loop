@@ -4,11 +4,15 @@ export type ThemeMode = "light" | "dark" | "system";
 
 const STORAGE_KEY = "the-roadmap-theme";
 
-function applyThemeToDocument(mode: ThemeMode) {
-  if (typeof document === "undefined") return;
-  const prefersDark =
+function getPrefersDark(): boolean {
+  return (
     typeof window !== "undefined" &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches;
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
+}
+
+function applyThemeToDocument(mode: ThemeMode, prefersDark = getPrefersDark()) {
+  if (typeof document === "undefined") return;
   const isDark = mode === "dark" || (mode === "system" && prefersDark);
   document.documentElement.classList.toggle("dark", isDark);
   document.documentElement.style.colorScheme = isDark ? "dark" : "light";
@@ -34,6 +38,7 @@ function writeStoredTheme(mode: ThemeMode) {
 
 type ThemeStore = {
   mode: ThemeMode;
+  prefersDark: boolean;
   ready: boolean;
   init: () => void;
   setMode: (mode: ThemeMode) => void;
@@ -42,35 +47,39 @@ type ThemeStore = {
 
 export const useTheme = create<ThemeStore>((set, get) => ({
   mode: "light",
+  prefersDark: false,
   ready: false,
   init: () => {
     if (get().ready) return;
     const stored = readStoredTheme();
-    applyThemeToDocument(stored);
-    set({ mode: stored, ready: true });
+    const prefersDark = getPrefersDark();
+    applyThemeToDocument(stored, prefersDark);
+    set({ mode: stored, prefersDark, ready: true });
     if (typeof window !== "undefined") {
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
-      const onChange = () => {
-        if (get().mode === "system") applyThemeToDocument("system");
+      const onChange = (e?: MediaQueryListEvent) => {
+        const nextPrefers = e ? e.matches : mq.matches;
+        set({ prefersDark: nextPrefers });
+        if (get().mode === "system")
+          applyThemeToDocument("system", nextPrefers);
       };
       mq.addEventListener?.("change", onChange);
     }
   },
   setMode: (mode) => {
+    const prefersDark = getPrefersDark();
     writeStoredTheme(mode);
-    applyThemeToDocument(mode);
-    set({ mode, ready: true });
+    applyThemeToDocument(mode, prefersDark);
+    set({ mode, prefersDark, ready: true });
   },
   toggle: () => {
     const current = get().mode;
+    const prefersDark = getPrefersDark();
     const isCurrentlyDark =
-      current === "dark" ||
-      (current === "system" &&
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches);
+      current === "dark" || (current === "system" && prefersDark);
     const next: ThemeMode = isCurrentlyDark ? "light" : "dark";
     writeStoredTheme(next);
-    applyThemeToDocument(next);
-    set({ mode: next, ready: true });
+    applyThemeToDocument(next, prefersDark);
+    set({ mode: next, prefersDark, ready: true });
   },
 }));

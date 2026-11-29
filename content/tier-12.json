@@ -1,0 +1,768 @@
+{
+  "tier": 12,
+  "name": "Social Responsibility, Integrity & Stewardship",
+  "units": [
+    {
+      "unit": 1,
+      "name": "Trusts, Covenants & Honesty"
+    },
+    {
+      "unit": 2,
+      "name": "Fair Measure & Economic Balance"
+    },
+    {
+      "unit": 3,
+      "name": "Dignity in Giving & Caring for the Vulnerable"
+    },
+    {
+      "unit": 4,
+      "name": "Accountable Knowledge & Humility"
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "12.1.1",
+      "tier": 12,
+      "unit": 1,
+      "title": "Delivering Trusts & Judging Fairly",
+      "objective": "Connect fulfilling trusts and judging with fairness in Surah al-Nisa 4:58 as twin pillars of public and personal integrity.",
+      "hook": "Why does the Qur'an place returning what was entrusted to you right alongside judging fairly between people?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Nisa",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "4:58",
+          "url": "https://tanzil.net/#trans/en.qarai/4:58",
+          "quote": "Indeed Allah commands you to deliver the trusts to their [rightful] owners, and to judge with fairness when you judge between people. Excellent indeed is what Allah advises you. Indeed Allah is all-hearing, all-seeing."
+        }
+      ],
+      "summary": "Surah al-Nisa 4:58 commands two foundational responsibilities: returning every trust—whether property, confidence, or public duty—to its rightful owner, and judging with strict fairness when resolving disputes between people, remembering that Allah hears and sees all.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What two commands does 4:58 pair together?",
+          "options": [
+            "Delivering trusts to rightful owners and judging with fairness",
+            "Accumulating resources and avoiding public responsibilities",
+            "Favoring close friends and keeping disputes out of court"
+          ],
+          "correct": 0,
+          "explanation": "Verse 4:58 pairs returning trusts to their rightful owners with judging fairly between people."
+        },
+        {
+          "type": "select",
+          "prompt": "You oversee a shared community fund and a close relative asks for unrecorded priority access. Which response aligns with 4:58?",
+          "options": [
+            "Grant quiet preference to keep family harmony",
+            "Protect the trust and follow fair, equal rules",
+            "Split the fund without informing the donors"
+          ],
+          "correct": 1,
+          "explanation": "A community fund is a trust held for its rightful beneficiaries; fairness forbids bending the rules for personal ties."
+        },
+        {
+          "type": "select",
+          "prompt": "How does the closing sentence of 4:58 reinforce these duties?",
+          "options": [
+            "By reminding people that neighbors keep public records",
+            "By warning that disputes end social friendships",
+            "By stating that Allah is all-hearing and all-seeing"
+          ],
+          "correct": 2,
+          "explanation": "Remembering that Allah hears every promise and sees every decision anchors accountability even when no human watches."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "960514ec59fd2468"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.1.2",
+      "tier": 12,
+      "unit": 1,
+      "title": "Protecting Orphans & Honoring Covenants",
+      "objective": "Understand why Surah al-Isra 17:34 guards the orphan's wealth and makes every covenant accountable.",
+      "hook": "What reveals a society's true integrity faster than how it handles people who cannot defend their own rights?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Isra",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "17:34",
+          "url": "https://tanzil.net/#trans/en.qarai/17:34",
+          "quote": "Do not approach the orphan’s property except in the best manner, until he comes of age. Fulfill the covenants; indeed all covenants are accountable."
+        }
+      ],
+      "summary": "Surah al-Isra 17:34 forbids touching an orphan's property except in the way that best protects and grows it until adulthood, and commands fulfilling covenants because every promise carries real accountability.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Under 17:34, when is someone allowed to handle an orphan's property?",
+          "options": [
+            "Whenever the guardian needs temporary personal funds",
+            "Only in the best manner until the orphan comes of age",
+            "Only after the orphan leaves the town permanently"
+          ],
+          "correct": 1,
+          "explanation": "The verse restricts any involvement with an orphan's property strictly to 'the best manner' for the orphan's benefit until maturity."
+        },
+        {
+          "type": "select",
+          "prompt": "Why must covenants be fulfilled according to the end of 17:34?",
+          "options": [
+            "Because written contracts cost money to revise",
+            "Because every town requires formal witness seals",
+            "Because all covenants are accountable before God"
+          ],
+          "correct": 2,
+          "explanation": "The verse states plainly: 'Fulfill the covenants; indeed all covenants are accountable.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What shared principle connects guarding an orphan's property and keeping a promise?",
+          "options": [
+            "Both protect vulnerable trust from quiet exploitation",
+            "Both apply only to large commercial partnerships",
+            "Both allow exceptions whenever conditions turn inconvenient"
+          ],
+          "correct": 0,
+          "explanation": "An orphan relies on a guardian's honesty, just as any partner relies on someone keeping their word—both depend on faithful stewardship."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "22b736380a3d4342"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.1.3",
+      "tier": 12,
+      "unit": 1,
+      "title": "People Who Keep Their Word",
+      "objective": "Recognize keeping trusts and covenants in Surah al-Mu'minun 23:8 as a core trait of faithful character.",
+      "hook": "Can spiritual devotion be genuine if a person breaks promises when nobody is checking?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Mu'minun",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "23:8",
+          "url": "https://tanzil.net/#trans/en.qarai/23:8",
+          "quote": "and those who keep their trusts and covenants"
+        }
+      ],
+      "summary": "Surah al-Mu'minun 23:8 places faithful stewardship of trusts and commitments right in the Qur'an's portrait of flourishing believers—covering private secrets, borrowed goods, job duties, and spoken agreements alike.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What two related responsibilities are highlighted in 23:8?",
+          "options": [
+            "Winning debates and traveling widely",
+            "Speaking boldly and avoiding strangers",
+            "Keeping trusts and fulfilling covenants"
+          ],
+          "correct": 2,
+          "explanation": "Verse 23:8 identifies flourishing believers as 'those who keep their trusts and covenants.'"
+        },
+        {
+          "type": "select",
+          "prompt": "A friend shares a private struggle in confidence. Later, sharing it as a funny story would make you popular at a gathering. What does 23:8 require?",
+          "options": [
+            "Guard the confidence as an entrusted secret",
+            "Share the story without mentioning their full name",
+            "Tell one trusted friend and ask them to stay quiet"
+          ],
+          "correct": 0,
+          "explanation": "As the summary notes, trusts include private confidences as well as material goods and duties."
+        },
+        {
+          "type": "select",
+          "prompt": "You agreed to volunteer for an afternoon shift, then receive a much more exciting invitation. Which choice honors 23:8?",
+          "options": [
+            "Skip the shift silently and apologize next week",
+            "Keep your commitment unless properly covered by agreement",
+            "Arrive for ten minutes and leave early without notice"
+          ],
+          "correct": 1,
+          "explanation": "Keeping covenants means honoring spoken and written commitments reliably rather than dropping them for convenience."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "9a0ff06620fb68cf"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.2.1",
+      "tier": 12,
+      "unit": 2,
+      "title": "Full Measure & Even Balance",
+      "objective": "Apply Surah al-Isra 17:35 to honest trade, accurate measurement, and long-term accountability.",
+      "hook": "Why would a small error on a scale or invoice matter for your life's ultimate outcome?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Isra",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "17:35",
+          "url": "https://tanzil.net/#trans/en.qarai/17:35",
+          "quote": "When you measure, observe fully the measure, [and] weigh with an even balance. That is better and more favourable with respect to the outcome [in the Hereafter]."
+        }
+      ],
+      "summary": "Surah al-Isra 17:35 commands complete accuracy in trade and exchange: give full measure and weigh with an even balance. Even from a purely practical view, honesty builds lasting trust, and the verse adds that it brings a better outcome in the Hereafter.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What does 17:35 say about giving full measure and weighing with an even balance?",
+          "options": [
+            "It is better and more favorable in its ultimate outcome",
+            "It matters only when buyers inspect the scale closely",
+            "It slows down trade unless prices are raised first"
+          ],
+          "correct": 0,
+          "explanation": "Verse 17:35 affirms that honest measurement is 'better and more favourable with respect to the outcome [in the Hereafter].'"
+        },
+        {
+          "type": "select",
+          "prompt": "You notice a billing error in your favor on a client's invoice that the client did not catch. What aligns with 17:35?",
+          "options": [
+            "Leave it unchanged since the client approved it",
+            "Offset it silently on an unrelated future order",
+            "Correct the error promptly and return the difference"
+          ],
+          "correct": 2,
+          "explanation": "Observing full measure and an even balance means correcting inaccuracies even when the other side has not noticed."
+        },
+        {
+          "type": "select",
+          "prompt": "What broader lesson does 17:35 teach about everyday work and commerce?",
+          "options": [
+            "Material profit outweighs ethical conduct in business",
+            "Honesty in small exchanges shapes lasting moral worth",
+            "Only major contracts are subject to moral standards"
+          ],
+          "correct": 1,
+          "explanation": "Fairness on the scale turns routine work into an arena of integrity tied to one's ultimate outcome."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "564c0d0476280e94"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.2.2",
+      "tier": 12,
+      "unit": 2,
+      "title": "Cosmic Balance & Human Justice",
+      "objective": "Trace how Surah al-Rahman 55:7-9 connects the balance built into the cosmos with daily human fairness.",
+      "hook": "What do the stars in their courses have in common with an honest scale in a marketplace?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Rahman",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "55:7–9",
+          "url": "https://tanzil.net/#trans/en.qarai/55:7",
+          "quote": "He raised the heaven high and set up the balance, declaring, ‘Do not infringe the balance! Maintain the weights with justice, and do not shorten the balance!’"
+        }
+      ],
+      "summary": "Surah al-Rahman 55:7-9 links cosmic order with human ethics: God raised the sky and established the balance across creation, then addressed humanity directly—do not violate the balance, uphold weights with justice, and never fall short in fairness.",
+      "mechanic": "timeline_builder",
+      "questions": [
+        {
+          "type": "order",
+          "prompt": "Put the movement of thought in 55:7-9 in the order it appears.",
+          "items": [
+            "God raised the heaven and set up the balance",
+            "Command: do not infringe the balance",
+            "Maintain the weights with justice",
+            "Do not shorten the balance"
+          ],
+          "explanation": "Verses 55:7-9 move from God's creation of cosmic balance to three direct ethical imperatives for human fairness."
+        },
+        {
+          "type": "select",
+          "prompt": "In 55:7-9, what connects the natural order of the heavens with human weights and measures?",
+          "options": [
+            "Only scholars of astronomy can understand justice",
+            "Market rules expire when seasons change each year",
+            "Human fairness echoes the balance God set in creation"
+          ],
+          "correct": 2,
+          "explanation": "By placing human weights right after setting up the cosmic balance, the passage presents justice as harmony with creation's order."
+        },
+        {
+          "type": "select",
+          "prompt": "Which positive action accompanies the warnings in 55:9?",
+          "options": [
+            "Keep your prices hidden from competitors",
+            "Maintain the weights with justice",
+            "Avoid trading with neighboring towns"
+          ],
+          "correct": 1,
+          "explanation": "Alongside 'Do not infringe' and 'do not shorten,' 55:9 commands positively: 'Maintain the weights with justice.'"
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "98180ddd2934feba"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.2.3",
+      "tier": 12,
+      "unit": 2,
+      "title": "Rejecting Double Standards",
+      "objective": "Decode the sharp critique of hypocrisy in measure and fairness in Surah al-Mutaffifin 83:1-3.",
+      "hook": "Why is demanding exact fairness for yourself while cutting corners for others so corrosive?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Mutaffifin",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "83:1–3",
+          "url": "https://tanzil.net/#trans/en.qarai/83:1",
+          "quote": "Woe to the defrauders, who use short measures, who, when they measure [a commodity bought] from the people, take the full measure, but diminish when they measure or weigh for them."
+        }
+      ],
+      "summary": "Surah al-Mutaffifin 83:1-3 exposes the double standard of defrauders: when receiving goods from others they insist on every bit of the full measure, yet when giving to others they quietly shortchange the weight or measure.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What double standard do the defrauders practice in 83:2-3?",
+          "options": [
+            "They charge higher taxes during winter harvests",
+            "They take full measure from people, yet shortchange them",
+            "They refuse to accept coins from distant travelers"
+          ],
+          "correct": 1,
+          "explanation": "Verses 83:2-3 contrast insisting on full measure when buying with diminishing when measuring or weighing for others."
+        },
+        {
+          "type": "select",
+          "prompt": "How does 83:1-3 apply beyond literal grain or produce scales?",
+          "options": [
+            "Holding others to strict standards while excusing your own shortcuts",
+            "Comparing prices across multiple markets before buying",
+            "Negotiating clearly before signing a written agreement"
+          ],
+          "correct": 0,
+          "explanation": "The core moral flaw is asymmetry: demanding complete fairness for oneself while giving less than what is due to others."
+        },
+        {
+          "type": "select",
+          "prompt": "What tone does 83:1 take toward those who routinely use short measures?",
+          "options": [
+            "Mild hesitation over minor bookkeeping",
+            "Acceptance as a normal habit of commerce",
+            "An unmistakable warning: 'Woe to the defrauders'"
+          ],
+          "correct": 2,
+          "explanation": "The surah opens with 'Woe to the defrauders,' treating everyday dishonesty in exchange as a grave moral wrong."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "610b08bd49f0aed3"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.3.1",
+      "tier": 12,
+      "unit": 3,
+      "title": "Dignity Above Hurtful Charity",
+      "objective": "Understand why Surah al-Baqarah 2:263 values an honourable, forgiving word over charity accompanied by affront.",
+      "hook": "Can giving money actually do harm if it comes with condescension or humiliation?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Baqarah",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "2:263",
+          "url": "https://tanzil.net/#trans/en.qarai/2:263",
+          "quote": "An honourable reply [in response to the needy] and forgiving [their annoyance] is better than a charity followed by affront. Allah is all-sufficient, most forbearing."
+        }
+      ],
+      "summary": "Surah al-Baqarah 2:263 sets human dignity above material display: a kind, respectful word and patient forbearance when someone in need is insistent are better in God's sight than giving charity followed by insult or reminders of favor.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "According to 2:263, what is better than charity followed by affront?",
+          "options": [
+            "Keeping wealth strictly inside one's own family",
+            "Publicly listing every donation given to neighbors",
+            "An honourable reply and forgiving annoyance"
+          ],
+          "correct": 2,
+          "explanation": "Verse 2:263 states directly that an honourable reply and forgiving annoyance outweigh charity followed by hurt."
+        },
+        {
+          "type": "select",
+          "prompt": "Someone asks you for financial help you genuinely cannot provide right now. Which response honors 2:263?",
+          "options": [
+            "Scold them for asking so they do not return",
+            "Answer respectfully and preserve their dignity",
+            "Give a small sum while mocking their situation"
+          ],
+          "correct": 1,
+          "explanation": "Even when you cannot give money, an honourable, courteous response honors the person's dignity."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 2:263 close with 'Allah is all-sufficient, most forbearing'?",
+          "options": [
+            "God needs no one's gift and models patience toward people",
+            "Only wealthy scholars are expected to give charity",
+            "Material generosity matters more than respectful speech"
+          ],
+          "correct": 0,
+          "explanation": "Because Allah is all-sufficient, He does not need gifts tainted by cruelty; as the Most Forbearing, He values gentle patience."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "60120d22b0118f2a"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.3.2",
+      "tier": 12,
+      "unit": 3,
+      "title": "Mercy Toward Struggling Debtors",
+      "objective": "Recognize the ethical priority of respite and remission over harsh pressure in Surah al-Baqarah 2:280.",
+      "hook": "When someone owes you money and genuinely hits hard times, what does fairness look like?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Baqarah",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "2:280",
+          "url": "https://tanzil.net/#trans/en.qarai/2:280",
+          "quote": "If [the debtor] is in straits, let there be a respite until the time of ease; and if you remit [the debt] as charity, it will be better for you, should you know."
+        }
+      ],
+      "summary": "Surah al-Baqarah 2:280 sets a clear standard for lending: when a debtor falls into genuine hardship, grant breathing room until things ease—and forgiving the debt altogether as charity is even better for the lender's own soul.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What does 2:280 instruct when a borrower is genuinely in financial straits?",
+          "options": [
+            "Grant a respite until a time of ease",
+            "Add daily penalties to force faster payment",
+            "Seize essential household tools at once"
+          ],
+          "correct": 0,
+          "explanation": "Verse 2:280 directs: 'If [the debtor] is in straits, let there be a respite until the time of ease.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What higher step beyond waiting does 2:280 commend to those who can afford it?",
+          "options": [
+            "Shaming the borrower publicly",
+            "Selling the debt to collectors",
+            "Remitting the debt as charity"
+          ],
+          "correct": 2,
+          "explanation": "The verse adds: 'and if you remit [the debt] as charity, it will be better for you, should you know.'"
+        },
+        {
+          "type": "select",
+          "prompt": "A trustworthy friend borrowed money from you and then lost their job. You do not urgently need the money back. Which response reflects 2:280?",
+          "options": [
+            "Call daily to remind them of the exact date",
+            "Give them breathing room or forgive part as charity",
+            "Refuse to speak until every coin is repaid"
+          ],
+          "correct": 1,
+          "explanation": "Granting respite until ease—or forgiving what you can—places human relief above compounding pressure."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "b2e84b3b9de325d2"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.3.3",
+      "tier": 12,
+      "unit": 3,
+      "title": "Climbing the Uphill Path",
+      "objective": "Identify the concrete acts of liberation, care, patience, and compassion that define 'the uphill task' in Surah al-Balad 90:12-17.",
+      "hook": "Why does the Qur'an compare caring for the vulnerable to climbing a steep mountain pass?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Balad",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "90:12–17",
+          "url": "https://tanzil.net/#trans/en.qarai/90:12",
+          "quote": "And what will show you what is the uphill task? [It is] the freeing of a slave, or feeding, during days of [general] starvation, an orphan among relatives or a needy man in desolation, while being one of those who have faith and enjoin one another to patience, and enjoin one another to compassion."
+        }
+      ],
+      "summary": "Surah al-Balad 90:12-17 defines true moral elevation as an 'uphill task' rather than easy lip service: liberating those in bondage, sharing food during severe scarcity with vulnerable orphans and the destitute, and standing among believers who encourage one another to patience and compassion.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Which concrete actions belong to 'the uphill task' in 90:13-16?",
+          "options": [
+            "Accumulating reserves and waiting for easier seasons",
+            "Freeing someone from bondage and feeding the vulnerable in famine",
+            "Debating charity rules without helping anyone nearby"
+          ],
+          "correct": 1,
+          "explanation": "Verses 90:13-16 name freeing a slave and feeding an orphan relative or needy person during days of general starvation."
+        },
+        {
+          "type": "select",
+          "prompt": "What two virtues do people on this path urge one another toward in 90:17?",
+          "options": [
+            "Patience and compassion",
+            "Silence and withdrawal",
+            "Wealth and reputation"
+          ],
+          "correct": 0,
+          "explanation": "Verse 90:17 describes those who have faith and 'enjoin one another to patience, and enjoin one another to compassion.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 90:14-16 specify 'during days of [general] starvation'?",
+          "options": [
+            "Because generosity only applies during winter months",
+            "Because public recognition is highest during hard times",
+            "Because sharing when resources are scarce tests real care"
+          ],
+          "correct": 2,
+          "explanation": "Giving away food when everyone feels scarcity is an uphill moral effort—proving genuine solidarity with the vulnerable."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "bbb669026d961ea7"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.4.1",
+      "tier": 12,
+      "unit": 4,
+      "title": "Accountable Hearing, Sight & Heart",
+      "objective": "Apply Surah al-Isra 17:36 to disciplined speech, information ethics, and inner moral accountability.",
+      "hook": "What happens to a community when people repeat claims they have never actually verified?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Isra",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "17:36",
+          "url": "https://tanzil.net/#trans/en.qarai/17:36",
+          "quote": "Do not pursue that of which you have no knowledge. Indeed hearing, eyesight, and the heart—all of these are accountable."
+        }
+      ],
+      "summary": "Surah al-Isra 17:36 establishes intellectual and moral discipline: do not follow, accuse, or act upon claims you do not actually know to be true. Every human faculty of perception and judgment—hearing, eyesight, and the heart—carries accountability.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Which three human faculties does 17:36 declare accountable?",
+          "options": [
+            "Wealth, status, and ancestry",
+            "Strength, speed, and memory",
+            "Hearing, eyesight, and the heart"
+          ],
+          "correct": 2,
+          "explanation": "Verse 17:36 lists them explicitly: 'Indeed hearing, eyesight, and the heart—all of these are accountable.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What practical rule opens 17:36?",
+          "options": [
+            "Trust every story heard from multiple friends",
+            "Do not pursue that of which you have no knowledge",
+            "Keep your opinions hidden from every discussion"
+          ],
+          "correct": 1,
+          "explanation": "The verse commands: 'Do not pursue that of which you have no knowledge,' barring conjecture and unverified accusations."
+        },
+        {
+          "type": "select",
+          "prompt": "A dramatic rumor about a neighbor's motive circulates online with zero proof. Which habit follows 17:36?",
+          "options": [
+            "Refuse to repeat or act on unverified claims",
+            "Share it with a note asking others to guess",
+            "Assume it is partly true because many shared it"
+          ],
+          "correct": 0,
+          "explanation": "Since hearing, sight, and heart are accountable, responsible believers neither accept nor spread claims without real knowledge."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "7ebbc14f8d4f649b"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.4.2",
+      "tier": 12,
+      "unit": 4,
+      "title": "Walking Gently on the Earth",
+      "objective": "Understand how Surah al-Isra 17:37 grounds human humility in realistic perspective on our limits.",
+      "hook": "Why does arrogance look ridiculous the moment you measure yourself against the earth and mountains?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Isra",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "17:37",
+          "url": "https://tanzil.net/#trans/en.qarai/17:37",
+          "quote": "Do not walk exultantly on the earth. Indeed, you will neither pierce the earth, nor reach the mountains in height."
+        }
+      ],
+      "summary": "Surah al-Isra 17:37 counters human arrogance with gentle realism: do not stride across the earth in pride, for human power cannot tear through the ground beneath our feet or match the mountains rising above us.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What vivid reality check does 17:37 give against walking exultantly?",
+          "options": [
+            "You will neither pierce the earth nor reach the mountains",
+            "Your footsteps will vanish as soon as rainfall begins",
+            "Travelers from other towns will criticize your manners"
+          ],
+          "correct": 0,
+          "explanation": "Verse 17:37 reminds humanity of physical scale: no amount of swagger lets anyone pierce the earth or equal the mountains in height."
+        },
+        {
+          "type": "select",
+          "prompt": "After earning a prestigious award, you feel tempted to look down on newcomers at work. Which reminder from 17:37 restores perspective?",
+          "options": [
+            "Awards expire quickly in changing job markets",
+            "Human greatness stays modest beside creation's scale",
+            "Newcomers rarely notice how senior staff behave"
+          ],
+          "correct": 1,
+          "explanation": "Recognizing our true scale in God's creation strips away arrogance and keeps achievement grounded in humility."
+        },
+        {
+          "type": "select",
+          "prompt": "How does 17:37 complement 17:36 (avoiding unverified claims) at the close of this unit?",
+          "options": [
+            "Both encourage withdrawing completely from public life",
+            "Both focus solely on mountain travel and trade routes",
+            "Both teach restraint—intellectual humility and humble bearing"
+          ],
+          "correct": 2,
+          "explanation": "Verse 17:36 guards the mind against claiming what it does not know, while 17:37 guards the heart and posture against pride."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "42527a285c1ac7ed"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "12.4.3",
+      "tier": 12,
+      "unit": 4,
+      "title": "Tier 12 Checkpoint",
+      "objective": "Review the ethics of trusts, covenants, fair measure, dignified giving, accountable knowledge, and humility across Tier 12.",
+      "hook": "How do honesty in private, fairness in trade, and tenderness toward the vulnerable form one coherent ethic?",
+      "sources": [],
+      "summary": "Tier 12 weaves social responsibility from the inside out: guarding trusts, orphans' rights, and covenants; upholding exact fairness in trade and resisting double standards; putting human dignity above hurtful giving; easing hardship; verifying knowledge; and walking humbly on earth.",
+      "mechanic": "boss_checkpoint",
+      "questions": [],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": []
+      }
+    }
+  ]
+}

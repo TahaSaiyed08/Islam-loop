@@ -47,22 +47,22 @@
           "type": "select",
           "prompt": "What does the quoted line say about the Prophets and shepherding?",
           "options": [
-            "All the Prophets were shepherds for some time before prophethood",
-            "Only Muhammad kept sheep",
-            "Shepherds were never leaders"
+            "Only Muhammad ever tended flocks in youth",
+            "All the Prophets were shepherds for some time",
+            "Shepherds were never chosen for leadership"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The quote says all the Prophets were shepherds for some time."
         },
         {
           "type": "select",
           "prompt": "Which quality did pastoral work cultivate, according to Chapter 9?",
           "options": [
-            "Patience and forbearance",
-            "Competition",
-            "Haste"
+            "Fierce competition",
+            "Impatient haste",
+            "Patience and forbearance"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "The chapter says it cultivated gradual patience and forbearance."
         }
       ],
@@ -70,7 +70,7 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 9: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_9_sheperd_merchant.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -105,8 +105,8 @@
           "prompt": "What inspired Khadijah's regard for Muhammad, in the quote?",
           "options": [
             "His truthfulness, honesty and good morals",
-            "His wealth",
-            "His family name alone"
+            "His inherited wealth and extensive property",
+            "His prominent family standing alone"
           ],
           "correct": 0,
           "explanation": "She names truthfulness, honesty and good morals."
@@ -115,11 +115,11 @@
           "type": "select",
           "prompt": "You are offered extra pay beyond what was agreed. Which response matches the chapter's example?",
           "options": [
+            "Keep the extra payment quietly",
             "Accept only what was agreed",
-            "Take the extra quietly",
-            "Demand even more"
+            "Demand even more next time"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "He accepted only the originally agreed pay even when offered extra."
         }
       ],
@@ -127,7 +127,7 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 9: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_9_sheperd_merchant.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -161,11 +161,11 @@
           "type": "select",
           "prompt": "In Abu Talib's words, wealth is...",
           "options": [
-            "A passing shadow",
-            "Something permanent",
-            "The best measure of a person"
+            "Something permanent and lasting",
+            "The truest measure of a person",
+            "A passing shadow"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "He calls wealth a passing shadow."
         },
         {
@@ -173,8 +173,8 @@
           "prompt": "In the same words, what is permanent?",
           "options": [
             "Origin and lineage",
-            "Property",
-            "Trade profit"
+            "Private property",
+            "Trading profits"
           ],
           "correct": 0,
           "explanation": "Origin and lineage are called something permanent."
@@ -184,9 +184,141 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 9: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_9_sheperd_merchant.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "3.1.4",
+      "tier": 3,
+      "unit": 1,
+      "title": "A Great Moral Character",
+      "objective": "Recognize the Qur'an's direct testimony to Prophet Muhammad's noble moral character in Surah al-Qalam 68:4.",
+      "hook": "Why does the Qur'an single out character—rather than wealth or power—as the Prophet's defining mark?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Qalam",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "68:4",
+          "url": "https://tanzil.net/#trans/en.qarai/68:4",
+          "quote": "and indeed you possess a great character."
+        }
+      ],
+      "summary": "Surah al-Qalam 68:4 addresses the Prophet directly, affirming that he stands upon a great moral character—placing integrity and virtue at the heart of his mission.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What does Surah al-Qalam 68:4 directly affirm about the Prophet?",
+          "options": [
+            "That he possessed vast material wealth",
+            "That he possesses a great character",
+            "That he sought political supremacy"
+          ],
+          "correct": 1,
+          "explanation": "Surah al-Qalam 68:4 states plainly: 'and indeed you possess a great character.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What priority does 68:4 suggest for evaluating spiritual leadership?",
+          "options": [
+            "Social status outweighs daily conduct",
+            "Eloquent speech replaces moral integrity",
+            "Moral character stands at the center"
+          ],
+          "correct": 2,
+          "explanation": "By honoring the Prophet for his great character, the verse centers ethical integrity above worldly status."
+        },
+        {
+          "type": "select",
+          "prompt": "When facing unfair criticism, which response reflects the standard praised in 68:4?",
+          "options": [
+            "Holding firmly to patience and honorable conduct",
+            "Returning every insult with sharper language",
+            "Abandoning fairness until others change first"
+          ],
+          "correct": 0,
+          "explanation": "Great character means upholding dignity, honesty, and restraint even under pressure."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "13f276fe40ee074f"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "3.1.5",
+      "tier": 3,
+      "unit": 1,
+      "title": "A Good Exemplar in Conduct",
+      "objective": "Understand Surah al-Ahzab 33:21's portrayal of the Messenger as a living moral exemplar for those mindful of God.",
+      "hook": "What makes a moral example worth following across completely different times and places?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Ahzab",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "33:21",
+          "url": "https://tanzil.net/#trans/en.qarai/33:21",
+          "quote": "There is certainly a good exemplar for you in the Apostle of Allah—for those who look forward to Allah and the Last Day, and remember Allah much."
+        }
+      ],
+      "summary": "Surah al-Ahzab 33:21 presents the Apostle of Allah as a good exemplar for believers, connecting moral emulation with hope in God, awareness of accountability, and frequent remembrance of Allah.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "According to 33:21, what is found in the Apostle of Allah?",
+          "options": [
+            "A passing historical custom",
+            "A good exemplar for believers",
+            "A rule limited to one town"
+          ],
+          "correct": 1,
+          "explanation": "Surah al-Ahzab 33:21 calls the Apostle of Allah a 'good exemplar' for those who seek God."
+        },
+        {
+          "type": "select",
+          "prompt": "Which inner qualities does 33:21 pair with following that exemplar?",
+          "options": [
+            "Seeking public praise and personal comfort",
+            "Debating endlessly over minor details",
+            "Hoping in Allah, the Last Day, and remembrance"
+          ],
+          "correct": 2,
+          "explanation": "The verse specifies those who look forward to Allah and the Last Day and remember Allah much."
+        },
+        {
+          "type": "select",
+          "prompt": "How can a learner apply 33:21 in daily ethical decisions?",
+          "options": [
+            "Measure choices against mercy, honesty, and remembrance of God",
+            "Imitate outward habits while ignoring how others are treated",
+            "Save moral reflection solely for major public events"
+          ],
+          "correct": 0,
+          "explanation": "Following a moral exemplar joins remembrance of God with practical integrity in everyday life."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "f5e89ce55ad8652e"
         ],
         "method": "script"
       }
@@ -218,22 +350,22 @@
           "type": "select",
           "prompt": "Why was Ethiopia chosen as a refuge?",
           "options": [
-            "Its ruler was just and nobody was oppressed there",
-            "It was close to Makkah",
-            "Its people shared the same background"
+            "It was the closest city to Makkah",
+            "Its ruler was just and opposed oppression",
+            "Its people shared the same tribal roots"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The quote cites a mighty and just ruler under whom nobody is oppressed."
         },
         {
           "type": "select",
           "prompt": "Which priority is behind the Prophet's guidance?",
           "options": [
-            "Safety and justice",
             "Familiar surroundings",
-            "Trade opportunities"
+            "Trade opportunities",
+            "Safety and justice"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "The chapter stresses the ruler's justice."
         }
       ],
@@ -241,7 +373,7 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 17: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_17_first_migration.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -275,9 +407,9 @@
           "type": "select",
           "prompt": "Which duty does the quote say the Prophet ordered?",
           "options": [
-            "Returning the things entrusted to us by others",
-            "Keeping every gift received",
-            "Avoiding neighbours"
+            "Returning the things entrusted to us",
+            "Keeping every item given in trust",
+            "Avoiding contact with neighbours"
           ],
           "correct": 0,
           "explanation": "The quote says to return the things entrusted by others."
@@ -286,11 +418,11 @@
           "type": "select",
           "prompt": "How does the quote say to treat kin and neighbours?",
           "options": [
-            "To behave well with them",
             "To keep away from them",
+            "To behave well with them",
             "To compete with them"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "It says to behave well with our kinsmen and neighbours."
         }
       ],
@@ -298,7 +430,7 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 17: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_17_first_migration.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -332,11 +464,11 @@
           "type": "select",
           "prompt": "What did the Negus do with the envoys' gifts?",
           "options": [
-            "Returned them rather than sell justice",
-            "Kept them quietly",
-            "Shared them with the court"
+            "Kept them quietly in the treasury",
+            "Distributed them among the court",
+            "Returned them rather than sell justice"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "The chapter says he returned the gifts."
         },
         {
@@ -344,8 +476,8 @@
           "prompt": "Pressure builds to dismiss a weaker party unheard. Which response matches the chapter?",
           "options": [
             "Hear them fully before deciding",
-            "Decide for the powerful side",
-            "Delay forever"
+            "Decide quickly for the stronger side",
+            "Delay the hearing indefinitely"
           ],
           "correct": 0,
           "explanation": "The Negus refused to expel the refugees without hearing them first."
@@ -355,9 +487,141 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 17: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_17_first_migration.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "3.2.4",
+      "tier": 3,
+      "unit": 2,
+      "title": "A Mercy to All the Nations",
+      "objective": "Explore the universal scope of Prophetic mercy declared in Surah al-Anbiya 21:107.",
+      "hook": "Does the Prophet's mercy stop at one group, or is its horizon wider than borders and backgrounds?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Anbiya",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "21:107",
+          "url": "https://tanzil.net/#trans/en.qarai/21:107",
+          "quote": "We did not send you but as a mercy to all the nations."
+        }
+      ],
+      "summary": "Surah al-Anbiya 21:107 states that Prophet Muhammad was sent solely as a mercy to all the nations, defining compassion toward every community as the essence of his message.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "How does 21:107 describe the purpose of sending the Prophet?",
+          "options": [
+            "As a privilege for a single tribe",
+            "As a source of pride over neighbors",
+            "As a mercy to all the nations"
+          ],
+          "correct": 2,
+          "explanation": "Surah al-Anbiya 21:107 declares: 'We did not send you but as a mercy to all the nations.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Someone claims compassion applies only within one's own circle. How does 21:107 answer?",
+          "options": [
+            "Prophetic mercy extends broadly to all the nations",
+            "Compassion depends on shared ancestry alone",
+            "Strangers should be treated with suspicion first"
+          ],
+          "correct": 0,
+          "explanation": "The phrase 'all the nations' establishes a universal horizon of mercy without narrow exclusion."
+        },
+        {
+          "type": "select",
+          "prompt": "In a diverse neighbourhood, which attitude reflects 21:107?",
+          "options": [
+            "Offering fairness only when asked publicly",
+            "Bringing kindness, fairness, and relief to everyone",
+            "Keeping goodwill strictly within your own group"
+          ],
+          "correct": 1,
+          "explanation": "Reflecting a mercy to all the nations means extending genuine care and fairness beyond one's own circle."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "920c674136038672"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "3.2.5",
+      "tier": 3,
+      "unit": 2,
+      "title": "Gentleness, Forgiveness & Counsel",
+      "objective": "Trace how Surah Al 'Imran 3:159 connects Prophetic gentleness with pardoning others, consultation, and reliance on God.",
+      "hook": "When people around you make mistakes under stress, does harshness unite a community or scatter it?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Al 'Imran",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "3:159",
+          "url": "https://tanzil.net/#trans/en.qarai/3:159",
+          "quote": "It is by Allah’s mercy that you are gentle to them; had you been harsh and hardhearted, they would have surely scattered from around you. So excuse them and plead for forgiveness for them, and consult them in the affairs, and once you are resolved, put your trust in Allah. Indeed Allah loves those who trust in Him."
+        }
+      ],
+      "summary": "Surah Al 'Imran 3:159 links the Prophet's gentleness directly to divine mercy, noting that harshness drives people away and instructing him to excuse others, seek forgiveness for them, consult them in affairs, and trust in Allah once resolved.",
+      "mechanic": "timeline_builder",
+      "questions": [
+        {
+          "type": "order",
+          "prompt": "Put the sequence of leadership steps in Surah Al 'Imran 3:159 in order.",
+          "items": [
+            "Excuse them",
+            "Plead for forgiveness for them",
+            "Consult them in the affairs",
+            "Once resolved, put your trust in Allah"
+          ],
+          "explanation": "Verse 3:159 moves from pardoning and praying for others to open consultation and trusting reliance on God."
+        },
+        {
+          "type": "select",
+          "prompt": "According to 3:159, what would have happened if the Prophet had been harsh and hardhearted?",
+          "options": [
+            "People would have obeyed out of quiet fear",
+            "They would have scattered from around him",
+            "No consultation would have been necessary"
+          ],
+          "correct": 1,
+          "explanation": "The verse states explicitly that harshness and hardheartedness would have caused people to scatter."
+        },
+        {
+          "type": "select",
+          "prompt": "In a group decision where feelings are tense, what does 3:159 model?",
+          "options": [
+            "Making rigid unilateral demands without listening",
+            "Refusing to pardon past errors before moving forward",
+            "Responding gently, consulting others, and acting with trust"
+          ],
+          "correct": 2,
+          "explanation": "Prophetic leadership in 3:159 combines mercy, forgiveness, consultation, and resolute trust in God."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "d6cc8d03c62cf4a8"
         ],
         "method": "script"
       }
@@ -399,22 +663,22 @@
           "type": "select",
           "prompt": "In the garden, how did the Prophet turn to God?",
           "options": [
+            "With silent bitterness",
             "With honest admission of weakness",
-            "With bitterness",
-            "With silence and despair"
+            "With hopeless despair"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "He presented his weakness and lack of strength before God."
         },
         {
           "type": "select",
           "prompt": "After public rejection, which response matches the chapter?",
           "options": [
-            "Turn to God in grounded honesty",
-            "Answer in anger",
-            "Give up all effort"
+            "Answer the crowd in anger",
+            "Abandon all future effort",
+            "Turn to God in grounded honesty"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "He turned to God rather than bitterness or despair."
         }
       ],
@@ -422,7 +686,7 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 23: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_23_journey_taif.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null,
           null
@@ -469,8 +733,8 @@
           "prompt": "How did the Prophet speak of Yunus?",
           "options": [
             "As his brother, a Prophet like himself",
-            "As a stranger",
-            "As a rival"
+            "As a distant historical stranger",
+            "As a rival from another tradition"
           ],
           "correct": 0,
           "explanation": "He said: My brother Yunus was Allah's Prophet like myself."
@@ -480,7 +744,7 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 23: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_23_journey_taif.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -514,22 +778,22 @@
           "type": "select",
           "prompt": "What did Mut'am bin Adi do for the Prophet?",
           "options": [
+            "Opposed his safe return to the city",
             "Escorted him safely back into Makkah",
-            "Opposed his return",
-            "Ignored him"
+            "Ignored his request for protection"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The chapter says he escorted the Prophet back into Makkah."
         },
         {
           "type": "select",
           "prompt": "How did the Prophet treat that kindness later?",
           "options": [
-            "He remembered it with gratitude",
-            "He forgot it",
-            "He refused to mention it"
+            "He forgot about it entirely",
+            "He refused to mention it publicly",
+            "He remembered it with gratitude"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "After Badr he remembered Mut'am's kindness with profound gratitude."
         }
       ],
@@ -537,9 +801,75 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 23: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_23_journey_taif.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "3.3.4",
+      "tier": 3,
+      "unit": 3,
+      "title": "Deep Concern and Compassion",
+      "objective": "Identify the Prophet's deep empathy and care for human hardship in Surah at-Tawbah 9:128.",
+      "hook": "How does a true guide feel when the people around him are suffering?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah at-Tawbah",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "9:128",
+          "url": "https://tanzil.net/#trans/en.qarai/9:128",
+          "quote": "There has certainly come to you an apostle from among yourselves. Grievous to him is your distress; he has deep concern for you, and is most kind and merciful to the faithful."
+        }
+      ],
+      "summary": "Surah at-Tawbah 9:128 portrays the Prophet as someone from among the people themselves—deeply pained by their distress, earnestly concerned for their wellbeing, and exceptionally kind and merciful.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "How does 9:128 say the Prophet feels about people's distress?",
+          "options": [
+            "Grievous to him is their distress",
+            "Distant from their everyday struggles",
+            "Concerned solely with outward rules"
+          ],
+          "correct": 0,
+          "explanation": "Surah at-Tawbah 9:128 states: 'Grievous to him is your distress; he has deep concern for you.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Which two qualities conclude the verse's description of the Prophet toward the faithful?",
+          "options": [
+            "Strict and unapproachable",
+            "Most kind and merciful",
+            "Quiet and detached"
+          ],
+          "correct": 1,
+          "explanation": "The verse closes by calling him 'most kind and merciful to the faithful.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What does calling the Prophet 'from among yourselves' highlight alongside his compassion?",
+          "options": [
+            "He stood aloof from ordinary human sorrow",
+            "He judged others without sharing their burdens",
+            "He truly understood and felt for human hardship"
+          ],
+          "correct": 2,
+          "explanation": "Being from among the people and grieving over their distress shows empathy grounded in lived solidarity."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "3bf00844ccc76a86"
         ],
         "method": "script"
       }
@@ -572,8 +902,8 @@
           "prompt": "How did the Prophet respond to the death of his son Ibrahim?",
           "options": [
             "He wept openly while submitting to God's will",
-            "He hid all emotion",
-            "He turned away from God"
+            "He concealed all emotion from everyone nearby",
+            "He turned away from prayer in deep despair"
           ],
           "correct": 0,
           "explanation": "He wept openly while submitting to God's will."
@@ -582,11 +912,11 @@
           "type": "select",
           "prompt": "Someone says grief contradicts faith. What does the chapter's example say?",
           "options": [
-            "Weeping is a sign of mercy and compassion, not weakness",
-            "Weeping shows weak faith",
-            "Grief should never be shown"
+            "Weeping reveals weak and unsteady faith",
+            "Weeping is a sign of mercy and compassion",
+            "Grief should always be hidden in public"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The Prophet explained that weeping for loved ones is mercy and compassion."
         }
       ],
@@ -594,7 +924,7 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 55: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_55_prophet_mourning_his_son.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -628,11 +958,11 @@
           "type": "select",
           "prompt": "What did the Prophet do at his son's grave?",
           "options": [
-            "Leveled a small gap with his own hands",
-            "Left it as it was",
-            "Asked others to do it"
+            "Left the uneven gap untouched",
+            "Asked someone else to fix it later",
+            "Leveled a small gap with his own hands"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "He sat down and leveled the gap with his own hands."
         },
         {
@@ -641,7 +971,7 @@
           "options": [
             "Do it in a solid way anyway",
             "Leave it, nobody will notice",
-            "Start something new"
+            "Abandon it and start over"
           ],
           "correct": 0,
           "explanation": "Whenever anyone does a job he should endeavour to do it in a solid way."
@@ -651,7 +981,7 @@
       "draftReason": "Not yet verified — MESSAGE Ch. 55: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_message_jafar_subhani_chapter_55_prophet_mourning_his_son.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -662,9 +992,9 @@
       "slug": "3.4.3",
       "tier": 3,
       "unit": 4,
-      "title": "Tier 3 Boss Checkpoint: Truth Over Superstition",
-      "objective": "Synthesize Tier 3 around Prophet Muhammad's refusal to exploit superstition during the solar eclipse on the day Ibrahim died.",
-      "hook": "If a rare cosmic event happened on the day of your personal tragedy and crowds thought it proved your greatness, would you correct them?",
+      "title": "Tier 3 Checkpoint: The Prophet's Character",
+      "objective": "Synthesize Tier 3's Qur'anic portrait of the Prophet's character: moral greatness, universal mercy, gentleness in counsel, and deep compassion.",
+      "hook": "What qualities define Prophetic leadership when faced with both responsibility and hardship?",
       "sources": [
         {
           "key": "MESSAGE",
@@ -677,19 +1007,17 @@
           "quote": "They are not eclipsed on account of the death or birth of anyone."
         }
       ],
-      "summary": "When a solar eclipse coincided with Ibrahim's death and people linked the two, Prophet Muhammad publicly corrected them, stating that the sun and moon follow God's laws of nature and are never eclipsed for anyone's birth or death.",
-      "familyNote": "Prophet Muhammad chose truth and natural law over self-promotion, uniting honesty, compassion, and intellectual integrity (Ch. 55).",
+      "summary": "Five questions drawn from the verified lessons in Tier 3, reviewing the Prophet's character (68:4, 33:21), universal mercy (21:107), gentleness and consultation (3:159), and compassion (9:128). Pass with 4 of 5; you can retry as often as you like.",
       "mechanic": "boss_checkpoint",
       "questions": [],
-      "status": "DRAFT",
+      "status": "PREVIEW",
       "verification": {
-        "passed": false,
-        "checkedAt": "2026-11-24",
+        "passed": true,
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ]
-      },
-      "draftReason": "No verified lessons in this tier yet."
+      }
     }
   ]
 }

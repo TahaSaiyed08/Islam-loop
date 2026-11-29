@@ -1,5 +1,7 @@
 "use client";
 
+import { useCallback, useEffect, useRef, type MouseEvent } from "react";
+
 import { Check, X } from "lucide-react";
 import { useKey } from "react-use";
 
@@ -19,6 +21,8 @@ type FooterProps = {
   practiceLabel?: string;
   /** Button text on the finish screen (default "Continue"). */
   doneLabel?: string;
+  /** Optional class override (e.g. for inline /review layout above MobileBottomNav). */
+  className?: string;
 };
 
 // Ported from sanidhyy/duolingo-clone (MIT). Same Check / Continue flow, coloured
@@ -33,18 +37,68 @@ export const Footer = ({
   onPractice,
   practiceLabel = "Practise again",
   doneLabel = "Continue",
+  className,
 }: FooterProps) => {
-  // Enter does what the button does, unless a button or link already has focus
-  // (the browser clicks it itself, so handling it here would fire twice).
+  const justCheckedRef = useRef(false);
+
+  useEffect(() => {
+    if (status === "correct" || status === "wrong") {
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          justCheckedRef.current = false;
+        });
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        if (raf2) cancelAnimationFrame(raf2);
+      };
+    }
+    justCheckedRef.current = false;
+  }, [status]);
+
+  const triggerPrimary = useCallback(
+    (detail = 1) => {
+      if (disabled) return;
+      if (status === "correct" || status === "wrong") {
+        if (detail > 1 || justCheckedRef.current) return;
+      } else if (status === "none" && label === "Check") {
+        if (justCheckedRef.current) return;
+        justCheckedRef.current = true;
+      }
+      onCheck();
+    },
+    [disabled, label, onCheck, status]
+  );
+
+  const handlePrimaryClick = (e: MouseEvent<HTMLButtonElement>) => {
+    triggerPrimary(e.detail);
+  };
+
+  // Enter does what the button does, unless a button, link, input, focused
+  // interactive card, or open dialog already handles it.
   useKey(
     "Enter",
     (e) => {
+      if (e.repeat) return;
       const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === "BUTTON" || t.tagName === "A")) return;
-      if (!disabled) onCheck();
+      if (
+        t &&
+        (t.tagName === "BUTTON" ||
+          t.tagName === "A" ||
+          t.tagName === "INPUT" ||
+          t.tagName === "TEXTAREA" ||
+          t.tagName === "SELECT" ||
+          t.closest(
+            '[role="radio"]:not([aria-disabled="true"]), [role="button"]:not([aria-disabled="true"]), [role="dialog"]'
+          ))
+      ) {
+        return;
+      }
+      triggerPrimary(1);
     },
     {},
-    [onCheck, disabled]
+    [triggerPrimary]
   );
 
   const checked = status === "correct" || status === "wrong";
@@ -56,7 +110,8 @@ export const Footer = ({
       className={cn(
         "sticky bottom-0 border-t-2 border-swan bg-background transition-[max-height] duration-300 ease-in-out lg:min-h-[140px]",
         status === "correct" && "border-transparent bg-success-soft",
-        status === "wrong" && "border-transparent bg-danger-soft"
+        status === "wrong" && "border-transparent bg-danger-soft",
+        className
       )}
     >
       <div className="mx-auto flex min-h-[100px] max-w-[1000px] flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:min-h-[140px] lg:px-10">
@@ -116,7 +171,7 @@ export const Footer = ({
           disabled={disabled}
           aria-disabled={disabled}
           className="w-full text-[17px] sm:ml-auto sm:w-auto sm:min-w-[150px]"
-          onClick={onCheck}
+          onClick={handlePrimaryClick}
           size="lg"
           variant={status === "wrong" ? "danger" : "secondary"}
           data-testid={

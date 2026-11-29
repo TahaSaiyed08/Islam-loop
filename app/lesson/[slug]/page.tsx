@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 
 import { getCatalog } from "@/lib/catalog";
-import { SITE_NAME, siteUrl } from "@/lib/site";
+import { SITE_NAME, canonicalPath, canonicalUrl } from "@/lib/site";
 
 import { Quiz } from "../quiz";
 
@@ -14,14 +14,34 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
   const { slug } = await params;
   const lesson = getCatalog().bySlug.get(slug);
   if (!lesson) return {};
+  const parentMeta = await parent;
+  const title = `${lesson.title} (Lesson ${lesson.slug})`;
+  const route = `/lesson/${lesson.slug}`;
   return {
-    title: `${lesson.title} (Lesson ${lesson.slug})`,
+    title,
     description: lesson.objective,
-    alternates: { canonical: `/lesson/${lesson.slug}` },
+    alternates: { canonical: canonicalPath(route) },
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      title: `${title} · ${SITE_NAME}`,
+      description: lesson.objective,
+      url: canonicalUrl(route),
+      images: parentMeta.openGraph?.images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} · ${SITE_NAME}`,
+      description: lesson.objective,
+      images: parentMeta.twitter?.images,
+    },
   };
 }
 
@@ -41,7 +61,7 @@ export default async function LessonPage({ params }: Props) {
     "@type": "LearningResource",
     name: lesson.title,
     description: lesson.objective,
-    url: `${siteUrl()}/lesson/${lesson.slug}`,
+    url: canonicalUrl(`/lesson/${lesson.slug}`),
     learningResourceType: "Lesson",
     educationalLevel: tierName,
     inLanguage: "en",
@@ -49,7 +69,7 @@ export default async function LessonPage({ params }: Props) {
     isPartOf: {
       "@type": "Course",
       name: SITE_NAME,
-      url: siteUrl(),
+      url: canonicalUrl("/"),
       provider: { "@type": "Organization", name: SITE_NAME },
     },
   };

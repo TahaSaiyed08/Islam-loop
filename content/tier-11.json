@@ -1,0 +1,767 @@
+{
+  "tier": 11,
+  "name": "Prophetic Stories & Moral Lessons",
+  "units": [
+    {
+      "unit": 1,
+      "name": "Luqman's Counsel to His Son"
+    },
+    {
+      "unit": 2,
+      "name": "Ya'qub & Yusuf: Hope & Forgiveness"
+    },
+    {
+      "unit": 3,
+      "name": "Musa, Yunus & Balanced Purpose"
+    },
+    {
+      "unit": 4,
+      "name": "Prophetic Exemplars & Checkpoint"
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "11.1.1",
+      "tier": 11,
+      "unit": 1,
+      "title": "Luqman's Foundation: Moral Clarity",
+      "objective": "Examine why Luqman opens his advice to his son by warning against ascribing partners to Allah.",
+      "hook": "When a wise parent sits down to pass on lifelong advice, where do they begin?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Luqman",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "31:13",
+          "url": "https://tanzil.net/#trans/en.qarai/31:13",
+          "quote": "When Luqman said to his son, as he advised him: ‘O my son! Do not ascribe any partners to Allah. Polytheism is indeed a great injustice.’"
+        }
+      ],
+      "summary": "Surah Luqman 31:13 records Luqman beginning his counsel to his son with pure devotion to Allah alone. The verse describes polytheism—ascribing partners to God—as a great injustice because it misplaces the loyalty and gratitude owed solely to the Creator.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "How does 31:13 describe ascribing partners to Allah?",
+          "options": [
+            "As a minor oversight in ritual",
+            "As indeed a great injustice",
+            "As a private matter of opinion"
+          ],
+          "correct": 1,
+          "explanation": "Luqman tells his son directly that polytheism is indeed a great injustice because it misdirects what belongs to God alone."
+        },
+        {
+          "type": "select",
+          "prompt": "In Luqman's opening counsel, what comes first before social habits or manners?",
+          "options": [
+            "Building wealth and reputation",
+            "Debating rivals in public",
+            "Recognizing Allah without partners"
+          ],
+          "correct": 2,
+          "explanation": "Luqman anchors his son's moral life in devotion to Allah alone before turning to daily conduct."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does the summary call polytheism an injustice in light of 31:13?",
+          "options": [
+            "It misplaces loyalty owed to the Creator",
+            "It slows down daily trade and work",
+            "It changes the wording of older laws"
+          ],
+          "correct": 0,
+          "explanation": "Justice means placing each right where it belongs; giving God's exclusive due to anything else violates that foundational order."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "cc1b36a8e1aa222c"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.1.2",
+      "tier": 11,
+      "unit": 1,
+      "title": "Prayer, Responsibility & Steadfastness",
+      "objective": "Trace the sequence of duties Luqman gives his son in Surah Luqman 31:17 and understand why patience anchors them.",
+      "hook": "What keeps someone steady when doing the right thing draws pushback or hardship?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Luqman",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "31:17",
+          "url": "https://tanzil.net/#trans/en.qarai/31:17",
+          "quote": "O my son! Maintain the prayer and bid what is right and forbid what is wrong, and be patient through whatever may befall you. That is indeed the steadiest of courses."
+        }
+      ],
+      "summary": "Surah Luqman 31:17 links inner worship with public responsibility: first maintaining prayer, then encouraging what is right and forbidding what is wrong, and finally bearing whatever hardship follows with patience. Luqman calls this combination the steadiest of courses.",
+      "mechanic": "timeline_builder",
+      "questions": [
+        {
+          "type": "order",
+          "prompt": "Arrange the duties in the order Luqman presents them in 31:17.",
+          "items": [
+            "Maintain the prayer",
+            "Bid what is right and forbid what is wrong",
+            "Be patient through whatever may befall you"
+          ],
+          "explanation": "Verse 31:17 moves from personal devotion (prayer) to civic moral care (bidding right and forbidding wrong) to patience under resulting hardship."
+        },
+        {
+          "type": "select",
+          "prompt": "What does Luqman call \"the steadiest of courses\" in 31:17?",
+          "options": [
+            "Staying silent so no one disagrees",
+            "Pairing devotion and moral courage with patience",
+            "Avoiding public life to stay comfortable"
+          ],
+          "correct": 1,
+          "explanation": "Luqman describes steadfast patience alongside prayer and standing for what is right as the steadiest of courses."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does patience immediately follow encouraging right and forbidding wrong in 31:17?",
+          "options": [
+            "Because moral courage needs no reflection",
+            "Because prayer replaces active community care",
+            "Because standing for good can bring hardship"
+          ],
+          "correct": 2,
+          "explanation": "Speaking up for what is right often meets resistance, so patience sustains a person through whatever befalls them."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "7ab651784680f650"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.1.3",
+      "tier": 11,
+      "unit": 1,
+      "title": "Humility in Bearing & Voice",
+      "objective": "Identify how Surah Luqman 31:18-19 connects physical posture, tone of voice, and inner arrogance.",
+      "hook": "Can the way you walk past people or raise your voice reveal what is in your heart?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Luqman",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "31:18–19",
+          "url": "https://tanzil.net/#trans/en.qarai/31:18",
+          "quote": "Do not turn your cheek away disdainfully from the people, and do not walk exultantly on the earth. Indeed Allah does not like any swaggering braggart. Be modest in your bearing, and lower your voice. Indeed the ungainliest of voices is the donkey’s voice.’"
+        }
+      ],
+      "summary": "Surah Luqman 31:18-19 brings high ethics into everyday manners: do not turn your face away from people in contempt or strut boastfully, walk with modest balance, and keep your voice measured rather than harsh or overbearing.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "A colleague you dislike approaches to ask a question. Which response follows 31:18?",
+          "options": [
+            "Face them courteously without turning away in disdain",
+            "Look past them silently so they feel inferior",
+            "Speak loudly over them to show your seniority"
+          ],
+          "correct": 0,
+          "explanation": "Verse 31:18 explicitly forbids turning one's cheek away disdainfully from people."
+        },
+        {
+          "type": "select",
+          "prompt": "What positive balance does 31:19 recommend in movement and speech?",
+          "options": [
+            "Walk briskly ahead and silence all debate",
+            "Be modest in bearing and lower your voice",
+            "Avoid speaking to strangers in public places"
+          ],
+          "correct": 1,
+          "explanation": "Luqman advises modesty in one's bearing and lowering one's voice instead of harshness or display."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 31:18 warn against walking exultantly on the earth?",
+          "options": [
+            "Because fast walking wastes physical strength",
+            "Because quiet footsteps are required in study",
+            "Because Allah does not like a swaggering braggart"
+          ],
+          "correct": 2,
+          "explanation": "The verse links boastful posture directly to arrogance, noting that Allah does not like any swaggering braggart."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "51b47e952f43f922"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.2.1",
+      "tier": 11,
+      "unit": 2,
+      "title": "Bringing Grief Only to God",
+      "objective": "Distinguish honest grief expressed to Allah from bitter complaint against people in Ya'qub's example (12:86).",
+      "hook": "Does deep faith mean pretending not to feel sorrow, or choosing where to carry your pain?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Yusuf",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "12:86",
+          "url": "https://tanzil.net/#trans/en.qarai/12:86",
+          "quote": "He said, ‘I complain of my anguish and grief only to Allah. I know from Allah what you do not know.’"
+        }
+      ],
+      "summary": "In Surah Yusuf 12:86, Prophet Ya'qub speaks honestly of his anguish and grief over his missing sons while refusing to lash out or lose trust. He directs his complaint exclusively to Allah, grounded in deeper knowledge of God's wisdom and mercy.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "In 12:86, to whom does Ya'qub direct his anguish and grief?",
+          "options": [
+            "Only to Allah in prayer",
+            "To the town's elders",
+            "To no one in his home"
+          ],
+          "correct": 0,
+          "explanation": "Ya'qub says explicitly: I complain of my anguish and grief only to Allah."
+        },
+        {
+          "type": "select",
+          "prompt": "What does Ya'qub's example in 12:86 show about grief and faith?",
+          "options": [
+            "Faith requires hiding all sorrow from memory",
+            "Grief turns into anger whenever people suffer loss",
+            "Deep sorrow can coexist with quiet trust in God"
+          ],
+          "correct": 2,
+          "explanation": "Ya'qub openly names his anguish and grief while anchoring his hope in what he knows from Allah."
+        },
+        {
+          "type": "select",
+          "prompt": "After a painful family setback, someone presses you to give up and blame everyone around you. Which response reflects 12:86?",
+          "options": [
+            "Broadcast resentment to everyone who will listen",
+            "Pour your sorrow out to Allah and stay steady",
+            "Pretend nothing painful happened in the first place"
+          ],
+          "correct": 1,
+          "explanation": "Following Ya'qub means neither denying real grief nor turning bitter—bringing pain to Allah keeps the heart grounded."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "8df5a2893af81459"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.2.2",
+      "tier": 11,
+      "unit": 2,
+      "title": "Refusing Despair in Dark Seasons",
+      "objective": "Understand how Ya'qub pairs active searching with hope in Allah's mercy in Surah Yusuf 12:87.",
+      "hook": "When years pass without good news, why does hope require deliberate effort?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Yusuf",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "12:87",
+          "url": "https://tanzil.net/#trans/en.qarai/12:87",
+          "quote": "‘Go, my sons, and look for Joseph and his brother, and do not despair of Allah’s mercy. Indeed no one despairs of Allah’s mercy except the faithless lot.’"
+        }
+      ],
+      "summary": "In Surah Yusuf 12:87, Ya'qub sends his sons back out to search for Yusuf (Joseph) and his brother rather than surrendering to hopelessness. He reminds them that despairing of Allah's mercy belongs to faithlessness, whereas active effort and trust go together.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What two things does Ya'qub combine in his instruction in 12:87?",
+          "options": [
+            "Giving up the search and waiting quietly at home",
+            "Blaming the brothers and closing the household",
+            "Searching actively while refusing to despair of mercy"
+          ],
+          "correct": 2,
+          "explanation": "Ya'qub commands his sons to go and look for Joseph and his brother while commanding them not to despair of Allah's mercy."
+        },
+        {
+          "type": "select",
+          "prompt": "According to 12:87, who despairs of Allah's mercy?",
+          "options": [
+            "The faithless lot",
+            "Anyone who feels sadness",
+            "People who ask for help"
+          ],
+          "correct": 0,
+          "explanation": "The verse states: Indeed no one despairs of Allah's mercy except the faithless lot."
+        },
+        {
+          "type": "select",
+          "prompt": "How does 12:87 guide a person facing a long, unresolved hardship?",
+          "options": [
+            "Stop trying until certainty arrives first",
+            "Keep taking constructive steps with hope in God",
+            "Assume mercy only applies to past generations"
+          ],
+          "correct": 1,
+          "explanation": "Ya'qub pairs practical action ('look for Joseph and his brother') with unbroken trust in Allah's mercy."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "2bb580dc1b824603"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.2.3",
+      "tier": 11,
+      "unit": 2,
+      "title": "Forgiveness Without Reproach",
+      "objective": "Appreciate the generosity of Yusuf's pardon in Surah Yusuf 12:92 when he holds power over those who wronged him.",
+      "hook": "When someone who hurt you finally stands helpless before you, what makes forgiveness truly noble?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Yusuf",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "12:92",
+          "url": "https://tanzil.net/#trans/en.qarai/12:92",
+          "quote": "He said, ‘There shall be no reproach on you today. Allah will forgive you, and He is the most merciful of the merciful."
+        }
+      ],
+      "summary": "In Surah Yusuf 12:92, when Yusuf's brothers stand before him recognizing their past wrong, Yusuf neither humiliates them nor rehearses old wounds. He clears the air—'There shall be no reproach on you today'—and prays for Allah's forgiveness, appealing to the Most Merciful.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What does Yusuf refuse to place on his brothers in 12:92?",
+          "options": [
+            "Any legal witness to their names",
+            "Reproach or public shaming for the past",
+            "Responsibility for returning home safely"
+          ],
+          "correct": 1,
+          "explanation": "Yusuf's opening words—'There shall be no reproach on you today'—release them from ongoing blame and humiliation."
+        },
+        {
+          "type": "select",
+          "prompt": "In 12:92, how does Yusuf look beyond his own pardon toward God?",
+          "options": [
+            "He hopes Allah will forgive them as the most merciful",
+            "He demands they repay every loss before reconciliation",
+            "He warns them never to speak of the family again"
+          ],
+          "correct": 0,
+          "explanation": "Yusuf affirms that Allah will forgive them and invokes Him as the most merciful of the merciful."
+        },
+        {
+          "type": "select",
+          "prompt": "Someone who wronged you years ago sincerely apologizes when you now have the upper hand. Which reply matches 12:92?",
+          "options": [
+            "Agree to move on while reminding them weekly",
+            "Refuse conversation until they suffer equally",
+            "Drop all reproach today and wish them forgiveness"
+          ],
+          "correct": 2,
+          "explanation": "Yusuf demonstrates magnanimous pardon—forgiving without rubbing the offense in or holding it over the person."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "abc9b06c7be884bd"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.3.1",
+      "tier": 11,
+      "unit": 3,
+      "title": "Musa's Prayer for Clarity & Courage",
+      "objective": "Trace the four-part supplication Prophet Musa makes before facing a daunting task in Surah Ta Ha 20:25-28.",
+      "hook": "Before stepping into a difficult conversation where truth is at stake, what should you ask for first?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Ta Ha",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "20:25–28",
+          "url": "https://tanzil.net/#trans/en.qarai/20:25",
+          "quote": "He said, ‘My Lord! Open my breast for me. Make my task easy for me. Remove the hitch from my tongue, [so that] they may understand my speech."
+        }
+      ],
+      "summary": "Surah Ta Ha 20:25-28 records Prophet Musa's prayer before confronting Pharaoh: he asks God first for inner spaciousness ('open my breast'), then ease in the task, then clear speech ('remove the hitch from my tongue'), all with the purpose that listeners may understand his message.",
+      "mechanic": "timeline_builder",
+      "questions": [
+        {
+          "type": "order",
+          "prompt": "Place the parts of Musa's prayer in the exact sequence of 20:25-28.",
+          "items": [
+            "Open my breast for me",
+            "Make my task easy for me",
+            "Remove the hitch from my tongue",
+            "So that they may understand my speech"
+          ],
+          "explanation": "Musa begins with inner calm and openness, asks for ease in the mission, then asks for clear speech so listeners truly understand."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does Musa ask God to remove the hitch from his tongue in 20:27-28?",
+          "options": [
+            "So that people may understand his speech",
+            "So that he may win praise for eloquence",
+            "So that Pharaoh will avoid asking questions"
+          ],
+          "correct": 0,
+          "explanation": "Verse 20:28 states the goal plainly: '[so that] they may understand my speech.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What does starting with 'Open my breast for me' (20:25) teach about difficult responsibilities?",
+          "options": [
+            "Outer persuasion works best without calm",
+            "Inner steadiness prepares a person to carry hard duties",
+            "Hard tasks should be postponed until fear vanishes"
+          ],
+          "correct": 1,
+          "explanation": "Musa does not pretend the task is small; he first asks Allah to expand his heart so he can face the duty with patience and clarity."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "ea17c25cf0bf148f"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.3.2",
+      "tier": 11,
+      "unit": 3,
+      "title": "Yunus's Cry in the Darkness",
+      "objective": "Decode the three elements of Prophet Yunus's call in Surah al-Anbiya 21:87: tawhid, God's perfection, and self-accountability.",
+      "hook": "When your own impatience lands you in deep trouble, what kind of honesty opens the way back?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Anbiya",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "21:87",
+          "url": "https://tanzil.net/#trans/en.qarai/21:87",
+          "quote": "And [remember] the Man of the Fish, when he left in a rage, thinking that We would not put him to hardship. Then he cried out in the darkness, ‘There is no god except You! You are immaculate! I have indeed been among the wrongdoers!’"
+        }
+      ],
+      "summary": "Surah al-Anbiya 21:87 recalls Prophet Yunus ('the Man of the Fish'), who departed in frustration and found himself in deep darkness. In that low moment, he offered a concise, honest cry: affirming God's oneness, declaring God free of any flaw, and humbly admitting his own wrong.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What three elements make up Yunus's cry in 21:87?",
+          "options": [
+            "Requesting wealth, blaming his people, and asking for rank",
+            "Asking for revenge, defending his anger, and seeking escape",
+            "Affirming God's oneness, declaring His perfection, and admitting wrong"
+          ],
+          "correct": 2,
+          "explanation": "Yunus says: 'There is no god except You!' (oneness), 'You are immaculate!' (perfection), and 'I have indeed been among the wrongdoers!' (self-accountability)."
+        },
+        {
+          "type": "select",
+          "prompt": "What triggered the crisis recounted at the start of 21:87?",
+          "options": [
+            "Yunus lost all memory of his mission",
+            "Yunus left in a rage under hardship",
+            "Yunus refused to speak to his community"
+          ],
+          "correct": 1,
+          "explanation": "The verse notes that he left in a rage, before turning back to God from inside the darkness."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does Yunus declare 'You are immaculate' before confessing his own fault?",
+          "options": [
+            "He recognizes God is free of unfairness while owning his mistake",
+            "He believes humans cannot make sincere changes in conduct",
+            "He wants to compare himself favorably with other prophets"
+          ],
+          "correct": 0,
+          "explanation": "Declaring God immaculate clears God of any blame for the hardship and models humble self-examination."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "6027d71131619cba"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.3.3",
+      "tier": 11,
+      "unit": 3,
+      "title": "Balanced Living & Doing Good",
+      "objective": "Identify the four-part ethic given in Surah al-Qasas 28:77 regarding wealth, worldly life, generosity, and restraint.",
+      "hook": "How do you use worldly success for lasting good without either despising this world or harming it?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Qasas",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "28:77",
+          "url": "https://tanzil.net/#trans/en.qarai/28:77",
+          "quote": "Seek the abode of the Hereafter by means of what Allah has given you, while not forgetting your share of this world. Be good [to others] just as Allah has been good to you, and do not try to cause corruption in the land. Indeed Allah does not like the agents of corruption.’"
+        }
+      ],
+      "summary": "In Surah al-Qasas 28:77, amidst the story of Musa's community and Qarun's wealth, wise counsel sets out a balanced ethic: invest God's gifts toward the Hereafter without neglecting your rightful share in this world, show goodness to others as God has been good to you, and never spread corruption.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What balance between the Hereafter and this world does 28:77 teach?",
+          "options": [
+            "Seek the Hereafter with your blessings without forgetting this world",
+            "Abandon every worldly possession as soon as you earn it",
+            "Focus strictly on this world and postpone charity for later"
+          ],
+          "correct": 0,
+          "explanation": "The verse teaches seeking the abode of the Hereafter by means of what Allah has given while not forgetting one's rightful share of this world."
+        },
+        {
+          "type": "select",
+          "prompt": "On what basis does 28:77 call people to be good to others?",
+          "options": [
+            "So that neighbors will owe you favors",
+            "To earn public titles in the community",
+            "Just as Allah has been good to you"
+          ],
+          "correct": 2,
+          "explanation": "Kindness toward others flows from gratitude: 'Be good [to others] just as Allah has been good to you.'"
+        },
+        {
+          "type": "select",
+          "prompt": "A business opportunity offers huge profit by polluting a local water supply. Which line of 28:77 settles the choice?",
+          "options": [
+            "Not forgetting your share of this world",
+            "Do not try to cause corruption in the land",
+            "Seek wealth through every available means"
+          ],
+          "correct": 1,
+          "explanation": "Verse 28:77 explicitly warns against causing corruption in the land, noting that Allah does not like the agents of corruption."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "035741da4fcda99e"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.4.1",
+      "tier": 11,
+      "unit": 4,
+      "title": "Ibrahim's Prayer for Wisdom & Legacy",
+      "objective": "Examine what Prophet Ibrahim values most in his supplication in Surah al-Shu'ara 26:83-85.",
+      "hook": "If you could ask God for four things to define your life and what you leave behind, what would they be?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Shu'ara",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "26:83–85",
+          "url": "https://tanzil.net/#trans/en.qarai/26:83",
+          "quote": "‘My Lord! Grant me [unerring] judgement, and unite me with the Righteous. Confer on me a worthy repute among the posterity, and make me one of the heirs to the paradise of bliss."
+        }
+      ],
+      "summary": "Surah al-Shu'ara 26:83-85 presents Prophet Ibrahim's prayer for four enduring gifts: sound moral judgment, companionship with the righteous, a truthful and worthy reputation among future generations, and inheritance of paradise.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What intellectual and moral gift does Ibrahim ask for first in 26:83?",
+          "options": [
+            "Vast palaces and earthly rule",
+            "Unerring judgment and righteous company",
+            "Freedom from every human test"
+          ],
+          "correct": 1,
+          "explanation": "Ibrahim opens with: 'My Lord! Grant me [unerring] judgement, and unite me with the Righteous.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What does Ibrahim mean by asking for 'a worthy repute among the posterity' in 26:84?",
+          "options": [
+            "Leaving a truthful, respected moral example for later generations",
+            "Having monuments carved with his name in stone",
+            "Controlling what future rulers write in law books"
+          ],
+          "correct": 0,
+          "explanation": "A worthy repute among posterity refers to an enduring example of truth and integrity remembered positively by generations to come."
+        },
+        {
+          "type": "select",
+          "prompt": "Which ultimate outcome completes Ibrahim's prayer in 26:85?",
+          "options": [
+            "Receiving praise from his contemporaries",
+            "Returning to his hometown without challenge",
+            "Becoming an heir to the paradise of bliss"
+          ],
+          "correct": 2,
+          "explanation": "Verse 26:85 closes the sequence by asking to be among the heirs to the paradise of bliss."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "69165299248d2bbe"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.4.2",
+      "tier": 11,
+      "unit": 4,
+      "title": "Shu'ayb's Sincere Reform & Trust",
+      "objective": "Identify the moral posture of Prophet Shu'ayb in Surah Hud 11:88: integrity, reform within one's means, and reliance on Allah.",
+      "hook": "What distinguishes sincere moral reform from hypocrisy or pride?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Hud",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "11:88",
+          "url": "https://tanzil.net/#trans/en.qarai/11:88",
+          "quote": "He said, ‘O my people! Have you considered, should I stand on a manifest proof from my Lord, who has provided me a good provision from Himself? I do not wish to oppose you by what I forbid you. I only desire to put things in order, as far as I can, and my success lies only with Allah: in Him I have put my trust, and to Him I turn penitently."
+        }
+      ],
+      "summary": "In Surah Hud 11:88, Prophet Shu'ayb defines sincere reform: he refuses to do privately what he forbids others, aims solely to put things in order as far as he is able, and acknowledges that true success rests with Allah alone, in whom he places his trust.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What hypocrisy does Shu'ayb explicitly reject in 11:88?",
+          "options": [
+            "Asking for help from honest neighbors",
+            "Speaking gently to people who disagree",
+            "Doing privately what he forbids to others"
+          ],
+          "correct": 2,
+          "explanation": "Shu'ayb says: 'I do not wish to oppose you by what I forbid you'—he holds himself to the same standard he teaches."
+        },
+        {
+          "type": "select",
+          "prompt": "How does Shu'ayb state his goal and his source of success in 11:88?",
+          "options": [
+            "He desires reform as far as he can, trusting Allah for success",
+            "He expects instant perfection through his own personal skill",
+            "He plans to force agreement before trusting the outcome"
+          ],
+          "correct": 0,
+          "explanation": "Shu'ayb declares: 'I only desire to put things in order, as far as I can, and my success lies only with Allah.'"
+        },
+        {
+          "type": "select",
+          "prompt": "You see an unfair practice at work and speak up to improve it, though you cannot fix everything alone. Which principle from 11:88 guides you?",
+          "options": [
+            "Do nothing unless you can control every detail",
+            "Seek reform as far as you can and rely on Allah",
+            "Follow the unfair practice quietly until promoted"
+          ],
+          "correct": 1,
+          "explanation": "Shu'ayb's words combine realistic effort ('as far as I can') with humble reliance on Allah ('in Him I have put my trust')."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "ce17c07a5c5e76fb"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "11.4.3",
+      "tier": 11,
+      "unit": 4,
+      "title": "Tier 11 Checkpoint",
+      "objective": "Review the prophetic lessons of counsel, hope, forgiveness, clarity, balance, and sincere reform across Tier 11.",
+      "hook": "Can you connect the moral wisdom of Luqman, Ya'qub, Yusuf, Musa, Yunus, Ibrahim, and Shu'ayb into one steady way of living?",
+      "sources": [],
+      "summary": "Tier 11 brings together prophetic examples across the Qur'an: Luqman's call to tawhid, courage, and modesty; Ya'qub and Yusuf's patience, hope, and reproach-free forgiveness; Musa and Yunus's prayers in difficulty; balanced stewardship; Ibrahim's prayer for wisdom; and Shu'ayb's sincere reform.",
+      "mechanic": "boss_checkpoint",
+      "questions": [],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": []
+      }
+    }
+  ]
+}

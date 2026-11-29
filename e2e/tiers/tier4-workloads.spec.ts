@@ -302,12 +302,13 @@ test.describe("Tier 4 — Real-World Learner & Crawler Workloads", () => {
         const targetText = c.options.find((o) => o.correct)?.text ?? "";
         expect(targetText.length).toBeGreaterThan(0);
         const radioCount = await page.getByRole("radio").count();
-        for (let i = 0; i < radioCount + 12; i++) {
+        for (let i = 0; i < radioCount + 20; i++) {
           await page.keyboard.press("Tab");
-          const focusedText = await page.evaluate(
-            () => document.activeElement?.textContent ?? ""
-          );
-          if (focusedText.includes(targetText)) {
+          const focused = await page.evaluate(() => ({
+            role: document.activeElement?.getAttribute("role") ?? "",
+            text: document.activeElement?.textContent ?? "",
+          }));
+          if (focused.role === "radio" && focused.text.includes(targetText)) {
             await page.keyboard.press("Enter");
             break;
           }
@@ -361,6 +362,16 @@ test.describe("Tier 4 — Real-World Learner & Crawler Workloads", () => {
       await expect(page.getByTestId("footer")).toHaveAttribute(
         "data-status",
         "correct"
+      );
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => resolve())
+              )
+            )
+          )
       );
       await page.keyboard.press("Enter");
     }

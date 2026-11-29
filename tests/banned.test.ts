@@ -8,10 +8,15 @@ import { GLOSSARY_TERMS } from "@/lib/glossary";
 
 const DISPUTED_VERSE_RE = /\b(?:33:33|5:55|5:67)\b/;
 
-function collectStrings(value: unknown, trail = "root"): { path: string; text: string }[] {
+function collectStrings(
+  value: unknown,
+  trail = "root"
+): { path: string; text: string }[] {
   if (typeof value === "string") return [{ path: trail, text: value }];
   if (Array.isArray(value)) {
-    return value.flatMap((item, idx) => collectStrings(item, `${trail}[${idx}]`));
+    return value.flatMap((item, idx) =>
+      collectStrings(item, `${trail}[${idx}]`)
+    );
   }
   if (value && typeof value === "object") {
     return Object.entries(value).flatMap(([k, v]) =>
@@ -49,7 +54,51 @@ describe("banned words", () => {
     "Imam Ali ibn Abi Talib",
     "Husayn",
     "Karbala",
+    "non-sectarian",
   ])("allows %s", (t) => expect(findBanned(t)).toBeNull());
+
+  it.each([
+    "Muʿawiya",
+    "Muʼawiya",
+    "Mu`awiya",
+    "Shiʿa",
+    "Shiʼa",
+    "Shi`a",
+    "Abū Bakr",
+    "Abu-Bakr",
+    "ʿUmar",
+    "ʿUthman",
+    "Uthmān",
+    "sectarian",
+    "madhahib",
+    "cursed",
+    "cursing",
+  ])("catches transliteration, diacritic, and inflection variant %s", (t) => {
+    expect(findBanned(t)).not.toBeNull();
+  });
+
+  it("finds zero banned terms or disputed verses across lib/, components/, and e2e/", () => {
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const full = path.join(dir, e.name);
+        return e.isDirectory() ? walk(full) : [full];
+      });
+
+    for (const rootDir of ["lib", "components", "e2e"]) {
+      const files = walk(path.join(process.cwd(), rootDir)).filter((f) =>
+        /\.(ts|tsx)$/.test(f)
+      );
+      for (const full of files) {
+        const rel = path.relative(process.cwd(), full);
+        if (rel === "lib/banned.ts") continue;
+        const text = fs.readFileSync(full, "utf8");
+        expect(findBanned(text), `Banned term in ${rel}`).toBeNull();
+        expect(DISPUTED_VERSE_RE.test(text), `Disputed verse in ${rel}`).toBe(
+          false
+        );
+      }
+    }
+  });
 
   it("finds zero banned terms or disputed verses across all content/*.json files", () => {
     const contentDir = path.join(process.cwd(), "content");

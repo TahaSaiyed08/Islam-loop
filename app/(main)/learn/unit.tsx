@@ -1,7 +1,7 @@
 import { KidCompanion, type KidPose } from "@/components/kid-companion";
 import type { UnitTheme } from "@/lib/unit-theme";
 
-import { LessonButton } from "./lesson-button";
+import { LessonButton, ZIGZAG_OFFSETS } from "./lesson-button";
 import { UnitBanner } from "./unit-banner";
 
 const POSES: KidPose[] = ["wave", "book", "cheer"];
@@ -12,6 +12,7 @@ export type UnitLesson = {
   isCheckpoint: boolean;
   status: "PREVIEW" | "APPROVED";
   state: "complete" | "available" | "locked";
+  mastered?: boolean;
 };
 
 type UnitProps = {
@@ -38,7 +39,16 @@ export const Unit = ({
   const open = lessons.find(
     (l) => l.state !== "locked" && l.state !== "complete"
   );
-  const placeOnRight = Math.floor(startIndex / 4) % 2 === 1;
+  const avgRightOffset =
+    lessons.reduce(
+      (sum, _, i) =>
+        sum + ZIGZAG_OFFSETS[(startIndex + i) % ZIGZAG_OFFSETS.length],
+      0
+    ) / Math.max(1, lessons.length);
+  const placeOnRight =
+    avgRightOffset !== 0
+      ? avgRightOffset > 0
+      : Math.floor(startIndex / 4) % 2 === 1;
   const pose = POSES[Math.floor(startIndex / 2) % POSES.length];
   const allComplete =
     lessons.length > 0 && lessons.every((l) => l.state === "complete");
@@ -59,8 +69,8 @@ export const Unit = ({
           <div
             className={
               placeOnRight
-                ? "pointer-events-auto absolute right-1 top-1/2 z-10 -translate-y-1/2 sm:right-8"
-                : "pointer-events-auto absolute left-1 top-1/2 z-10 -translate-y-1/2 sm:left-8"
+                ? "pointer-events-auto absolute right-0 top-1/2 z-10 -translate-y-1/2 sm:right-8"
+                : "pointer-events-auto absolute left-0 top-1/2 z-10 -translate-y-1/2 sm:left-8"
             }
           >
             <KidCompanion
@@ -69,7 +79,7 @@ export const Unit = ({
               pose={pose}
               flip={placeOnRight}
               accent={theme.ring}
-              className="h-[112px] w-[98px] sm:h-[132px] sm:w-[116px]"
+              className="h-[88px] w-[76px] sm:h-[132px] sm:w-[116px]"
               label={`Cheer companion for ${label}`}
             />
           </div>
@@ -83,6 +93,7 @@ export const Unit = ({
             isFirst={startIndex + i === 0}
             isCheckpoint={lesson.isCheckpoint}
             state={lesson.state}
+            mastered={lesson.mastered}
             current={lesson.slug === currentSlug}
             percentage={percentage}
             theme={theme}

@@ -114,7 +114,10 @@ test.describe("Tier 2 — F1 Boundaries: Navigation, Viewport & Theme", () => {
     await page.goto("/learn");
     await waitForHydrated(page);
 
-    const toggle = page.locator('[data-testid="theme-toggle"]:visible').first();
+    const toggle = page
+      .getByTestId("theme-toggle")
+      .filter({ visible: true })
+      .first();
     const initiallyDark = await page.evaluate(() =>
       document.documentElement.classList.contains("dark")
     );
@@ -161,12 +164,16 @@ test.describe("Tier 2 — F2 Boundaries: Roadmap Filtering, Locking & Draft Guar
     const search = learnSearchInput(page);
     await search.fill("zzzz_no_match_999");
     await expect(
-      page.locator('a[data-testid^="lesson-"][data-state]:visible')
+      page
+        .locator('a[data-testid^="lesson-"][data-state]')
+        .filter({ visible: true })
     ).toHaveCount(0);
 
     await search.fill(".*[+?()\\");
     await expect(
-      page.locator('a[data-testid^="lesson-"][data-state]:visible')
+      page
+        .locator('a[data-testid^="lesson-"][data-state]')
+        .filter({ visible: true })
     ).toHaveCount(0);
 
     await search.fill("");
@@ -266,7 +273,9 @@ test.describe("Tier 2 — F2 Boundaries: Roadmap Filtering, Locking & Draft Guar
                 .getByRole("button", { name: /guidebook for tier 1/i })
                 .first();
         await guideTrigger.click();
-        await expect(page.getByRole("dialog")).toBeVisible();
+        const dialog = page.getByRole("dialog");
+        await expect(dialog).toBeVisible();
+        await expect(dialog).toHaveCSS("opacity", "1");
         await expectAxeClean(page, `/learn guidebook (${mode}, ${vp.width}px)`);
         await page.keyboard.press("Escape");
       }
@@ -596,9 +605,9 @@ test.describe("Tier 2 — F5 Boundaries: Glossary Edge Cases & Link Integrity", 
     await expect(page.locator('main a[href*="/lesson/"]')).toHaveCount(0);
 
     await search.fill("");
-    expect(
-      await page.locator('main a[href*="/lesson/"]').count()
-    ).toBeGreaterThan(0);
+    await expect
+      .poll(() => page.locator('main a[href*="/lesson/"]').count())
+      .toBeGreaterThan(0);
     expect(errors).toEqual([]);
   });
 

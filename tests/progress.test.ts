@@ -249,6 +249,252 @@ describe("LocalProgressStore", () => {
   it("formats day keys from local date parts", () => {
     expect(dayKey(new Date(2026, 0, 5, 23, 59))).toBe("2026-01-05");
   });
+
+  it("preserves in-memory progress across reads when setItem throws QuotaExceededError", () => {
+    const m = new Map<string, string>();
+    let failWrites = false;
+    const quotaStorage: Storage = {
+      get length() {
+        return m.size;
+      },
+      clear: () => m.clear(),
+      getItem: (k) => m.get(k) ?? null,
+      key: (i) => [...m.keys()][i] ?? null,
+      removeItem: (k) => void m.delete(k),
+      setItem: (k, v) => {
+        if (failWrites) {
+          throw new Error("QuotaExceededError");
+        }
+        m.set(k, v);
+      },
+    };
+
+    const store = new LocalProgressStore(() => quotaStorage);
+    store.completeLesson("1.1.1", 10);
+    failWrites = true;
+    store.completeLesson("1.1.2", 20);
+    const afterQuota = store.getData();
+    expect(afterQuota.completed).toEqual(["1.1.1", "1.1.2"]);
+    expect(afterQuota.points).toBe(30);
+
+    store.completeLesson("1.1.3", 10);
+    expect(store.getCompleted()).toEqual(["1.1.1", "1.1.2", "1.1.3"]);
+    expect(store.getPoints()).toBe(40);
+  });
+
+  it("reflects external storage.clear() and removeItem() on next getData()", () => {
+    const s = fakeStorage();
+    const store = new LocalProgressStore(() => s);
+    store.completeLesson("1.1.1", 20);
+    expect(store.getCompleted()).toEqual(["1.1.1"]);
+
+    s.clear();
+    expect(store.getCompleted()).toEqual([]);
+    expect(store.getPoints()).toBe(0);
+
+    store.markComplete("1.1.2");
+    expect(store.getCompleted()).toEqual(["1.1.2"]);
+    s.removeItem("the-roadmap:progress:v1");
+    expect(store.getCompleted()).toEqual([]);
+  });
+
+  it("advances a corrupted { count: 0, lastDay: today } streak to count: 1", () => {
+    const s = fakeStorage();
+    const now = new Date(2026, 10, 27, 10, 0);
+    const today = dayKey(now);
+    s.setItem(
+      "the-roadmap:progress:v1",
+      JSON.stringify({
+        completed: ["1.1.1"],
+        points: 10,
+        streak: { count: 0, lastDay: today },
+      })
+    );
+    const store = new LocalProgressStore(() => s);
+    store.completeLesson("1.1.2", 10, { now });
+    expect(store.getStreak(now)).toEqual({ count: 1, lastDay: today });
+
+    s.setItem(
+      "the-roadmap:progress:v1",
+      JSON.stringify({
+        completed: [],
+        points: 0,
+        streak: { count: 0, lastDay: today },
+      })
+    );
+    const store2 = new LocalProgressStore(() => s);
+    expect(store2.touchStreak(now)).toEqual({ count: 1, lastDay: today });
+    expect(new LocalProgressStore(() => s).getStreak(now)).toEqual({
+      count: 1,
+      lastDay: today,
+    });
+  });
+
+  it("sanitizes malformed nested fields and invalid placement.startTier from localStorage", () => {
+    const s = fakeStorage();
+    s.setItem(
+      "the-roadmap:progress:v1",
+      JSON.stringify({
+        completed: ["1.1.1", "", "   ", 123, null],
+        points: -50,
+        streak: { count: 2.9, lastDay: 123 },
+        placement: { startTier: -3, answeredAt: 99, skipped: "yes" },
+        dailyGoalXp: 0,
+        today: { date: "2026-11-27", xp: -10, lessons: 1.9 },
+        lessonStats: {
+          "1.1.1": { bestAccuracy: 150, attempts: -2, lastPracticedAt: 123 },
+          "": { bestAccuracy: 50, attempts: 1, lastPracticedAt: "x" },
+          "   ": { bestAccuracy: 50, attempts: 1, lastPracticedAt: "x" },
+          bad: null,
+        },
+        missedSlugs: [null, "", "1.1.1"],
+        bookmarks: [42, ""],
+      })
+    );
+    const data = new LocalProgressStore(() => s).getData(
+      new Date(2026, 10, 27, 12, 0)
+    );
+    expect(data.completed).toEqual(["1.1.1"]);
+    expect(data.points).toBe(0);
+    expect(data.streak).toEqual({ count: 0, lastDay: null });
+    expect(data.placement).toBeNull();
+    expect(data.dailyGoalXp).toBe(DEFAULT_DAILY_GOAL_XP);
+    expect(data.today).toEqual({ date: "2026-11-27", xp: 0, lessons: 1 });
+    expect(data.lessonStats).toEqual({
+      "1.1.1": { bestAccuracy: 100, attempts: 0, lastPracticedAt: "" },
+    });
+    expect(data.missedSlugs).toEqual(["1.1.1"]);
+    expect(data.bookmarks).toEqual([]);
+
+    s.setItem(
+      "the-roadmap:progress:v1",
+      JSON.stringify({
+        placement: { startTier: 2.8, answeredAt: "now", skipped: false },
+      })
+    );
+    expect(new LocalProgressStore(() => s).getPlacement()?.startTier).toBe(2);
+  });
+
+  it("preserves in-memory progress across factory getStorage() wrappers under QuotaExceededError and external clear/removeItem", () => {
+    const shared = new Map<string, string>();
+    let failWrites = false;
+    const makeWrapper = (): Storage => ({
+      get length() {
+        return shared.size;
+      },
+      clear: () => shared.clear(),
+      getItem: (k) => shared.get(k) ?? null,
+      key: (i) => [...shared.keys()][i] ?? null,
+      removeItem: (k) => void shared.delete(k),
+      setItem: (k, v) => {
+        if (failWrites) {
+          throw new Error("QuotaExceededError");
+        }
+        shared.set(k, v);
+      },
+    });
+
+    const store = new LocalProgressStore(makeWrapper);
+    // Synced write followed by QuotaExceededError on a later write
+    store.completeLesson("1.1.1", 10);
+    failWrites = true;
+    store.completeLesson("1.1.2", 20);
+    const afterLaterQuota = store.getData();
+    expect(afterLaterQuota.completed).toEqual(["1.1.1", "1.1.2"]);
+    expect(afterLaterQuota.points).toBe(30);
+
+    // Even if external clear happens while dirty due to quota error, in-memory state stays intact
+    shared.clear();
+    expect(store.getCompleted()).toEqual(["1.1.1", "1.1.2"]);
+
+    // Once writes succeed again and state is synced, external clear/removeItem resets cleanly across fresh wrappers
+    failWrites = false;
+    store.completeLesson("1.1.3", 10);
+    expect(store.getCompleted()).toEqual(["1.1.1", "1.1.2", "1.1.3"]);
+    shared.clear();
+    expect(store.getCompleted()).toEqual([]);
+    expect(store.getPoints()).toBe(0);
+
+    store.markComplete("1.2.1");
+    expect(store.getCompleted()).toEqual(["1.2.1"]);
+    shared.delete("the-roadmap:progress:v1");
+    expect(store.getCompleted()).toEqual([]);
+
+    // QuotaExceededError on very first write before any prior synced write
+    const firstFailMap = new Map<string, string>();
+    const firstFailStore = new LocalProgressStore(() => ({
+      get length() {
+        return firstFailMap.size;
+      },
+      clear: () => firstFailMap.clear(),
+      getItem: (k) => firstFailMap.get(k) ?? null,
+      key: (i) => [...firstFailMap.keys()][i] ?? null,
+      removeItem: (k) => void firstFailMap.delete(k),
+      setItem: () => {
+        throw new Error("QuotaExceededError");
+      },
+    }));
+    firstFailStore.completeLesson("1.1.1", 10);
+    expect(firstFailStore.getCompleted()).toEqual(["1.1.1"]);
+    expect(firstFailStore.getPoints()).toBe(10);
+  });
+
+  it("normalizes and merges whitespace-padded lessonStats keys on parse()", () => {
+    const s = fakeStorage();
+    s.setItem(
+      "the-roadmap:progress:v1",
+      JSON.stringify({
+        completed: [" 1.1.1 "],
+        lessonStats: {
+          " 1.1.1 ": {
+            bestAccuracy: 60,
+            attempts: 2,
+            lastPracticedAt: "2026-11-20T10:00:00.000Z",
+          },
+          "1.1.1": {
+            bestAccuracy: 90,
+            attempts: 1,
+            lastPracticedAt: "2026-11-22T10:00:00.000Z",
+          },
+          " 1.1.2": {
+            bestAccuracy: 100,
+            attempts: 3,
+            lastPracticedAt: "2026-11-21T10:00:00.000Z",
+          },
+        },
+      })
+    );
+    const store = new LocalProgressStore(() => s);
+    expect(store.getCompleted()).toEqual(["1.1.1"]);
+    expect(store.getLessonStats()).toEqual({
+      "1.1.1": {
+        bestAccuracy: 90,
+        attempts: 2,
+        lastPracticedAt: "2026-11-22T10:00:00.000Z",
+      },
+      "1.1.2": {
+        bestAccuracy: 100,
+        attempts: 3,
+        lastPracticedAt: "2026-11-21T10:00:00.000Z",
+      },
+    });
+  });
+
+  it("ignores whitespace-only slugs and clamps negative/NaN earnedPoints", () => {
+    const s = fakeStorage();
+    const store = new LocalProgressStore(() => s);
+    store.recordReview([], 0, false);
+    expect(store.getStreak().count).toBe(0);
+    store.markComplete("   ");
+    expect(store.getCompleted()).toEqual([]);
+    expect(store.toggleBookmark("   ")).toBe(false);
+    store.completeLesson("   ", 20);
+    expect(store.getCompleted()).toEqual([]);
+    store.completeLesson("1.1.1", -15);
+    expect(store.getPoints()).toBe(0);
+    store.completeLesson("1.1.2", Number.NaN);
+    expect(store.getPoints()).toBe(0);
+  });
 });
 
 describe("useProgress Zustand store", () => {

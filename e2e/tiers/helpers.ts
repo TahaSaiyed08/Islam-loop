@@ -532,7 +532,7 @@ export async function openHintControl(page: Page): Promise<void> {
         }
         const ctrlId = await btn.getAttribute("aria-controls");
         if (ctrlId) {
-          const ctrlEl = page.locator(`#${ctrlId}`);
+          const ctrlEl = page.locator(`[id="${ctrlId.replace(/"/g, '\\"')}"]`);
           if (
             (await ctrlEl.count()) > 0 &&
             (await ctrlEl.first().isVisible()) &&
@@ -674,8 +674,18 @@ export async function completeReviewSessionViaUI(
       await radioLoc.nth(targetIdx).click();
     } else if (poolCount > 0) {
       const count = await poolLoc.count();
-      if (matched && matched.type === "order") {
-        const seq = right ? matched.items : [...matched.items].reverse();
+      const poolTexts = await poolLoc.allInnerTexts();
+      const orderMatch =
+        matched && matched.type === "order"
+          ? matched
+          : allQuestions.find(
+              (q) =>
+                q.type === "order" &&
+                q.items.length === poolTexts.length &&
+                q.items.every((item) => poolTexts.some((t) => t.includes(item)))
+            );
+      if (orderMatch && orderMatch.type === "order") {
+        const seq = right ? orderMatch.items : [...orderMatch.items].reverse();
         for (const text of seq) {
           await page
             .locator('[data-testid^="pool-"]')
@@ -731,11 +741,17 @@ export async function setThemeViaUI(
     await page.getByTestId(`theme-${mode}`).click();
   } else {
     if (
-      (await page.locator('[data-testid="theme-toggle"]:visible').count()) === 0
+      (await page
+        .getByTestId("theme-toggle")
+        .filter({ visible: true })
+        .count()) === 0
     ) {
       await page.goto("/");
     }
-    const toggle = page.locator('[data-testid="theme-toggle"]:visible').first();
+    const toggle = page
+      .getByTestId("theme-toggle")
+      .filter({ visible: true })
+      .first();
     await expect(toggle).toBeVisible();
     const isCurrentlyDark = await page.evaluate(() =>
       document.documentElement.classList.contains("dark")

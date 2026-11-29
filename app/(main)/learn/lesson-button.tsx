@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Crown, Star } from "lucide-react";
+import { Check, Crown, Sparkles, Star } from "lucide-react";
 import Link from "next/link";
 import { CircularProgressbarWithChildren } from "react-circular-progressbar";
 
@@ -19,6 +19,8 @@ type LessonButtonProps = {
   current?: boolean;
   /** The tier checkpoint gets the crown. */
   isCheckpoint?: boolean;
+  /** Completed with 100% first-try accuracy. */
+  mastered?: boolean;
   percentage: number;
   isFirst?: boolean;
   theme: UnitTheme;
@@ -26,7 +28,7 @@ type LessonButtonProps = {
 
 // Measured sinusoidal zigzag offsets (px) from signed-in Duolingo /learn
 // inspection (cycle of 8: 0, ±45, ±70, ±45) with tighter 12px/20px vertical gaps.
-const ZIGZAG_OFFSETS = [0, -45, -70, -45, 0, 45, 70, 45] as const;
+export const ZIGZAG_OFFSETS = [0, -45, -70, -45, 0, 45, 70, 45] as const;
 
 // Ported from sanidhyy/duolingo-clone (MIT): 70px round 3D buttons, Start bubble
 // and progress ring, tuned to Duolingo's measured curve and vertical rhythm.
@@ -37,6 +39,7 @@ export const LessonButton = ({
   state,
   current,
   isCheckpoint,
+  mastered,
   percentage,
   isFirst,
   theme,
@@ -58,7 +61,7 @@ export const LessonButton = ({
         : current
           ? "start here"
           : "open"
-  }`;
+  }${isCompleted && mastered ? ", 100% mastery" : ""}`;
 
   const button = (
     <Button
@@ -145,6 +148,16 @@ export const LessonButton = ({
           </div>
         ) : (
           button
+        )}
+        {isCompleted && mastered && (
+          <span
+            aria-hidden
+            data-testid={`lesson-mastered-${slug}`}
+            title="100% mastery"
+            className="pointer-events-none absolute -bottom-1 -right-1 z-20 flex size-6 items-center justify-center rounded-full border-2 border-card bg-sand text-accent-foreground shadow-sm"
+          >
+            <Sparkles className="size-3.5 stroke-[2.5]" />
+          </span>
         )}
       </div>
     </Link>

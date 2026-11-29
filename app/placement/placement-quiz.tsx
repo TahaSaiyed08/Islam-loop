@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -26,17 +26,34 @@ import { useProgress } from "@/store/use-progress";
 type Props = {
   questions: PlacementQuestion[];
   tierNames: Record<number, string>;
+  maxTier?: number;
 };
 
 // The placement quiz runs in the same shell as a lesson: Header, Challenge, Footer
 // and ResultCard from app/lesson.
-export const PlacementQuiz = ({ questions, tierNames }: Props) => {
+export const PlacementQuiz = ({ questions, tierNames, maxTier }: Props) => {
   const router = useRouter();
   const hydrated = useHydrated();
   const { width, height } = useWindowSize();
   const reduceMotion = useMedia("(prefers-reduced-motion: reduce)", false);
   const save = useProgress((s) => s.savePlacement);
-  const { isOpen: exitOpen } = useExitModal();
+  const { close: closeExitModal, isOpen: exitOpen } = useExitModal();
+
+  useEffect(() => {
+    return () => {
+      closeExitModal();
+    };
+  }, [closeExitModal]);
+
+  const resolvedMaxTier =
+    typeof maxTier === "number" && Number.isFinite(maxTier) && maxTier >= 1
+      ? Math.floor(maxTier)
+      : Math.max(
+          1,
+          ...Object.keys(tierNames)
+            .map(Number)
+            .filter((n) => Number.isFinite(n) && n > 0)
+        );
 
   const [index, setIndex] = useState(-1); // -1 intro, questions.length results
   const [selectedOption, setSelectedOption] = useState<number>();
@@ -89,11 +106,17 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
           </div>
         </main>
         <Footer
+          disabled={exitOpen}
           status="none"
           label="Continue"
-          onCheck={() =>
-            questions.length > 0 ? setIndex(0) : (skip(), router.push("/learn"))
-          }
+          onCheck={() => {
+            if (exitOpen) return;
+            if (questions.length > 0) setIndex(0);
+            else {
+              skip();
+              router.push("/learn");
+            }
+          }}
         />
       </>
     );
@@ -101,7 +124,7 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
 
   // ---- results
   if (index >= questions.length) {
-    const result = computePlacement(answers);
+    const result = computePlacement(answers, resolvedMaxTier);
     const right = answers.filter((a) => a.correct).length;
     return wrapper(
       <>
@@ -129,7 +152,9 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
             Start at Tier {result.startTier}
           </h1>
           <p className="text-base text-wolf lg:text-lg">
-            {tierNames[result.startTier]}.{" "}
+            {tierNames[result.startTier]
+              ? `${tierNames[result.startTier]}. `
+              : ""}
             {result.startTier > 1
               ? `Tiers 1 to ${result.startTier - 1} are marked skipped. They are not marked complete, and you can still open any of them.`
               : "You begin at the first tier. Nothing is lost by starting here."}
@@ -197,7 +222,7 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
       setIndex(next);
       if (next >= questions.length && !saved.current) {
         saved.current = true;
-        const startTier = computePlacement(answers).startTier;
+        const startTier = computePlacement(answers, resolvedMaxTier).startTier;
         save({
           startTier,
           answeredAt: new Date().toISOString(),
@@ -234,6 +259,7 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
               <Challenge
                 challenge={challenge}
                 status={status}
+                disabled={exitOpen}
                 selectedOption={selectedOption}
                 onSelect={(id) => status === "none" && setSelectedOption(id)}
                 placed={[]}
@@ -245,7 +271,7 @@ export const PlacementQuiz = ({ questions, tierNames }: Props) => {
         </div>
       </main>
       <Footer
-        disabled={!selectedOption}
+        disabled={!selectedOption || exitOpen}
         status={status}
         explanation={status === "none" ? null : q.explanation}
         onCheck={onContinue}

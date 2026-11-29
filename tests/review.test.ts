@@ -118,9 +118,21 @@ describe("buildReviewDeck", () => {
         completed: ["2.1.1", "2.1.2", "2.1.3"],
         missedSlugs: ["2.1.1"],
         lessonStats: {
-          "2.1.1": { bestAccuracy: 50, attempts: 1, lastPracticedAt: staleDate },
-          "2.1.2": { bestAccuracy: 80, attempts: 1, lastPracticedAt: staleDate },
-          "2.1.3": { bestAccuracy: 100, attempts: 1, lastPracticedAt: staleDate },
+          "2.1.1": {
+            bestAccuracy: 50,
+            attempts: 1,
+            lastPracticedAt: staleDate,
+          },
+          "2.1.2": {
+            bestAccuracy: 80,
+            attempts: 1,
+            lastPracticedAt: staleDate,
+          },
+          "2.1.3": {
+            bestAccuracy: 100,
+            attempts: 1,
+            lastPracticedAt: staleDate,
+          },
         },
       },
       5,
@@ -169,5 +181,74 @@ describe("buildReviewDeck", () => {
       includeFreshCompleted: true,
     });
     expect(fallback.map((i) => i.lessonSlug)).toEqual(["2.2.1", "2.2.1"]);
+  });
+
+  it("rejects non-finite/negative maxQuestions, skips tampered-hash lessons, handles invalid timestamps, siteOnly, and numeric slug ties", () => {
+    const l2 = makeLesson({ slug: "2.1.2", title: "Lesson 2" });
+    const l10 = makeLesson({ slug: "2.1.10", title: "Lesson 10" });
+    const siteOnly = makeLesson({
+      slug: "2.2.1",
+      unit: 2,
+      title: "Site Only",
+      siteOnly: true,
+      sources: [],
+      verification: { passed: true, checkedAt: "2026-11-24", quoteHashes: [] },
+    });
+    const tampered = makeLesson({ slug: "2.1.1", title: "Tampered" });
+    tampered.sources[0].quote = "Tampered quote text";
+
+    const catalog = buildCatalog([tierFile(2, [tampered, l10, l2, siteOnly])], {
+      questions: [],
+    });
+    const now = new Date("2026-11-26T12:00:00.000Z");
+
+    const due = getDueReviewLessons(
+      catalog,
+      {
+        completed: ["2.1.10", "2.1.2", "2.2.1"],
+        missedSlugs: ["2.1.1"],
+        lessonStats: {
+          "2.1.10": {
+            bestAccuracy: 100,
+            attempts: 1,
+            lastPracticedAt: "2020-01-01T00:00:00Z",
+          },
+          "2.1.2": {
+            bestAccuracy: 100,
+            attempts: 1,
+            lastPracticedAt: "not-a-date",
+          },
+          "2.2.1": {
+            bestAccuracy: 100,
+            attempts: 1,
+            lastPracticedAt: "2020-01-01T00:00:00Z",
+          },
+        },
+      },
+      now
+    );
+
+    expect(due.map((d) => d.slug)).toEqual(["2.1.2", "2.1.10", "2.2.1"]);
+
+    const progress = {
+      completed: ["2.2.1", "2.1.2"],
+      missedSlugs: [],
+      lessonStats: {},
+    };
+    expect(buildReviewDeck(catalog, progress, Number.NaN, now)).toEqual([]);
+    expect(buildReviewDeck(catalog, progress, -1, now)).toEqual([]);
+    expect(
+      buildReviewDeck(catalog, progress, Number.POSITIVE_INFINITY, now)
+    ).toEqual([]);
+    expect(buildReviewDeck(catalog, progress, 2.9, now)).toHaveLength(2);
+
+    const siteOnlyDeck = buildReviewDeck(
+      catalog,
+      { completed: ["2.2.1"], missedSlugs: [], lessonStats: {} },
+      5,
+      now
+    );
+    expect(siteOnlyDeck.length).toBeGreaterThan(0);
+    expect(siteOnlyDeck[0].primarySource).toBeUndefined();
   });
 });

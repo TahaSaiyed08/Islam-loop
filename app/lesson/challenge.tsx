@@ -16,6 +16,8 @@ type ChallengeProps = {
   placed: number[];
   onPlace: (index: number) => void;
   onUnplace: (index: number) => void;
+  /** When set on a SOURCE step, enables the quote bookmark toggle. */
+  bookmarkSlug?: string;
 };
 
 export const Challenge = ({
@@ -27,9 +29,12 @@ export const Challenge = ({
   placed,
   onPlace,
   onUnplace,
+  bookmarkSlug,
 }: ChallengeProps) => {
   if (challenge.type === "SOURCE")
-    return challenge.source ? <SourceCard source={challenge.source} /> : null;
+    return challenge.source ? (
+      <SourceCard source={challenge.source} bookmarkSlug={bookmarkSlug} />
+    ) : null;
 
   if (challenge.type === "SELECT")
     return (
@@ -70,45 +75,45 @@ export const Challenge = ({
   const checked = status !== "none";
   return (
     <div className="space-y-4">
-      <div
-        className="space-y-2"
-        data-testid="order-answer"
-        aria-label="Your order"
-        role="list"
-      >
-        {placed.length === 0 && (
+      <div data-testid="order-answer">
+        {placed.length === 0 ? (
           <p className="rounded-xl border-2 border-dashed p-4 text-wolf">
             Nothing placed yet.
           </p>
+        ) : (
+          <div className="space-y-2" aria-label="Your order" role="list">
+            {placed.map((idx, pos) => (
+              <div key={idx} role="listitem" className="min-w-0">
+                <Card
+                  id={idx}
+                  text={challenge.items[idx]}
+                  badge={`${pos + 1}`}
+                  selected
+                  status={checked ? (idx === pos ? "correct" : "wrong") : "none"}
+                  onClick={() => onUnplace(idx)}
+                  disabled={disabled || checked}
+                  type="ORDER"
+                />
+              </div>
+            ))}
+          </div>
         )}
-        {placed.map((idx, pos) => (
-          <Card
-            key={idx}
-            id={idx}
-            text={challenge.items[idx]}
-            badge={`${pos + 1}`}
-            selected
-            status={checked ? (idx === pos ? "correct" : "wrong") : "none"}
-            onClick={() => onUnplace(idx)}
-            disabled={disabled || checked}
-            type="ORDER"
-          />
-        ))}
       </div>
 
-      {!checked && (
+      {!checked && pool.length > 0 && (
         <div className="space-y-2" aria-label="Items to place" role="list">
           {pool.map((idx, n) => (
-            <Card
-              key={idx}
-              id={idx}
-              text={challenge.items[idx]}
-              shortcut={`${n + 1}`}
-              onClick={() => onPlace(idx)}
-              disabled={disabled}
-              type="ORDER"
-              testId={`pool-${idx}`}
-            />
+            <div key={idx} role="listitem" className="min-w-0">
+              <Card
+                id={idx}
+                text={challenge.items[idx]}
+                shortcut={`${n + 1}`}
+                onClick={() => onPlace(idx)}
+                disabled={disabled}
+                type="ORDER"
+                testId={`pool-${idx}`}
+              />
+            </div>
           ))}
         </div>
       )}

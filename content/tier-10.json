@@ -3,16 +3,20 @@
   "name": "Modern Dilemmas",
   "units": [
     {
-      "unit": 1
+      "unit": 1,
+      "name": "Information Ethics & Intellectual Honesty"
     },
     {
-      "unit": 2
+      "unit": 2,
+      "name": "Diversity, Dignity & Courteous Dialogue"
     },
     {
-      "unit": 3
+      "unit": 3,
+      "name": "Inquiry, Wonder & Craftsmanship"
     },
     {
-      "unit": 4
+      "unit": 4,
+      "name": "Moderation, Stewardship & Looking Ahead"
     }
   ],
   "lessons": [
@@ -21,7 +25,7 @@
       "tier": 10,
       "unit": 1,
       "title": "Verify Before You Share",
-      "objective": "Check news before passing it on",
+      "objective": "Practice responsible information verification before sharing reports in light of Surah al-Hujurat 49:6.",
       "hook": "What do you do with a message that makes you want to forward it right now?",
       "sources": [
         {
@@ -35,36 +39,47 @@
           "quote": "If a vicious character brings you some news, verify it, lest you should visit [harm] on some people out of ignorance"
         }
       ],
-      "summary": "Surah al-Hujurat 49:6 tells those who have faith to verify news brought by a vicious character, so that they do not harm people out of ignorance and then regret it.",
+      "summary": "Surah al-Hujurat 49:6 instructs believers to verify unconfirmed news brought by an unreliable or vicious character, lest they harm innocent people out of ignorance and later suffer regret.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What does 49:6 say to do with news from a vicious character?",
           "options": [
-            "Verify it",
             "Pass it on quickly",
-            "Ignore it forever"
+            "Verify it carefully",
+            "Ignore it entirely"
           ],
-          "correct": 0,
-          "explanation": "The verse says: verify it."
+          "correct": 1,
+          "explanation": "Surah al-Hujurat 49:6 commands: 'verify it,' before acting on or repeating unconfirmed claims."
         },
         {
           "type": "select",
           "prompt": "Why does the verse say to verify?",
           "options": [
-            "So as not to harm people out of ignorance",
-            "To be first with the news",
-            "To win an argument"
+            "To be the first to break news",
+            "To win a fast online argument",
+            "To avoid harming people out of ignorance"
+          ],
+          "correct": 2,
+          "explanation": "The verse warns explicitly: 'lest you should visit [harm] on some people out of ignorance.'"
+        },
+        {
+          "type": "select",
+          "prompt": "An alarming rumor about a neighbour circulates in a group chat. What is the first step under 49:6?",
+          "options": [
+            "Pause and check primary facts before repeating it",
+            "Forward it with a note asking others if it is true",
+            "React based on how urgent the message sounds"
           ],
           "correct": 0,
-          "explanation": "The verse warns against visiting harm on people out of ignorance."
+          "explanation": "Even forwarding unverified rumors with disclaimers spreads potential harm; verification comes first."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "ec1cbb9714ae21c3"
         ],
@@ -106,7 +121,7 @@
       "tier": 10,
       "unit": 2,
       "title": "Made to Know One Another",
-      "objective": "Value human diversity",
+      "objective": "Honor human diversity across nations and tribes as an invitation to mutual recognition (Surah al-Hujurat 49:13).",
       "hook": "Why would diversity be built into humanity?",
       "sources": [
         {
@@ -120,36 +135,47 @@
           "quote": "We created you from a male and a female, and made you nations and tribes that you may identify yourselves with one another."
         }
       ],
-      "summary": "Surah al-Hujurat 49:13 says that people were created from a male and a female and made into nations and tribes so that they may identify one another.",
+      "summary": "Surah al-Hujurat 49:13 traces all humanity to a shared origin and explains that God made nations and tribes so people might come to know and recognize one another rather than divide in pride.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "Why were people made into nations and tribes, according to 49:13?",
           "options": [
-            "So that they may identify themselves with one another",
-            "So that one may rule over the rest",
-            "So that they stay apart"
+            "So that one group might dominate the rest",
+            "So that communities stay apart forever",
+            "So that they may identify with one another"
           ],
-          "correct": 0,
-          "explanation": "The verse gives the reason: that you may identify yourselves with one another."
+          "correct": 2,
+          "explanation": "Surah al-Hujurat 49:13 states the purpose directly: 'that you may identify yourselves with one another.'"
         },
         {
           "type": "select",
           "prompt": "In the verse, who was created from a male and a female?",
           "options": [
-            "Mankind",
+            "All of mankind",
             "Only one nation",
             "Only the learned"
           ],
           "correct": 0,
-          "explanation": "The verse addresses mankind."
+          "explanation": "The verse addresses all mankind equally as created from a male and a female."
+        },
+        {
+          "type": "select",
+          "prompt": "How does 49:13 challenge prejudice based on nationality or ancestry?",
+          "options": [
+            "It treats cultural differences as barriers to trust",
+            "It traces everyone to one origin and values mutual knowing",
+            "It claims shared heritage matters more than character"
+          ],
+          "correct": 1,
+          "explanation": "Shared human origin and the call to mutual recognition leave no room for ethnic or cultural superiority."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "5b228edc292d5715"
         ],
@@ -176,7 +202,7 @@
       "tier": 10,
       "unit": 2,
       "title": "Fair Disagreement",
-      "objective": "Disagree with courtesy",
+      "objective": "Engage in disagreement with wisdom, good advice, and gracious courtesy as taught in Surah an-Nahl 16:125.",
       "hook": "How do you disagree without turning it into a fight?",
       "sources": [
         {
@@ -190,7 +216,7 @@
           "quote": "Invite to the way of your Lord with wisdom and good advice and dispute with them in a manner that is best."
         }
       ],
-      "summary": "Surah an-Nahl 16:125 asks for wisdom and good advice in inviting to the way of the Lord, and for disputing in the best manner.",
+      "summary": "Surah an-Nahl 16:125 guides how believers invite and debate: using wisdom, sound advice, and engaging in disagreement in the manner that is most courteous and best.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
@@ -202,24 +228,35 @@
             "In a manner that is loudest"
           ],
           "correct": 0,
-          "explanation": "The verse says: dispute with them in a manner that is best."
+          "explanation": "Surah an-Nahl 16:125 directs believers to 'dispute with them in a manner that is best.'"
         },
         {
           "type": "select",
           "prompt": "An online disagreement is getting personal. Which response fits the verse?",
           "options": [
+            "Match their harsh tone",
             "Return to wisdom and good advice",
-            "Match their tone",
-            "Post a mocking reply"
+            "Post a clever mocking reply"
           ],
-          "correct": 0,
-          "explanation": "The verse asks for wisdom and good advice."
+          "correct": 1,
+          "explanation": "The verse anchors dialogue in wisdom and good advice even when disagreement grows tense."
+        },
+        {
+          "type": "select",
+          "prompt": "What does 'dispute in a manner that is best' require beyond having a true point?",
+          "options": [
+            "Refusing to listen to the other person's concern",
+            "Using dramatic language to embarrass an opponent",
+            "Pairing sound reasoning with patience and respect"
+          ],
+          "correct": 2,
+          "explanation": "How we speak matters alongside what we say; courtesy keeps truth approachable rather than combative."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "8730d10d26eb7cb1"
         ],
@@ -246,7 +283,7 @@
       "tier": 10,
       "unit": 3,
       "title": "Study the Heavens and Earth",
-      "objective": "See science as reflection",
+      "objective": "View study of the natural world as thoughtful contemplation of divine signs (Surah Al 'Imran 3:190).",
       "hook": "What does studying the world add to wonder?",
       "sources": [
         {
@@ -260,36 +297,47 @@
           "quote": "in the creation of the heavens and the earth and the alternation of night and day, there are signs for those who possess intellect"
         }
       ],
-      "summary": "Surah Al 'Imran 3:190 says that in the creation of the heavens and the earth and the alternation of night and day there are signs for those who possess intellect.",
+      "summary": "Surah Al 'Imran 3:190 presents the creation of the heavens and earth and the rhythm of night and day as intelligible signs for those who possess intellect—bridging careful inquiry with awe.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "For whom are the signs in 3:190?",
           "options": [
+            "Only professional astronomers",
             "Those who possess intellect",
-            "Only astronomers",
-            "Only the old"
+            "Only elderly scholars"
           ],
-          "correct": 0,
-          "explanation": "The verse says signs for those who possess intellect."
+          "correct": 1,
+          "explanation": "Surah Al 'Imran 3:190 speaks broadly of 'those who possess intellect,' inviting every reflective mind."
         },
         {
           "type": "select",
           "prompt": "Which does the verse name among the signs?",
           "options": [
-            "The alternation of night and day",
-            "A particular book",
-            "A price"
+            "A particular ancient book",
+            "A fixed market standard",
+            "The alternation of night and day"
+          ],
+          "correct": 2,
+          "explanation": "The verse explicitly names the creation of heavens and earth and 'the alternation of night and day.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 3:190 encourage curiosity about astronomy, earth sciences, and daily natural cycles?",
+          "options": [
+            "Studying creation deepens recognition of divine wisdom",
+            "Science replaces ethical reflection in daily life",
+            "Natural laws operate without any deeper purpose"
           ],
           "correct": 0,
-          "explanation": "The alternation of night and day is named."
+          "explanation": "Seeing the physical world as signs invites earnest learning alongside gratitude and wonder."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "b91e402cbc0a1956"
         ],
@@ -316,7 +364,7 @@
       "tier": 10,
       "unit": 4,
       "title": "Don't Waste",
-      "objective": "Practise moderation in consumption",
+      "objective": "Practice mindful gratitude and avoid wastefulness in daily consumption (Surah al-A'raf 7:31).",
       "hook": "What do you throw away that you could have used?",
       "sources": [
         {
@@ -330,36 +378,47 @@
           "quote": "eat and drink, but do not waste; indeed, He does not like the wasteful."
         }
       ],
-      "summary": "Surah al-A'raf 7:31 permits eating and drinking, but says not to waste, because Allah does not like the wasteful.",
+      "summary": "Surah al-A'raf 7:31 affirms lawful enjoyment of food and drink while setting a clear moral boundary—'do not waste'—because Allah does not love wastefulness.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What does 7:31 say about eating and drinking?",
           "options": [
-            "Eat and drink, but do not waste",
-            "Fast always",
-            "Eat without limit"
+            "Fast continuously",
+            "Eat without limit",
+            "Eat, drink, do not waste"
           ],
-          "correct": 0,
-          "explanation": "The verse says: eat and drink, but do not waste."
+          "correct": 2,
+          "explanation": "Surah al-A'raf 7:31 states cleanly: 'eat and drink, but do not waste.'"
         },
         {
           "type": "select",
           "prompt": "You are served more than you can finish. Which choice fits the verse?",
           "options": [
             "Take what you will use and avoid waste",
-            "Throw the rest away",
-            "Take extra for no reason"
+            "Throw the extra away without concern",
+            "Serve extra portions solely for show"
           ],
           "correct": 0,
-          "explanation": "The verse says Allah does not like the wasteful."
+          "explanation": "Taking only what one will genuinely use honors both gratitude and stewardship."
+        },
+        {
+          "type": "select",
+          "prompt": "How does 7:31 balance enjoying God's provisions with environmental and social responsibility?",
+          "options": [
+            "It treats all enjoyable food as spiritually suspect",
+            "It permits lawful nourishment while forbidding excess",
+            "It applies only during formal communal banquets"
+          ],
+          "correct": 1,
+          "explanation": "Islam welcomes lawful nourishment while rejecting careless excess and waste."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "c6074f9079dc6eee"
         ],
@@ -371,7 +430,7 @@
       "tier": 10,
       "unit": 4,
       "title": "The Middle Way With Money",
-      "objective": "Balance spending",
+      "objective": "Cultivate balanced financial stewardship—avoiding both extravagance and stinginess—in light of Surah al-Furqan 25:67.",
       "hook": "Where is the balance between spending too much and too little?",
       "sources": [
         {
@@ -385,36 +444,47 @@
           "quote": "neither wasteful nor tightfisted when spending, but balanced between these [two extremes]"
         }
       ],
-      "summary": "Surah al-Furqan 25:67 describes those who are neither wasteful nor tightfisted when spending, but balanced between the two extremes.",
+      "summary": "Surah al-Furqan 25:67 praises those who spend neither wastefully nor tightfistedly, standing instead in steady balance between two harmful extremes.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "How does 25:67 describe spending?",
           "options": [
-            "Balanced between wastefulness and tightfistedness",
-            "As wasteful as possible",
-            "As tight as possible"
+            "Balanced between waste and tightfistedness",
+            "As extravagant and visible as possible",
+            "As tightfisted and fearful as possible"
           ],
           "correct": 0,
-          "explanation": "The verse says balanced between these two extremes."
+          "explanation": "Surah al-Furqan 25:67 describes ideal spending as 'balanced between these [two extremes].'"
         },
         {
           "type": "select",
           "prompt": "You receive a gift of money. Which plan fits the verse?",
           "options": [
-            "Spend with balance, neither wasting nor hoarding",
-            "Spend it all at once",
-            "Never touch it"
+            "Spend it all impulsively on luxuries",
+            "Spend thoughtfully, avoiding waste or hoarding",
+            "Lock it away and never help anyone"
           ],
-          "correct": 0,
-          "explanation": "The verse praises balance between waste and tightfistedness."
+          "correct": 1,
+          "explanation": "Balanced stewardship meets real needs and generosity without reckless waste or miserliness."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 25:67 warn against both extremes—wastefulness and tightfistedness—together?",
+          "options": [
+            "Saving money is identical to hoarding",
+            "Generosity requires spending beyond your means",
+            "Both waste and hoarding distort stewardship of trust"
+          ],
+          "correct": 2,
+          "explanation": "Wastefulness squanders blessings; tightfistedness withholds needed care. Balance honors trust."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "fd3bc3d51a6e43af"
         ],
@@ -426,7 +496,7 @@
       "tier": 10,
       "unit": 4,
       "title": "Final Checkpoint and Next Steps",
-      "objective": "Review Tier 10",
+      "objective": "Synthesize Tier 10's applied ethics on verifying news, honoring human diversity, reasoned inquiry, and balanced stewardship.",
       "hook": "What will you carry forward, and who will you learn from?",
       "sources": [],
       "summary": "Five questions drawn from the verified lessons in Tier 10. Pass with 4 of 5; you can retry as often as you like.",
@@ -435,7 +505,7 @@
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": []
       }
     }

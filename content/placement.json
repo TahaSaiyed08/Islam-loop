@@ -6,11 +6,11 @@
       "lesson": "1.3.1",
       "prompt": "A friend asks you an obscure question about Islam that you genuinely don't know. Which response best matches Islamic intellectual ethics?",
       "options": [
-        "Offer your best guess so you do not look uninformed",
         "Say \"I do not know\" honestly instead of guessing",
-        "Change the subject and hope they forget"
+        "Offer your best guess so you stay reassuring",
+        "Change the subject until someone else answers"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Saying \"I do not know\" honestly is the habit taught in Nahj al-Balagha Saying 82."
     },
     {
@@ -19,11 +19,11 @@
       "lesson": "1.2.1",
       "prompt": "Which statement about God appears in Surah al-Ikhlas (112)?",
       "options": [
-        "He has a partner who shares His rule",
-        "He neither begat, nor was begotten, nor has He any equal",
-        "He is one power among many"
+        "He shares His authority with celestial helpers",
+        "He stands as one supreme power among peers",
+        "He neither begat, nor was begotten, nor has He any equal"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Surah al-Ikhlas ends: He neither begat, nor was begotten, nor has He any equal."
     },
     {
@@ -32,8 +32,8 @@
       "lesson": "1.2.2",
       "prompt": "Someone argues that God must live in a specific physical place in the sky to be \"near\" to humans. How does Imam Ali describe this in Sermon 1?",
       "options": [
-        "God is near only to people who travel to certain places",
-        "God is far from creation in every sense",
+        "God is near only to people who travel to certain sacred locations",
+        "God stays far removed from creation in every physical and spiritual sense",
         "God is near to creation without physical contact and distinct without physical distance"
       ],
       "correct": 2,
@@ -45,9 +45,9 @@
       "lesson": "1.4.3",
       "prompt": "In a diverse society, what bond does Nahj al-Balagha Letter 53 say you share with someone who does not follow your religion?",
       "options": [
-        "No bond at all",
+        "No meaningful social obligation or moral tie",
         "Equal dignity as a fellow human being in creation",
-        "A bond of rivalry"
+        "A guarded rivalry over public influence"
       ],
       "correct": 1,
       "explanation": "Letter 53 says people are either your brother in religion or one like you in creation."
@@ -58,11 +58,11 @@
       "lesson": "2.3.2",
       "prompt": "You read a single Qur'an verse that seems puzzling on its own. What is the first method Al-Mizan uses to understand it?",
       "options": [
-        "Choose the reading that sounds best to you",
         "Read it alongside related verses across the Qur'an and within its chapter's unified theme",
-        "Rely on one popular opinion"
+        "Choose whichever personal reading feels most comforting without checking other verses",
+        "Rely exclusively on one popular opinion without comparing the rest of the passage"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Al-Mizan explains the Qur'an with the help of the Qur'an itself."
     },
     {
@@ -71,11 +71,11 @@
       "lesson": "2.1.3",
       "prompt": "According to Surah al-'Alaq 96:6-7, what can happen when a person considers himself without need?",
       "options": [
-        "He becomes more careful",
         "He becomes rebellious",
+        "He becomes more careful",
         "He becomes more generous"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "The verse says man becomes rebellious when he considers himself without need."
     },
     {
@@ -84,12 +84,25 @@
       "lesson": "3.2.1",
       "prompt": "When early Muslims were persecuted in Makkah, why did Prophet Muhammad send a group to a Christian kingdom in Ethiopia?",
       "options": [
-        "Because it was the nearest country to Makkah",
-        "Because its people already followed the Prophet",
+        "Because it was the closest region with familiar trade routes",
+        "Because its citizens had already embraced the Prophet's message",
         "Because its ruler was known for justice and protecting people from oppression"
       ],
       "correct": 2,
       "explanation": "The Message, Chapter 17: a mighty and just ruler, under whom nobody is oppressed."
+    },
+    {
+      "id": "Q4b",
+      "tier": 3,
+      "lesson": "3.2.4",
+      "prompt": "How does Surah al-Anbiya 21:107 describe the purpose of sending Prophet Muhammad to humanity?",
+      "options": [
+        "As a stern warning restricted to one city",
+        "As a mercy to all the nations of the world",
+        "As a chronicler of ancient kingdoms alone"
+      ],
+      "correct": 1,
+      "explanation": "Surah al-Anbiya 21:107 affirms that the Prophet was sent solely as a mercy to all the nations."
     },
     {
       "id": "Q5",
@@ -97,9 +110,9 @@
       "lesson": "3.4.3",
       "prompt": "A solar eclipse occurred the day the Prophet's infant son Ibrahim died, and people assumed the sky was mourning him. How did the Prophet respond?",
       "options": [
-        "He accepted it as a sign of his greatness",
-        "He corrected them publicly, explaining that eclipses follow natural laws and do not occur for anyone's birth or death",
-        "He asked people not to speak about it"
+        "He accepted the rumor quietly as an honor toward his personal grief",
+        "He explained publicly that eclipses follow natural laws, not anyone's birth or death",
+        "He instructed the crowd to stay indoors and avoid speaking about the sky"
       ],
       "correct": 1,
       "explanation": "The Message, Chapter 55: the sun and moon are not eclipsed on account of anyone's death or birth."
@@ -110,11 +123,11 @@
       "lesson": "4.1.3",
       "prompt": "According to Surah ar-Ra'd 13:28, where do hearts find rest?",
       "options": [
-        "In remembrance of Allah",
-        "In wealth and rank",
-        "In constant distraction"
+        "In wealth and social rank",
+        "In constant busy distraction",
+        "In remembrance of Allah"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "The verse says the hearts find rest in Allah's remembrance."
     },
     {
@@ -122,9 +135,26 @@
       "tier": 5,
       "lesson": "5.2.2",
       "prompt": "Surah Al 'Imran 3:134 describes the virtuous as those who do what with their anger?",
-      "options": ["Let it grow", "Pass it on to others", "Suppress it"],
-      "correct": 2,
+      "options": [
+        "Suppress and control it",
+        "Pass it on to others",
+        "Let it grow unchecked"
+      ],
+      "correct": 0,
       "explanation": "The verse describes those who suppress their anger and excuse the faults of the people."
+    },
+    {
+      "id": "Q9",
+      "tier": 6,
+      "lesson": "6.2.5",
+      "prompt": "In Surah al-Ahqaf 46:15, what spirit of gratitude is woven into caring for parents and family?",
+      "options": [
+        "Returning only what is legally demanded by custom",
+        "Thanking God for blessings and acting righteously",
+        "Seeking public praise for supporting relatives"
+      ],
+      "correct": 1,
+      "explanation": "Surah al-Ahqaf 46:15 pairs kindness toward parents with praying for gratitude and righteous deeds."
     },
     {
       "id": "Q10",
@@ -132,11 +162,11 @@
       "lesson": "7.4.1",
       "prompt": "Surah al-Baqarah 2:156 gives the words the patient say when an affliction visits them. Which are they?",
       "options": [
-        "Indeed we belong to Allah and to Him do we indeed return",
-        "Why has this happened to me?",
-        "Nothing can be done now"
+        "Why has this heavy trial been placed on us today?",
+        "Nothing further can be repaired after this hardship",
+        "Indeed we belong to Allah and to Him do we indeed return"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "The verse gives: Indeed we belong to Allah and to Him do we indeed return."
     },
     {
@@ -145,11 +175,11 @@
       "lesson": "8.2.3",
       "prompt": "What does the first clause of Surah al-Baqarah 2:256 say about religion?",
       "options": [
-        "Religion may be enforced",
         "There is no compulsion in religion",
-        "Religion is a private matter for scholars"
+        "Religion may be enforced by rulers",
+        "Religion is solely for trained scholars"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "The verse opens: There is no compulsion in religion."
     },
     {
@@ -158,9 +188,9 @@
       "lesson": "9.1.3",
       "prompt": "Surah Al 'Imran 3:7 calls the definitive verses \"the mother of the Book\". What is a careful way to read one unclear line?",
       "options": [
-        "Build a rule from it at once",
+        "Build a binding rule from that single line right away",
         "Look at the clearer verses and its surrounding passage first",
-        "Share it before checking anything"
+        "Share your first impression publicly before checking context"
       ],
       "correct": 1,
       "explanation": "The clause points to the definitive verses as the core of the Book, so context comes first."
@@ -171,12 +201,64 @@
       "lesson": "10.1.1",
       "prompt": "According to Surah al-Hujurat 49:6, what should you do with news brought by a vicious character?",
       "options": [
-        "Verify it",
-        "Pass it on quickly",
-        "Believe it if it is exciting"
+        "Pass it on immediately to warn others",
+        "Believe it whenever the story sounds urgent",
+        "Verify it carefully before acting on it"
+      ],
+      "correct": 2,
+      "explanation": "The verse says: verify it, lest you visit harm on some people out of ignorance."
+    },
+    {
+      "id": "Q14",
+      "tier": 11,
+      "lesson": "11.1.1",
+      "prompt": "In Luqman's counsel to his son (31:13), how does he describe associating partners with Allah?",
+      "options": [
+        "Indeed polytheism is a great wrongdoing",
+        "It is a harmless cultural habit of ancestors",
+        "It is a minor error excused by intention"
       ],
       "correct": 0,
-      "explanation": "The verse says: verify it, lest you visit harm on some people out of ignorance."
+      "explanation": "Luqman begins his moral counsel in 31:13 by warning that polytheism is a great wrongdoing."
+    },
+    {
+      "id": "Q15",
+      "tier": 12,
+      "lesson": "12.1.1",
+      "prompt": "According to Surah al-Nisa 4:58, what two duties govern public trusts and resolving disputes between people?",
+      "options": [
+        "Favoring close allies and delaying hard cases",
+        "Returning trusts to their owners and judging with justice",
+        "Keeping deposits secret and avoiding public rules"
+      ],
+      "correct": 1,
+      "explanation": "Surah al-Nisa 4:58 commands delivering trusts to their rightful owners and judging with justice."
+    },
+    {
+      "id": "Q16",
+      "tier": 13,
+      "lesson": "13.2.1",
+      "prompt": "According to Surah Fussilat 41:34, how should you respond to evil conduct?",
+      "options": [
+        "Repel evil with what is best",
+        "Return an equal harm right away",
+        "Cut off all contact permanently"
+      ],
+      "correct": 0,
+      "explanation": "Verse 41:34 teaches to repel evil with what is best, which can turn an enemy into a sympathetic friend."
+    },
+    {
+      "id": "Q17",
+      "tier": 14,
+      "lesson": "14.2.1",
+      "prompt": "What conduct does Surah al-Mumtahanah 60:8 endorse toward peaceful people of other faiths?",
+      "options": [
+        "Avoiding all neighborly contact and trade",
+        "Limiting courtesy strictly to private meetings",
+        "Dealing with them with kindness and justice"
+      ],
+      "correct": 2,
+      "explanation": "Surah al-Mumtahanah 60:8 affirms dealing with kindness and justice with peaceful neighbors, noting Allah loves the just."
     }
   ]
 }

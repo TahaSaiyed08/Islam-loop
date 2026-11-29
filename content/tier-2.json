@@ -25,7 +25,7 @@
       "tier": 2,
       "unit": 1,
       "title": "Beginning with \"Read\"",
-      "objective": "Examine Surah al-'Alaq 96:1 as the Qur'an's opening call to read in the name of the Creator.",
+      "objective": "Examine Surah al-'Alaq 96:1 as the Qur'an's opening call to read and learn in the Name of the Creator.",
       "hook": "Why is it striking that the first revealed word of the Qur'an is an invitation to read?",
       "sources": [
         {
@@ -39,36 +39,47 @@
           "quote": "Read in the Name of your Lord who created;"
         }
       ],
-      "summary": "Surah al-'Alaq 96:1 opens revelation by tying reading and learning directly to the Creator.",
-      "mechanic": "root_word_match",
+      "summary": "Surah al-'Alaq 96:1 opens revelation with the command to read \"in the Name of your Lord who created,\" uniting the pursuit of knowledge with awareness of the Creator.",
+      "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "In 96:1, reading is tied to whose name?",
           "options": [
-            "The name of your Lord who created",
-            "The name of the reader",
-            "No name at all"
+            "The name of the reader's tribe",
+            "The Name of your Lord who created",
+            "The name of an ancient scroll"
           ],
-          "correct": 0,
-          "explanation": "The verse says: Read in the Name of your Lord who created."
+          "correct": 1,
+          "explanation": "Surah al-'Alaq 96:1 pairs the command to read directly with the Name of the Creator."
         },
         {
           "type": "select",
-          "prompt": "In 96:1, what is the reader first told to do?",
+          "prompt": "What is the very first action 96:1 commands?",
           "options": [
-            "Write",
-            "Read",
-            "Travel"
+            "Record",
+            "Travel",
+            "Read"
           ],
-          "correct": 1,
-          "explanation": "The verse begins: Read in the Name of your Lord who created."
+          "correct": 2,
+          "explanation": "The opening word of Surah al-'Alaq 96:1 is the call to read in the Name of the Creator."
+        },
+        {
+          "type": "select",
+          "prompt": "Why is tying reading to \"your Lord who created\" significant in 96:1?",
+          "options": [
+            "It anchors learning in awareness of the Creator",
+            "It restricts study solely to sacred buildings",
+            "It discourages reflection on the natural world"
+          ],
+          "correct": 0,
+          "explanation": "Revelation begins by framing reading and learning as acts anchored in awareness of God."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "292763a9b5ba4fbf"
         ],
@@ -121,24 +132,35 @@
             "Silence"
           ],
           "correct": 0,
-          "explanation": "The verse says: who taught by the pen."
+          "explanation": "Surah al-'Alaq 96:4 highlights teaching by the pen, preserving and sharing knowledge across generations."
         },
         {
           "type": "select",
           "prompt": "What did man receive, according to 96:4-5?",
           "options": [
-            "What he did not know",
             "Only what he already knew",
-            "Nothing new"
+            "Only passing local customs",
+            "What he did not know"
           ],
-          "correct": 0,
-          "explanation": "He was taught what he did not know."
+          "correct": 2,
+          "explanation": "Verse 96:5 affirms that God taught humanity what it previously did not know."
+        },
+        {
+          "type": "select",
+          "prompt": "What does 96:4-5 suggest about the source of human discovery and learning?",
+          "options": [
+            "Humanity already possessed all knowledge at birth",
+            "Human knowledge grows as a blessing taught by God",
+            "Written records cannot preserve lasting insights"
+          ],
+          "correct": 1,
+          "explanation": "Saying God taught by the pen and taught man what he did not know presents knowledge as a divine gift."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "ac2d32d18213a112",
           null
@@ -165,36 +187,47 @@
           "quote": "Indeed man becomes rebellious when he considers himself without need."
         }
       ],
-      "summary": "Surah al-'Alaq 96:6-7 warns that seeing oneself as self-sufficient can lead to transgression.",
+      "summary": "Surah al-'Alaq 96:6-7 warns that when human beings regard themselves as completely self-sufficient and without need, arrogance readily leads to moral transgression.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What happens when man considers himself without need, in 96:6-7?",
           "options": [
-            "He becomes rebellious",
             "He becomes wiser",
-            "He becomes more humble"
+            "He becomes humble",
+            "He becomes rebellious"
           ],
-          "correct": 0,
-          "explanation": "The verse says man becomes rebellious when he considers himself without need."
+          "correct": 2,
+          "explanation": "Surah al-'Alaq 96:6-7 warns that perceiving oneself as without need leads to rebellion."
         },
         {
           "type": "select",
           "prompt": "A team leader says, 'I do not need anyone's advice.' What does the verse warn about?",
           "options": [
-            "Seeing yourself as self-sufficient can lead to transgression",
-            "Asking advice is weakness",
-            "Leaders should never delegate"
+            "Feeling self-sufficient can lead to transgression",
+            "Seeking counsel shows a lack of self-confidence",
+            "Capable leaders should avoid asking for advice"
           ],
           "correct": 0,
-          "explanation": "The warning is against considering oneself without need."
+          "explanation": "The verse warns specifically against the moral complacency of considering oneself without need."
+        },
+        {
+          "type": "select",
+          "prompt": "Which daily habit best guards against the danger described in 96:6-7?",
+          "options": [
+            "Relying solely on personal wealth and status",
+            "Remembering one's dependence on God and others",
+            "Avoiding responsibility when tasks grow difficult"
+          ],
+          "correct": 1,
+          "explanation": "Recognizing one's dependence on God and accountability keeps capability from hardening into arrogance."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "ca77a16c73c2ef81"
         ],
@@ -229,11 +262,11 @@
           "type": "select",
           "prompt": "In the quoted description, ar-Rahman is...",
           "options": [
-            "A special name with a general attribute",
             "A general name with a special attribute",
+            "A special name with a general attribute",
             "A name for the Day of Judgement"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "ar-Rahman is described as a special name with a general attribute."
         },
         {
@@ -241,10 +274,10 @@
           "prompt": "In the quoted description, ar-Rahim is...",
           "options": [
             "A special name with a general attribute",
-            "A general name with a special attribute",
-            "Unrelated to mercy"
+            "Unrelated to mercy",
+            "A general name with a special attribute"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "ar-Rahim is described as a general name with a special attribute."
         }
       ],
@@ -252,7 +285,7 @@
       "draftReason": "Not yet verified — MIZAN Vol. 1, Surah al-Fatiha 1:1-5 (Traditions): source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_al_mizan_exegesis_quran_volume_1_sayyid_muhammad_husayn_tabatabai_surah_al_fatiha_verses_1_5.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -287,8 +320,8 @@
           "prompt": "In this passage, what makes worship true?",
           "options": [
             "Both the worshipped and the worshipper are present",
-            "Long recitation alone",
-            "Being seen by others"
+            "Long silent recitation without inward reflection",
+            "Performing outward motions to impress onlookers"
           ],
           "correct": 0,
           "explanation": "The quote says true worship is where both are present."
@@ -297,11 +330,11 @@
           "type": "select",
           "prompt": "Why does 1:5 shift to saying 'You'?",
           "options": [
-            "So the worshipper stands consciously present before God",
-            "To make the verse shorter",
-            "To change the subject"
+            "To shorten the opening verses of the chapter",
+            "So the worshipper stands consciously before God",
+            "To shift the reader's attention to another topic"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The summary says direct address places the worshipper before God, not offering an empty form."
         }
       ],
@@ -309,7 +342,7 @@
       "draftReason": "Not yet verified — MIZAN Vol. 1, Surah al-Fatiha, verse 5 commentary: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_al_mizan_exegesis_quran_volume_1_sayyid_muhammad_husayn_tabatabai_surah_al_fatiha_verses_1_5.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -353,11 +386,11 @@
           "type": "select",
           "prompt": "What does the quote say about each chapter?",
           "options": [
-            "It is a single unit in structure and fullness of meaning",
-            "It is a list of separate sayings",
-            "It is unrelated to its own verses"
+            "A collection of unrelated historical sayings",
+            "A passage meant to be read without context",
+            "A single unit in structure and fullness of meaning"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "Each chapter is a single unit in structure and in fullness of meaning."
         }
       ],
@@ -365,7 +398,7 @@
       "draftReason": "Not yet verified — MIZAN Vol. 1, Surah al-Fatiha, verse 1 commentary: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_al_mizan_exegesis_quran_volume_1_sayyid_muhammad_husayn_tabatabai_surah_al_fatiha_verses_1_5.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -391,36 +424,47 @@
           "quote": "This is the Book, there is no doubt in it, a guidance to the Godwary, who believe in the Unseen, maintain the prayer, and spend out of what We have provided for them;"
         }
       ],
-      "summary": "Surah al-Baqarah 2:2-3 introduces the Qur'an as guidance for the God-conscious, linking inner conviction with prayer and sharing what one has been provided.",
+      "summary": "Surah al-Baqarah 2:2-3 introduces the Qur'an as sure guidance for the Godwary, linking inward faith in the Unseen with steadfast prayer and generous sharing.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "In 2:2-3, the Book is a guidance to whom?",
           "options": [
-            "The Godwary",
             "Only scholars",
-            "Only the wealthy"
+            "The Godwary",
+            "Only the rich"
           ],
-          "correct": 0,
-          "explanation": "The verse says a guidance to the Godwary."
+          "correct": 1,
+          "explanation": "Surah al-Baqarah 2:2 explicitly identifies the Book as guidance for the Godwary."
         },
         {
           "type": "select",
           "prompt": "Which three qualities does 2:3 connect with the Godwary?",
           "options": [
-            "Believing in the Unseen, maintaining prayer, spending from what was provided",
-            "Travelling, trading, building",
-            "Fasting, silence, retreat"
+            "Believing in the Unseen, praying, and giving",
+            "Travelling widely, trading, and building",
+            "Seclusion, fasting daily, and silence"
           ],
           "correct": 0,
-          "explanation": "The verse lists belief in the Unseen, maintaining the prayer, and spending out of what has been provided."
+          "explanation": "Verse 2:3 pairs belief in the Unseen with maintaining prayer and spending from what God provides."
+        },
+        {
+          "type": "select",
+          "prompt": "How does 2:2-3 connect inner faith with everyday life?",
+          "options": [
+            "Faith stays purely private and avoids social duties",
+            "Prayer replaces the duty to share with others",
+            "Inner conviction flows into prayer and generosity"
+          ],
+          "correct": 2,
+          "explanation": "The passage unites spiritual awareness, regular worship, and tangible generosity."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "fd8fee39039dd23d"
         ],
@@ -455,8 +499,8 @@
           "prompt": "What method is Al-Mizan built around, according to the Foreword?",
           "options": [
             "Explaining the Qur'an with the Qur'an itself",
-            "Relying on opinion alone",
-            "Reading one line in isolation"
+            "Relying solely on personal preference",
+            "Reading individual verses in isolation"
           ],
           "correct": 0,
           "explanation": "The author planned to explain the Qur'an with the help of the Qur'an itself."
@@ -465,11 +509,11 @@
           "type": "select",
           "prompt": "One verse seems unclear on its own. Which approach fits?",
           "options": [
+            "Pick whichever reading you prefer",
             "Read it alongside related verses",
-            "Pick the reading you prefer",
-            "Skip the verse"
+            "Skip over the verse altogether"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "Related verses illuminate one another."
         }
       ],
@@ -477,7 +521,7 @@
       "draftReason": "Not yet verified — MIZAN Vol. 1, Foreword: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_al_mizan_exegesis_quran_volume_1_sayyid_muhammad_husayn_tabatabai_foreword.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -533,11 +577,11 @@
           "type": "select",
           "prompt": "According to Saying 313, what does the Qur'an contain for the present?",
           "options": [
-            "Commandments",
             "Only stories",
-            "Predictions only"
+            "Predictions only",
+            "Commandments"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "It contains commandments for the present."
         }
       ],
@@ -545,7 +589,7 @@
       "draftReason": "Not yet verified — NAHJ Saying 313: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_2_letters_and_sayings_selections_sayings_and_preaching_amir_al_muminin_ali.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null,
           null
@@ -581,27 +625,27 @@
           "options": [
             "As much as is feasible",
             "As much as possible in one night",
-            "Only the short chapters"
+            "Only the shortest chapters"
           ],
           "correct": 0,
-          "explanation": "The verse says: recite as much of the Quran as is feasible."
+          "explanation": "Surah al-Muzzammil 73:20 commands reciting as much of the Qur'an as is feasible."
         },
         {
           "type": "select",
           "prompt": "You have a busy schedule. Which plan fits 73:20?",
           "options": [
+            "Nothing at all until your schedule is empty",
             "A small amount you can keep up every day",
-            "Nothing until you are free",
-            "A huge amount for a week, then stop"
+            "A huge amount for one week, then stopping"
           ],
-          "correct": 0,
-          "explanation": "The verse grounds the habit in what is feasible, not in burnout."
+          "correct": 1,
+          "explanation": "Grounding recitation in what is feasible fosters steady devotion rather than burnout."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "8c05f8bbb480cde9"
         ],
@@ -638,7 +682,7 @@
           "quote": "Make yourself the measure (for dealings) between you and others. Thus, you should desire for others what you desire for yourself"
         }
       ],
-      "summary": "Surah al-Baqarah 2:44 questions those who urge others to righteousness while forgetting themselves despite reciting the Book.",
+      "summary": "Surah al-Baqarah 2:44 challenges the inconsistency of urging piety upon others while neglecting it in one's own life despite reciting the Book, appealing directly to human reason.",
       "familyNote": "From Nahj al-Balagha, Letter 31 (compiled by al-Sharif al-Radi, tr. Sayed Ali Reza):",
       "mechanic": "scenario_dilemma",
       "questions": [
@@ -646,29 +690,40 @@
           "type": "select",
           "prompt": "What does 2:44 question?",
           "options": [
-            "Urging others to piety while forgetting yourselves",
-            "Reciting the Book",
-            "Using reason"
+            "Reciting the Book regularly with reflection",
+            "Using reasoned judgment when studying text",
+            "Urging others to piety while forgetting oneself"
           ],
-          "correct": 0,
-          "explanation": "The verse questions bidding others to piety while forgetting yourselves."
+          "correct": 2,
+          "explanation": "Surah al-Baqarah 2:44 questions calling others to righteousness while neglecting one's own conduct."
         },
         {
           "type": "select",
           "prompt": "A message tells everyone how to behave, but its writer ignores the same advice. What does 2:44 ask?",
           "options": [
-            "That your own conduct match what you urge on others",
-            "That you stop reciting",
-            "That you give no advice at all"
+            "Stop reading scripture aloud in public",
+            "Align your own conduct with your advice",
+            "Stop offering any moral encouragement"
+          ],
+          "correct": 1,
+          "explanation": "The verse calls for integrity so that one's own practice matches what one recommends to others."
+        },
+        {
+          "type": "select",
+          "prompt": "What does the closing question of 2:44 (\"Do you not exercise your reason?\") appeal to?",
+          "options": [
+            "Consistent moral honesty between word and deed",
+            "Debating others to prove superior learning",
+            "Memorizing verses without reflecting on them"
           ],
           "correct": 0,
-          "explanation": "The verse asks about forgetting yourselves while urging others."
+          "explanation": "Reason in 2:44 exposes the contradiction between preaching virtue to others and ignoring it oneself."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "6741de59b978470b",
           null
@@ -712,7 +767,7 @@
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null,
           "0f426e87496adb5f"

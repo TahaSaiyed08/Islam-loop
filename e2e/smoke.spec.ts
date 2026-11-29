@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { findBanned } from "../lib/banned";
-import { computePlacement } from "../lib/placement";
+import { computePlacement, maxCatalogTier } from "../lib/placement";
 
 import { getCatalog, hydrated, playLesson, visibleText } from "./helpers";
 
@@ -140,7 +140,8 @@ test("the placement quiz runs to the end and lands on the right tier", async ({
   const qs = catalog.placement;
   expect(qs.length).toBeGreaterThan(0);
   const expected = computePlacement(
-    qs.map((q) => ({ tier: q.tier, correct: true }))
+    qs.map((q) => ({ tier: q.tier, correct: true })),
+    maxCatalogTier(catalog.tiers)
   ).startTier;
   await page.goto("/placement");
   await hydrated(page);

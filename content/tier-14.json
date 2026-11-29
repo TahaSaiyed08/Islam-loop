@@ -1,0 +1,767 @@
+{
+  "tier": 14,
+  "name": "Community, Dialogue & Global Ethics",
+  "units": [
+    {
+      "unit": 1,
+      "name": "Brotherhood, Peace & Conflict Resolution"
+    },
+    {
+      "unit": 2,
+      "name": "Justice & Courtesy Across Differences"
+    },
+    {
+      "unit": 3,
+      "name": "Consultation, Etiquette & Shared Inquiry"
+    },
+    {
+      "unit": 4,
+      "name": "Self-Reflection & Continuous Growth"
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "14.1.1",
+      "tier": 14,
+      "unit": 1,
+      "title": "Making Peace Between Brothers",
+      "objective": "Recognize active peacemaking among believers as a moral duty anchored in Godwariness and mercy.",
+      "hook": "When two people you care about stop speaking to each other, is staying silent enough—or are we called to mend the rift?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Hujurat",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "49:10",
+          "url": "https://tanzil.net/#trans/en.qarai/49:10",
+          "quote": "The faithful are indeed brothers. Therefore, make peace between your brothers and be wary of Allah, so that you may receive [His] mercy."
+        }
+      ],
+      "summary": "Surah al-Hujurat 49:10 declares that the faithful are brothers and commands active peacemaking between disputing parties, linking reconciliation with Godwariness and divine mercy.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Because the faithful are brothers, what action does 49:10 command?",
+          "options": [
+            "Take sides quickly to end debate",
+            "Make peace between your brothers",
+            "Keep disagreements strictly private"
+          ],
+          "correct": 1,
+          "explanation": "Verse 49:10 commands: 'Therefore, make peace between your brothers and be wary of Allah.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What blessing does 49:10 connect to peacemaking and Godwariness?",
+          "options": [
+            "Receiving Allah's mercy",
+            "Winning public popularity",
+            "Avoiding all future disputes"
+          ],
+          "correct": 0,
+          "explanation": "The verse concludes: 'so that you may receive [His] mercy.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Two friends in your community have fallen out over a misunderstanding. Which step matches 49:10?",
+          "options": [
+            "Repeat each person's complaints to the other",
+            "Wait silently even as resentment deepens",
+            "Encourage both sides calmly toward fair reconciliation"
+          ],
+          "correct": 2,
+          "explanation": "Constructive mediation in a spirit of fairness puts 49:10 into practice."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "f0e2cff2d8892776"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.1.2",
+      "tier": 14,
+      "unit": 1,
+      "title": "Inclining Toward Peace",
+      "objective": "Trace the Qur'anic readiness to reciprocate genuine openings toward peace while relying on God's knowledge.",
+      "hook": "When a tense conflict shows a real opening for peace, should suspicion hold you back or should you meet peace halfway?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Anfal",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "8:61",
+          "url": "https://tanzil.net/#trans/en.qarai/8:61",
+          "quote": "If they incline toward peace, then you [too] incline toward it, and put your trust in Allah. Indeed He is the All-hearing, the All-knowing."
+        }
+      ],
+      "summary": "Surah al-Anfal 8:61 instructs believers to respond positively whenever the other side inclines toward peace, trusting in Allah—the All-hearing and All-knowing—rather than letting fear veto reconciliation.",
+      "mechanic": "timeline_builder",
+      "questions": [
+        {
+          "type": "order",
+          "prompt": "Put the sequence of peacemaking in Surah al-Anfal 8:61 in order.",
+          "items": [
+            "The other side inclines toward peace",
+            "You too incline toward peace",
+            "Put your trust in Allah, the All-hearing, the All-knowing"
+          ],
+          "explanation": "Verse 8:61 moves from recognizing an offer of peace, to reciprocating it, to placing trust in Allah."
+        },
+        {
+          "type": "select",
+          "prompt": "In 8:61, how should believers respond if an opposing party inclines toward peace?",
+          "options": [
+            "Incline toward peace as well",
+            "Refuse talks until total surrender",
+            "Ignore the gesture out of caution"
+          ],
+          "correct": 0,
+          "explanation": "The verse explicitly says: 'If they incline toward peace, then you [too] incline toward it.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 8:61 end by naming Allah as the All-hearing and All-knowing?",
+          "options": [
+            "To discourage any written peace agreements",
+            "To assure believers God knows hidden intent when choosing peace",
+            "To limit reconciliation strictly to close family disputes"
+          ],
+          "correct": 1,
+          "explanation": "Trusting the All-hearing, All-knowing God gives courage to accept peace without paralyzing suspicion."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "0811e0cc3a9cbe1e"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.1.3",
+      "tier": 14,
+      "unit": 1,
+      "title": "Cooperating in Goodness",
+      "objective": "Apply the clear ethical standard for civic and social cooperation: uniting in piety and goodness, never in harm or aggression.",
+      "hook": "Group loyalty can push people to back friends right or wrong—where does the Qur'an draw the line on cooperation?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Ma'idah",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "5:2",
+          "url": "https://tanzil.net/#trans/en.qarai/5:2",
+          "quote": "Cooperate in piety and Godwariness, but do not cooperate in sin and aggression, and be wary of Allah."
+        }
+      ],
+      "summary": "Surah al-Ma'idah 5:2 gives a universal standard for collective action: support one another in righteousness and Godwariness, while refusing to assist in wrongdoing or aggression, regardless of group pressure.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "According to 5:2, what should people cooperate in?",
+          "options": [
+            "Backing close friends first",
+            "Piety and Godwariness",
+            "Rivalry for social rank"
+          ],
+          "correct": 1,
+          "explanation": "Verse 5:2 instructs: 'Cooperate in piety and Godwariness.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What two things does 5:2 forbid cooperating in?",
+          "options": [
+            "Trade and travel",
+            "Disagreement and questions",
+            "Sin and aggression"
+          ],
+          "correct": 2,
+          "explanation": "The verse explicitly forbids cooperating in 'sin and aggression.'"
+        },
+        {
+          "type": "select",
+          "prompt": "A civic group launches a food drive alongside a noisy partisan smear campaign. How does 5:2 guide your participation?",
+          "options": [
+            "Join the charitable food drive while refusing any part in the smear",
+            "Support the smear campaign so the group stays united",
+            "Avoid all community service with people outside your circle"
+          ],
+          "correct": 0,
+          "explanation": "Verse 5:2 supports partnering for goodness while declining cooperation in harm."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "cb4c3d81cce76508"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.2.1",
+      "tier": 14,
+      "unit": 2,
+      "title": "Kindness and Justice Across Differences",
+      "objective": "Affirm the Qur'anic endorsement of kindness (birr) and impartial justice (qist) toward peaceful neighbors of different beliefs.",
+      "hook": "How should Muslims treat neighbors and fellow citizens who hold different beliefs and live in peace?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Mumtahanah",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "60:8",
+          "url": "https://tanzil.net/#trans/en.qarai/60:8",
+          "quote": "Allah does not forbid you from dealing with kindness and justice with those [polytheists] who did not make war against you on account of religion and did not expel you from your homes. Indeed Allah loves the just."
+        }
+      ],
+      "summary": "Surah al-Mumtahanah 60:8 makes clear that religious difference is no barrier to kindness and fair dealing: toward anyone who lives peacefully without hostility or oppression, Muslims are encouraged to act with generosity and justice, for Allah loves the just.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What two qualities does 60:8 affirm toward peaceful people of other beliefs?",
+          "options": [
+            "Suspicion and distance",
+            "Kindness and justice",
+            "Silence and indifference"
+          ],
+          "correct": 1,
+          "explanation": "Verse 60:8 affirms 'dealing with kindness and justice' with peaceful neighbors."
+        },
+        {
+          "type": "select",
+          "prompt": "What condition distinguishes those addressed in 60:8?",
+          "options": [
+            "They share all local customs and speak the same language as you",
+            "They live in distant lands and never interact with your community",
+            "They lived peacefully without fighting over religion or expelling you"
+          ],
+          "correct": 2,
+          "explanation": "The verse specifies those who did not make war on account of religion or expel people from their homes."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 60:8 conclude with 'Indeed Allah loves the just'?",
+          "options": [
+            "To anchor fairness toward others in devotion to God",
+            "To limit kindness strictly to business contracts",
+            "To excuse unfairness when feelings run high"
+          ],
+          "correct": 0,
+          "explanation": "Justice across differences is upheld because God Himself loves those who act justly."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "ffba0d8c88e7c8b6"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.2.2",
+      "tier": 14,
+      "unit": 2,
+      "title": "Walking Humbly & Answering with Peace",
+      "objective": "Examine humility in daily bearing and dignified, peaceful speech even when provoked by rudeness.",
+      "hook": "How do you recognize mature faith in the way someone walks into a room or answers an insult?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Furqan",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "25:63",
+          "url": "https://tanzil.net/#trans/en.qarai/25:63",
+          "quote": "The servants of the All-beneficent are those who walk humbly on the earth, and when the ignorant address them, say, ‘Peace!’"
+        }
+      ],
+      "summary": "Surah al-Furqan 25:63 introduces the 'servants of the All-beneficent' through two everyday habits: walking humbly on the earth without arrogance, and responding to foolish provocation with words of peace.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "How do the servants of the All-beneficent walk on the earth in 25:63?",
+          "options": [
+            "Humbly",
+            "Quickly",
+            "Proudly"
+          ],
+          "correct": 0,
+          "explanation": "Verse 25:63 describes them as 'those who walk humbly on the earth.'"
+        },
+        {
+          "type": "select",
+          "prompt": "According to 25:63, what do they say when the ignorant address them rudely?",
+          "options": [
+            "They reply with silence",
+            "They say, 'Peace!'",
+            "They answer sharply"
+          ],
+          "correct": 1,
+          "explanation": "The verse says that when the ignorant address them, they say, 'Peace!'"
+        },
+        {
+          "type": "select",
+          "prompt": "Someone leaves a mocking comment on a thoughtful article you shared. Which response fits 25:63?",
+          "options": [
+            "Mock their background in return",
+            "Rally friends to flood their replies",
+            "Keep your dignity and disengage peacefully"
+          ],
+          "correct": 2,
+          "explanation": "Saying 'Peace!' models calm restraint rather than escalating provocation."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "663c3d159f7267db"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.2.3",
+      "tier": 14,
+      "unit": 2,
+      "title": "Upright Words",
+      "objective": "Value honest, straight, and principled speech (qawl sadid) as a pillar of trustworthy community life.",
+      "hook": "Why do communities begin to fracture the moment speech becomes evasive, slanted, or careless?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Ahzab",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "33:70",
+          "url": "https://tanzil.net/#trans/en.qarai/33:70",
+          "quote": "O you who have faith! Be wary of Allah, and speak upright words."
+        }
+      ],
+      "summary": "Surah al-Ahzab 33:70 joins Godwariness with speaking upright words (qawl sadid)—speech that is truthful, fair, and straight to the mark rather than deceptive or manipulative.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What two directives are paired in Surah al-Ahzab 33:70?",
+          "options": [
+            "Speak loudly and win debates",
+            "Be wary of Allah and speak upright words",
+            "Avoid conversation and work alone"
+          ],
+          "correct": 1,
+          "explanation": "Verse 33:70 commands believers: 'Be wary of Allah, and speak upright words.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What characterizes 'upright words' in community dialogue?",
+          "options": [
+            "Truthfulness, fairness, and clarity without distortion",
+            "Flattery aimed at gaining favors",
+            "Vague statements that hide responsibility"
+          ],
+          "correct": 0,
+          "explanation": "Upright words are honest, direct, and grounded in moral integrity."
+        },
+        {
+          "type": "select",
+          "prompt": "In a neighborhood dispute, both sides ask you to summarize what happened. How do you honor 33:70?",
+          "options": [
+            "Adjust the facts slightly for whichever side is listening",
+            "Refuse to mention inconvenient facts to stay popular",
+            "State what occurred accurately and fairly without spin"
+          ],
+          "correct": 2,
+          "explanation": "Speaking upright words means giving an honest, balanced account even when spin is tempting."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "bd9d2982b880aba8"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.3.1",
+      "tier": 14,
+      "unit": 3,
+      "title": "Conducting Affairs by Counsel (Shura)",
+      "objective": "Recognize mutual consultation (shura) as a core trait of a faithful community alongside prayer and generosity.",
+      "hook": "Notice where mutual consultation sits in Surah al-Shura: right between daily prayer and generous giving—why?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Shura",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "42:38",
+          "url": "https://tanzil.net/#trans/en.qarai/42:38",
+          "quote": "those who answer their Lord, maintain the prayer, and [conduct] their affairs by counsel among themselves, and they spend out of what We have provided them;"
+        }
+      ],
+      "summary": "Surah al-Shura 42:38 describes faithful believers through four integrated practices: answering God, maintaining prayer, conducting shared affairs through mutual consultation (shura), and spending from what God has provided.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "How do the believers described in 42:38 handle their shared affairs?",
+          "options": [
+            "By counsel among themselves",
+            "By leaving choices to elders",
+            "By avoiding group planning"
+          ],
+          "correct": 0,
+          "explanation": "Verse 42:38 highlights those who '[conduct] their affairs by counsel among themselves.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Which other practices appear alongside mutual counsel in 42:38?",
+          "options": [
+            "Competing openly for public honor and worldly status",
+            "Answering their Lord, maintaining prayer, and spending",
+            "Travelling alone and guarding private study circles"
+          ],
+          "correct": 1,
+          "explanation": "The verse places shura directly alongside worship, responsiveness to God, and generosity."
+        },
+        {
+          "type": "select",
+          "prompt": "A community center needs to update its youth program schedule. What reflects 42:38?",
+          "options": [
+            "Announce a sudden change without asking parents or teachers",
+            "Let the loudest voice set the schedule privately",
+            "Invite input from families and organizers before deciding"
+          ],
+          "correct": 2,
+          "explanation": "Consulting affected members turns shura into fair, collaborative stewardship."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "04c38abaefcc5aa6"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.3.2",
+      "tier": 14,
+      "unit": 3,
+      "title": "Making Room & Honoring Knowledge",
+      "objective": "Connect everyday courtesy in shared gatherings with the elevation of faith and genuine knowledge.",
+      "hook": "How can something as simple as making space for a newcomer in a crowded room connect to faith and knowledge?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Mujadilah",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "58:11",
+          "url": "https://tanzil.net/#trans/en.qarai/58:11",
+          "quote": "O you who have faith! When you are told, ‘Make room,’ in sittings, then do make room; Allah will make room for you. And when you are told, ‘Rise up!’ Do rise up. Allah will raise in rank those of you who have faith and those who have been given knowledge, and Allah is well aware of what you do."
+        }
+      ],
+      "summary": "Surah al-Mujadilah 58:11 links hospitable etiquette in gatherings—making room for others and cooperating smoothly—with the promise that Allah elevates those who unite faith with knowledge, reminding listeners that God is aware of every motive.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What everyday courtesy in gatherings does 58:11 teach?",
+          "options": [
+            "Reserve the front seats only for close friends",
+            "Make room when asked so others may join",
+            "Arrive early and block extra seats"
+          ],
+          "correct": 1,
+          "explanation": "Verse 58:11 says: 'When you are told, \"Make room,\" in sittings, then do make room; Allah will make room for you.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Who does 58:11 say Allah raises in rank?",
+          "options": [
+            "Those who have faith and those given knowledge",
+            "Those who hold the highest community titles",
+            "Those who speak longest at public gatherings"
+          ],
+          "correct": 0,
+          "explanation": "The verse states: 'Allah will raise in rank those of you who have faith and those who have been given knowledge.'"
+        },
+        {
+          "type": "select",
+          "prompt": "A newcomer enters a packed study circle looking hesitant. Which action embodies 58:11?",
+          "options": [
+            "Stay spread out so your comfort is untouched",
+            "Ignore them until the speaker finishes",
+            "Shift over warmly and make a place for them"
+          ],
+          "correct": 2,
+          "explanation": "Making room reflects both social generosity and respect for shared learning."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "86af9cb6d2dfa02d"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.3.3",
+      "tier": 14,
+      "unit": 3,
+      "title": "Humility & Avoiding Vain Talk",
+      "objective": "Recognize humility in worship and restraint from idle, unhelpful talk as marks of spiritual maturity.",
+      "hook": "What unites focused prayer with disciplined speech outside prayer?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Mu'minun",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "23:1–3",
+          "url": "https://tanzil.net/#trans/en.qarai/23:1",
+          "quote": "Certainly, the faithful have attained salvation —those who are humble in their prayers, avoid vain talk,"
+        }
+      ],
+      "summary": "Surah al-Mu'minun 23:1–3 opens by describing the traits of the flourishing faithful: deep humility and focus in prayer paired with turning away from vain, empty speech in daily life.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Which two traits of the faithful are highlighted in 23:1–3?",
+          "options": [
+            "Humility in prayer and avoiding vain talk",
+            "Long speeches and constant debate",
+            "Wealth in trade and strict solitude"
+          ],
+          "correct": 0,
+          "explanation": "Verses 23:2–3 name those who are 'humble in their prayers' and 'avoid vain talk.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What does 'vain talk' refer to in community life?",
+          "options": [
+            "Asking sincere questions to learn",
+            "Empty chatter, gossip, or speech without benefit",
+            "Offering practical counsel in a meeting"
+          ],
+          "correct": 1,
+          "explanation": "Avoiding vain talk means steering clear of pointless, harmful, or idle speech."
+        },
+        {
+          "type": "select",
+          "prompt": "A group chat begins filling with pointless rumors about acquaintances. How do you apply 23:3?",
+          "options": [
+            "Join in lightly so nobody feels awkward",
+            "Forward screenshots to other contacts",
+            "Steer clear of idle talk or redirect kindly"
+          ],
+          "correct": 2,
+          "explanation": "Stepping back from empty or harmful speech puts 23:3 into practice."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "edee40cded87a42e"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.4.1",
+      "tier": 14,
+      "unit": 4,
+      "title": "What Each Soul Sends Ahead",
+      "objective": "Practice intentional self-reflection (muhasabah) by examining the lasting impact of today's choices.",
+      "hook": "If you paused tonight to look honestly at what today sent ahead into your future, what would stand out?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Hashr",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "59:18",
+          "url": "https://tanzil.net/#trans/en.qarai/59:18",
+          "quote": "O you who have faith! Be wary of Allah, and let every soul consider what it sends ahead for Tomorrow, and be wary of Allah. Allah is indeed well aware of what you do"
+        }
+      ],
+      "summary": "Surah al-Hashr 59:18 surrounds the call to self-examination with Godwariness: every soul should reflect carefully on what deeds and intentions it sends ahead for Tomorrow, remembering that Allah is fully aware of every action.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What personal habit does Surah al-Hashr 59:18 urge every soul to practice?",
+          "options": [
+            "Comparing your status with neighbors",
+            "Considering what you send ahead for Tomorrow",
+            "Leaving tomorrow entirely unexamined"
+          ],
+          "correct": 1,
+          "explanation": "Verse 59:18 says: 'let every soul consider what it sends ahead for Tomorrow.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 59:18 repeat 'Be wary of Allah' before and after the call to self-reflection?",
+          "options": [
+            "To frame self-reflection with sincerity and moral accountability",
+            "To limit reflection strictly to once a year",
+            "To suggest external actions matter without intention"
+          ],
+          "correct": 0,
+          "explanation": "Repeating Godwariness keeps self-assessment honest, humble, and purposeful."
+        },
+        {
+          "type": "select",
+          "prompt": "At the end of a busy week, how can a learner apply 59:18?",
+          "options": [
+            "Dismiss every mistake because everyone makes them",
+            "Focus only on goals that earn immediate applause",
+            "Review choices honestly, mend harm done, and plan better steps"
+          ],
+          "correct": 2,
+          "explanation": "Honest self-accounting turns reflection into concrete growth."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "6efc6fe3ef3fe6e1"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.4.2",
+      "tier": 14,
+      "unit": 4,
+      "title": "Equal Dignity & a Good Life",
+      "objective": "Recognize the Qur'anic promise of a good, meaningful life (hayat tayyibah) for every righteous believer, male or female.",
+      "hook": "Does spiritual flourishing belong to one gender or background, or is a good life promised equally to all who pair faith with righteous action?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Nahl",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "16:97",
+          "url": "https://tanzil.net/#trans/en.qarai/16:97",
+          "quote": "Whoever acts righteously, [whether] male or female, should he be faithful, We shall revive him with a good life and pay them their reward by the best of what they used to do."
+        }
+      ],
+      "summary": "Surah al-Nahl 16:97 explicitly affirms equal spiritual standing for men and women: whoever acts righteously with faith is promised a 'good life'—inner vitality, purpose, and peace—and a reward measured by their best deeds.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Who receives the promise of a 'good life' in Surah al-Nahl 16:97?",
+          "options": [
+            "Only dedicated scholars who spend years teaching and writing",
+            "Only public leaders who govern communities and settle disputes",
+            "Any faithful person, male or female, who acts righteously"
+          ],
+          "correct": 2,
+          "explanation": "Verse 16:97 states explicitly: 'Whoever acts righteously, [whether] male or female, should he be faithful...'"
+        },
+        {
+          "type": "select",
+          "prompt": "How is the final reward measured according to 16:97?",
+          "options": [
+            "By the best of what they used to do",
+            "By the least of their daily efforts",
+            "By the size of their public following"
+          ],
+          "correct": 0,
+          "explanation": "The verse promises to 'pay them their reward by the best of what they used to do.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What two pillars work together in 16:97 to bring about a good life?",
+          "options": [
+            "Ambition and comfort",
+            "Righteous action and faith",
+            "Debate and solitude"
+          ],
+          "correct": 1,
+          "explanation": "The verse joins acting righteously with being faithful as the basis of a good life."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "0014123153e43458"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "14.4.3",
+      "tier": 14,
+      "unit": 4,
+      "title": "Tier 14 Boss Checkpoint: Community, Dialogue & Continuous Growth",
+      "objective": "Synthesize Tier 14 teachings on peacemaking, principled cooperation, cross-community justice, shura, courtesy, and self-reflection.",
+      "hook": "How do peacemaking, justice across differences, and honest self-reflection unite into a lifelong roadmap?",
+      "sources": [],
+      "summary": "Closing the fourteen-tier roadmap, Tier 14 brings inner character into public life: making peace, cooperating only in goodness, honoring differences with kindness and justice, consulting others, and examining what each soul sends ahead.",
+      "mechanic": "boss_checkpoint",
+      "questions": [],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": []
+      }
+    }
+  ]
+}

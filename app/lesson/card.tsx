@@ -48,8 +48,10 @@ export const Card = ({
   ]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === " ") {
+    if (disabled) return;
+    if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
+      e.stopPropagation();
       handleClick();
     }
   };
@@ -65,7 +67,7 @@ export const Card = ({
       data-testid={testId}
       data-status={highlighted ? status : undefined}
       className={cn(
-        "h-full cursor-pointer rounded-[12px] border-2 border-b-4 border-swan bg-card p-4 transition-colors hover:bg-polar active:translate-y-[2px] active:border-b-2 lg:p-6",
+        "h-full cursor-pointer rounded-[12px] border-2 border-b-4 border-swan bg-card p-4 transition-none hover:bg-polar active:translate-y-[2px] active:border-b-2 lg:p-6",
         highlighted && "border-sand-line bg-sand-soft hover:bg-sand-soft",
         highlighted &&
           status === "correct" &&
@@ -76,10 +78,10 @@ export const Card = ({
         disabled && "pointer-events-none hover:bg-card"
       )}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <p
           className={cn(
-            "text-base font-semibold leading-snug text-eel lg:text-[19px]",
+            "min-w-0 break-words text-base font-semibold leading-snug text-eel lg:text-[19px]",
             highlighted && "text-sand-ink",
             highlighted && status === "correct" && "text-success",
             highlighted && status === "wrong" && "text-danger"

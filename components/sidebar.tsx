@@ -20,7 +20,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
       )}
     >
       <Link href="/learn" prefetch>
-        <div className="flex items-center gap-x-3 pb-7 pl-4 pt-8">
+        <div className="flex items-center gap-x-3 pb-5 pl-4 pt-6">
           <LogoMark className="size-10" />
 
           <span className="text-xl font-extrabold tracking-wide text-primary">
@@ -29,8 +29,13 @@ export const Sidebar = ({ className }: SidebarProps) => {
         </div>
       </Link>
 
-      <nav aria-label="Main" className="flex flex-1 flex-col gap-y-2">
+      <nav
+        aria-label="Main"
+        className="flex flex-1 flex-col gap-y-1.5 overflow-y-auto"
+      >
         <SidebarItem label="Learn" href="/learn" icon="route" />
+        <SidebarItem label="Review" href="/review" icon="review" />
+        <SidebarItem label="Glossary" href="/glossary" icon="glossary" />
         <SidebarItem label="Find my level" href="/placement" icon="compass" />
         <SidebarItem label="Sources" href="/sources" icon="library" />
         <SidebarItem label="About" href="/about" icon="info" />

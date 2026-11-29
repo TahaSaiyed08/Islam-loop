@@ -3,16 +3,20 @@
   "name": "Karbala & Moral Courage",
   "units": [
     {
-      "unit": 1
+      "unit": 1,
+      "name": "Moral Purpose & Principled Refusal"
     },
     {
-      "unit": 2
+      "unit": 2,
+      "name": "Deliberation & Freely Chosen Loyalty"
     },
     {
-      "unit": 3
+      "unit": 3,
+      "name": "Conscience, Dignity & Standing for Right"
     },
     {
-      "unit": 4
+      "unit": 4,
+      "name": "Steadfastness in Loss & Endurance"
     }
   ],
   "lessons": [
@@ -141,7 +145,7 @@
       "tier": 7,
       "unit": 3,
       "title": "Standing for Right",
-      "objective": "Connect courage with enjoining good",
+      "objective": "Connect moral courage with summoning to good, enjoining right, and forbidding wrong in Surah Al 'Imran 3:104.",
       "hook": "What does it cost to stand for what is right, and what does it protect?",
       "sources": [
         {
@@ -155,36 +159,47 @@
           "quote": "There has to be a nation among you summoning to the good, bidding what is right, and forbidding what is wrong."
         }
       ],
-      "summary": "Surah Al 'Imran 3:104 calls for a community among the believers that summons to the good, bids what is right and forbids what is wrong, and says that they are the felicitous.",
+      "summary": "Surah Al 'Imran 3:104 calls for a community within humanity that summons to the good, upholds what is right, and stands against what is wrong—linking active moral responsibility with lasting felicity.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What three things does 3:104 say that community does?",
           "options": [
-            "Summons to the good, bids what is right, forbids what is wrong",
             "Collects taxes, builds roads, keeps records",
-            "Avoids all disagreement"
+            "Summons to the good, bids right, forbids wrong",
+            "Avoids all public debate and disagreement"
           ],
-          "correct": 0,
-          "explanation": "The verse lists summoning to the good, bidding what is right, and forbidding what is wrong."
+          "correct": 1,
+          "explanation": "Surah Al 'Imran 3:104 defines that community by three moral duties: calling to good, bidding right, and forbidding wrong."
         },
         {
           "type": "select",
           "prompt": "You see a classmate being bullied. Which response is closest to the verse?",
           "options": [
-            "Speak up for what is right, calmly",
-            "Look away",
-            "Join the group"
+            "Look away quietly",
+            "Join the louder side",
+            "Speak up for right calmly"
+          ],
+          "correct": 2,
+          "explanation": "Moral courage means standing up calmly for what is right rather than remaining passive."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 3:104 pair 'bidding what is right' with 'forbidding what is wrong'?",
+          "options": [
+            "Protecting justice requires both encouraging good and resisting harm",
+            "Correcting others matters more than practicing virtue",
+            "Moral standards apply only to formal leaders"
           ],
           "correct": 0,
-          "explanation": "The verse values bidding what is right and forbidding what is wrong."
+          "explanation": "A healthy community both promotes constructive good and refuses to normalize harm."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "be36410420cf9083"
         ],
@@ -196,7 +211,7 @@
       "tier": 7,
       "unit": 4,
       "title": "Patience in Loss",
-      "objective": "Respond to loss with patience",
+      "objective": "Anchor patience in hardship and loss in the Qur'anic affirmation of returning to God (Surah al-Baqarah 2:155-157).",
       "hook": "What do you say when something precious is taken from you?",
       "sources": [
         {
@@ -210,36 +225,47 @@
           "quote": "Indeed we belong to Allah and to Him do we indeed return."
         }
       ],
-      "summary": "Surah al-Baqarah 2:156 gives the words of those who are patient when an affliction visits them: \"Indeed we belong to Allah and to Him do we indeed return.\" It comes in a passage about being tested and about patience.",
+      "summary": "Surah al-Baqarah 2:155-157 frames human trials alongside the steadying words of the patient—'Indeed we belong to Allah and to Him do we indeed return'—connecting endurance in loss to conscious trust in God.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "What do the patient say when an affliction visits them, in 2:156?",
           "options": [
-            "Indeed we belong to Allah and to Him do we indeed return",
-            "Why me?",
-            "Nothing can be done"
+            "Why has this happened to me?",
+            "Nothing can ever be done now",
+            "Indeed we belong to Allah and to Him we return"
           ],
-          "correct": 0,
-          "explanation": "The verse gives these words."
+          "correct": 2,
+          "explanation": "Verse 2:156 teaches the patient to respond to affliction with 'Indeed we belong to Allah and to Him do we indeed return.'"
         },
         {
           "type": "select",
           "prompt": "What do the words of 2:156 affirm?",
           "options": [
             "That we belong to Allah and return to Him",
-            "That loss is always deserved",
-            "That nothing can be done"
+            "That loss is always a sign of personal guilt",
+            "That human effort no longer has meaning"
           ],
           "correct": 0,
-          "explanation": "The words say: Indeed we belong to Allah and to Him do we indeed return."
+          "explanation": "The phrase places grief inside an enduring relationship with God—our origin and our return."
+        },
+        {
+          "type": "select",
+          "prompt": "How can saying 2:156 bring steadiness during painful bereavement without denying grief?",
+          "options": [
+            "It commands hiding all sorrow from loved ones",
+            "It roots grief in trust that nothing is lost with God",
+            "It claims hardship only visits careless people"
+          ],
+          "correct": 1,
+          "explanation": "Remembering we belong to God lets a person grieve honestly without falling into hopelessness."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "c27c105ede174c23"
         ],
@@ -266,7 +292,7 @@
       "tier": 7,
       "unit": 4,
       "title": "Tier 7 Checkpoint",
-      "objective": "Review Tier 7",
+      "objective": "Synthesize Tier 7's principles of standing for right and sustaining patience and trust in God during loss.",
       "hook": "What does moral courage ask of us?",
       "sources": [],
       "summary": "Five questions drawn from the verified lessons in Tier 7. Pass with 4 of 5; you can retry as often as you like.",
@@ -275,7 +301,7 @@
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": []
       }
     }

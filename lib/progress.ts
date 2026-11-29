@@ -112,9 +112,12 @@ function dedupeStrings(arr: unknown): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   for (const item of arr) {
-    if (typeof item === "string" && item.length > 0 && !seen.has(item)) {
-      seen.add(item);
-      out.push(item);
+    if (typeof item === "string") {
+      const trimmed = item.trim();
+      if (trimmed.length > 0 && !seen.has(trimmed)) {
+        seen.add(trimmed);
+        out.push(trimmed);
+      }
     }
   }
   return out;
@@ -138,7 +141,9 @@ function computeStreak(s: StreakState, now: Date): StreakState {
 
 function nextStreak(s: StreakState, now: Date): StreakState {
   const today = dayKey(now);
-  if (s.lastDay === today) return s;
+  if (s.lastDay === today) {
+    return s.count >= 1 ? s : { count: 1, lastDay: today };
+  }
   const continues = s.lastDay === dayKey(addDays(now, -1));
   return {
     count: continues ? s.count + 1 : 1,
@@ -156,6 +161,19 @@ function cloneStats(
   return out;
 }
 
+function latestTimestamp(a: string, b: string): string {
+  if (!a) return b;
+  if (!b) return a;
+  const ta = Date.parse(a);
+  const tb = Date.parse(b);
+  if (Number.isFinite(ta) && Number.isFinite(tb)) {
+    return tb >= ta ? b : a;
+  }
+  if (Number.isFinite(tb)) return b;
+  if (Number.isFinite(ta)) return a;
+  return b > a ? b : a;
+}
+
 function parse(raw: string | null): ProgressData | null {
   if (!raw) return null;
   try {
@@ -167,13 +185,21 @@ function parse(raw: string | null): ProgressData | null {
     const d = empty();
 
     d.completed = dedupeStrings(j.completed);
-    if (typeof j.points === "number" && Number.isFinite(j.points) && j.points >= 0) {
+    if (
+      typeof j.points === "number" &&
+      Number.isFinite(j.points) &&
+      j.points >= 0
+    ) {
       d.points = j.points;
     }
 
     if (j.streak && typeof j.streak === "object" && !Array.isArray(j.streak)) {
       const s = j.streak as Record<string, unknown>;
-      if (typeof s.count === "number" && Number.isFinite(s.count) && s.count >= 0) {
+      if (
+        typeof s.count === "number" &&
+        Number.isFinite(s.count) &&
+        s.count >= 0
+      ) {
         d.streak = {
           count: Math.floor(s.count),
           lastDay: typeof s.lastDay === "string" ? s.lastDay : null,
@@ -187,9 +213,13 @@ function parse(raw: string | null): ProgressData | null {
       !Array.isArray(j.placement)
     ) {
       const p = j.placement as Record<string, unknown>;
-      if (typeof p.startTier === "number" && Number.isFinite(p.startTier)) {
+      if (
+        typeof p.startTier === "number" &&
+        Number.isFinite(p.startTier) &&
+        p.startTier >= 1
+      ) {
         d.placement = {
-          startTier: p.startTier,
+          startTier: Math.floor(p.startTier),
           answeredAt: typeof p.answeredAt === "string" ? p.answeredAt : "",
           skipped: Boolean(p.skipped),
         };
@@ -231,12 +261,19 @@ function parse(raw: string | null): ProgressData | null {
       for (const [slug, rawStat] of Object.entries(
         j.lessonStats as Record<string, unknown>
       )) {
-        if (!slug || !rawStat || typeof rawStat !== "object" || Array.isArray(rawStat)) {
+        const trimmed = slug.trim();
+        if (
+          !trimmed ||
+          !rawStat ||
+          typeof rawStat !== "object" ||
+          Array.isArray(rawStat)
+        ) {
           continue;
         }
         const st = rawStat as Record<string, unknown>;
         const bestAccuracy =
-          typeof st.bestAccuracy === "number" && Number.isFinite(st.bestAccuracy)
+          typeof st.bestAccuracy === "number" &&
+          Number.isFinite(st.bestAccuracy)
             ? clampAccuracy(st.bestAccuracy)
             : 0;
         const attempts =
@@ -247,7 +284,17 @@ function parse(raw: string | null): ProgressData | null {
             : 0;
         const lastPracticedAt =
           typeof st.lastPracticedAt === "string" ? st.lastPracticedAt : "";
-        d.lessonStats[slug] = { bestAccuracy, attempts, lastPracticedAt };
+        const prev = d.lessonStats[trimmed];
+        d.lessonStats[trimmed] = prev
+          ? {
+              bestAccuracy: Math.max(prev.bestAccuracy, bestAccuracy),
+              attempts: Math.max(prev.attempts, attempts),
+              lastPracticedAt: latestTimestamp(
+                prev.lastPracticedAt,
+                lastPracticedAt
+              ),
+            }
+          : { bestAccuracy, attempts, lastPracticedAt };
       }
     }
 
@@ -266,13 +313,39 @@ function parse(raw: string | null): ProgressData | null {
  */
 export class LocalProgressStore implements ProgressStore {
   private mem: ProgressData = empty();
+  private dirty = false;
+  private lastStorage: Storage | null = null;
+  private lastStorageRaw: string | null = null;
 
   constructor(private getStorage: () => Storage | null = defaultStorage) {}
 
   private read(): ProgressData {
     try {
-      const parsed = parse(this.getStorage()?.getItem(KEY) ?? null);
-      if (parsed) this.mem = parsed;
+      const storage = this.getStorage();
+      if (!storage) return this.mem;
+      const raw = storage.getItem(KEY);
+      if (raw === null) {
+        if (
+          !this.dirty &&
+          this.lastStorageRaw !== null &&
+          (storage === this.lastStorage ||
+            this.lastStorage?.getItem(KEY) === null)
+        ) {
+          this.mem = empty();
+          this.lastStorageRaw = null;
+        }
+        return this.mem;
+      }
+      if (this.dirty && raw === this.lastStorageRaw) {
+        return this.mem;
+      }
+      const parsed = parse(raw);
+      if (parsed) {
+        this.mem = parsed;
+        this.dirty = false;
+        this.lastStorage = storage;
+        this.lastStorageRaw = raw;
+      }
     } catch {
       /* storage blocked: use the in-memory copy */
     }
@@ -281,10 +354,20 @@ export class LocalProgressStore implements ProgressStore {
 
   private write(d: ProgressData): void {
     this.mem = d;
+    const serialized = JSON.stringify(d);
     try {
-      this.getStorage()?.setItem(KEY, JSON.stringify(d));
+      const storage = this.getStorage();
+      if (!storage) {
+        this.dirty = true;
+        return;
+      }
+      storage.setItem(KEY, serialized);
+      this.dirty = false;
+      this.lastStorage = storage;
+      this.lastStorageRaw = serialized;
     } catch {
-      /* storage blocked: keep going in memory */
+      /* storage blocked or quota exceeded: keep going in memory */
+      this.dirty = true;
     }
   }
 
@@ -293,10 +376,11 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   markComplete(slug: string) {
-    if (!slug) return;
+    const trimmed = slug.trim();
+    if (!trimmed) return;
     const d = this.read();
-    if (!d.completed.includes(slug)) {
-      this.write({ ...d, completed: [...d.completed, slug] });
+    if (!d.completed.includes(trimmed)) {
+      this.write({ ...d, completed: [...d.completed, trimmed] });
     }
   }
 
@@ -322,7 +406,12 @@ export class LocalProgressStore implements ProgressStore {
   touchStreak(now: Date = new Date()): StreakState {
     const d = this.read();
     const streak = nextStreak(d.streak, now);
-    if (streak === d.streak) return streak;
+    if (
+      streak.count === d.streak.count &&
+      streak.lastDay === d.streak.lastDay
+    ) {
+      return streak;
+    }
     this.write({ ...d, streak });
     return streak;
   }
@@ -333,7 +422,13 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   setPlacement(p: Placement) {
-    this.write({ ...this.read(), placement: { ...p } });
+    const startTier =
+      typeof p.startTier === "number" &&
+      Number.isFinite(p.startTier) &&
+      p.startTier >= 1
+        ? Math.floor(p.startTier)
+        : 1;
+    this.write({ ...this.read(), placement: { ...p, startTier } });
   }
 
   getDailyGoal(): number {
@@ -398,7 +493,8 @@ export class LocalProgressStore implements ProgressStore {
       : meta?.hadMistake
         ? 0
         : 100;
-    const hadMistake = meta?.hadMistake ?? (hasAccuracy ? accuracy < 100 : false);
+    const hadMistake =
+      meta?.hadMistake ?? (hasAccuracy ? accuracy < 100 : false);
 
     const prev = d.lessonStats[trimmed];
     const lessonStats: Record<string, LessonStat> = {
@@ -444,7 +540,9 @@ export class LocalProgressStore implements ProgressStore {
       Number.isFinite(earnedPoints) && earnedPoints > 0 ? earnedPoints : 0;
 
     const streak =
-      uniqueSlugs.length > 0 || safeXp > 0 ? nextStreak(d.streak, now) : d.streak;
+      uniqueSlugs.length > 0 || safeXp > 0
+        ? nextStreak(d.streak, now)
+        : d.streak;
 
     const lessonStats = cloneStats(d.lessonStats);
     const nowIso = now.toISOString();
@@ -453,11 +551,9 @@ export class LocalProgressStore implements ProgressStore {
       lessonStats[slug] = {
         bestAccuracy: passedAll
           ? Math.max(prev?.bestAccuracy ?? 0, 100)
-          : prev?.bestAccuracy ?? 0,
+          : (prev?.bestAccuracy ?? 0),
         attempts: (prev?.attempts ?? 0) + 1,
-        lastPracticedAt: passedAll
-          ? nowIso
-          : prev?.lastPracticedAt ?? nowIso,
+        lastPracticedAt: passedAll ? nowIso : (prev?.lastPracticedAt ?? nowIso),
       };
     }
 
@@ -495,7 +591,10 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   reset() {
-    this.write(empty());
+    this.mem = empty();
+    this.dirty = false;
+    this.lastStorage = null;
+    this.lastStorageRaw = null;
     try {
       this.getStorage()?.removeItem(KEY);
     } catch {

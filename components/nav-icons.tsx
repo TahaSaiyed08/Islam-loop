@@ -18,6 +18,32 @@ const Learn = () => (
   </svg>
 );
 
+const Review = () => (
+  <svg viewBox="0 0 32 32" aria-hidden className="size-8 shrink-0">
+    <rect x="6" y="7" width="16" height="20" rx="3" fill="#FFF1D6" stroke="#F2A93B" strokeWidth="2.5" />
+    <rect x="10" y="4.5" width="16" height="20" rx="3" fill="#14A3A3" />
+    <path
+      d="M15 13.5a3.5 3.5 0 0 1 6-1.5M21 15.5a3.5 3.5 0 0 1-6 1.5"
+      fill="none"
+      stroke="#FFFFFF"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+    />
+    <path d="M21 9.5v3h-3" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Glossary = () => (
+  <svg viewBox="0 0 32 32" aria-hidden className="size-8 shrink-0">
+    <rect x="5" y="5" width="22" height="22" rx="3.5" fill="#14A3A3" />
+    <rect x="9" y="5" width="18" height="22" rx="3" fill="#FFF1D6" />
+    <path d="M9 5v22" stroke="#0B7C80" strokeWidth="3" />
+    <path d="M18.5 5v9l2.5-2 2.5 2V5Z" fill="#F2A93B" />
+    <rect x="12.5" y="17.5" width="11" height="2.2" rx="1.1" fill="#0B7C80" opacity=".6" />
+    <rect x="12.5" y="21.5" width="8" height="2.2" rx="1.1" fill="#0B7C80" opacity=".4" />
+  </svg>
+);
+
 const Compass = () => (
   <svg viewBox="0 0 32 32" aria-hidden className="size-8 shrink-0">
     <circle cx="16" cy="16" r="13.5" fill="#F2A93B" />
@@ -72,6 +98,8 @@ const Gear = () => (
 
 export const NAV_ICONS = {
   route: Learn,
+  review: Review,
+  glossary: Glossary,
   compass: Compass,
   library: Books,
   info: Info,

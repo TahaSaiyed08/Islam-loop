@@ -22,8 +22,9 @@ type ThemeToggleProps = {
 };
 
 export function ThemeToggle({ compact = false, className }: ThemeToggleProps) {
-  const { mode, ready, toggle } = useTheme();
-  const isDark = ready && mode === "dark";
+  const { mode, prefersDark, ready, toggle } = useTheme();
+  const isDark =
+    ready && (mode === "dark" || (mode === "system" && prefersDark));
 
   return (
     <Button
@@ -44,7 +45,10 @@ export function ThemeToggle({ compact = false, className }: ThemeToggleProps) {
       {isDark ? (
         <Sun aria-hidden className="size-5 shrink-0 text-sand" />
       ) : (
-        <Moon aria-hidden className="size-5 shrink-0 text-brand dark:text-primary" />
+        <Moon
+          aria-hidden
+          className="size-5 shrink-0 text-brand dark:text-primary"
+        />
       )}
       {!compact && <span>{isDark ? "Light mode" : "Dark mode"}</span>}
     </Button>

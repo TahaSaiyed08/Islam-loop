@@ -1,19 +1,28 @@
 import type { MetadataRoute } from "next";
 
 import { getCatalog } from "@/lib/catalog";
-import { siteUrl } from "@/lib/site";
+import { canonicalUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
+const PUBLIC_ROUTES = [
+  "/",
+  "/learn",
+  "/review",
+  "/glossary",
+  "/placement",
+  "/sources",
+  "/about",
+] as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteUrl();
-  const pages = ["", "/learn", "/placement", "/sources", "/about"].map((p) => ({
-    url: `${base}${p}`,
+  const pages = PUBLIC_ROUTES.map((route) => ({
+    url: canonicalUrl(route),
     changeFrequency: "weekly" as const,
-    priority: p === "" ? 1 : 0.7,
+    priority: route === "/" ? 1 : 0.7,
   }));
   const lessons = getCatalog().lessons.map((l) => ({
-    url: `${base}/lesson/${l.slug}`,
+    url: canonicalUrl(`/lesson/${l.slug}`),
     changeFrequency: "monthly" as const,
     priority: 0.5,
   }));

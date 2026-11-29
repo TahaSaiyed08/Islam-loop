@@ -1,6 +1,6 @@
 # Verification report
 
-Run on 2026-11-24. Lessons: 120 · PREVIEW 49 · APPROVED 0 · DRAFT 71.
+Run on 2026-11-29. Lessons: 178 · PREVIEW 109 · APPROVED 0 · DRAFT 69.
 Quote checks failed: 32 (of which source unreachable: 32).
 
 | Slug | Source | Reason | Closest match on the page |

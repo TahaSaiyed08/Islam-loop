@@ -71,4 +71,27 @@ describe("site helpers", () => {
     expect(canonicalPath("/")).toBe("/roadmap");
     expect(canonicalPath("/learn/")).toBe("/roadmap/learn");
   });
+
+  it("handles root/slash/whitespace BASE_PATH, http:// Vercel URL, relative paths, and query+hash in static canonicals", () => {
+    process.env.NEXT_PUBLIC_SITE_URL = "https://example.org";
+    process.env.DEPLOY_TARGET = "static";
+
+    process.env.BASE_PATH = "/";
+    expect(getBasePath()).toBe("");
+    expect(canonicalPath("/")).toBe("/");
+
+    process.env.BASE_PATH = "   ";
+    expect(getBasePath()).toBe("");
+
+    process.env.BASE_PATH = "///roadmap///";
+    expect(getBasePath()).toBe("/roadmap");
+    expect(canonicalUrl("/learn?tier=14#top")).toBe(
+      "https://example.org/roadmap/learn/?tier=14#top"
+    );
+    expect(withBasePath("glossary")).toBe("/roadmap/glossary");
+
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    process.env.VERCEL_PROJECT_PRODUCTION_URL = "http://preview.example.com/";
+    expect(siteUrl()).toBe("https://preview.example.com");
+  });
 });

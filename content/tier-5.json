@@ -3,16 +3,20 @@
   "name": "Ethics & Emotional Mastery",
   "units": [
     {
-      "unit": 1
+      "unit": 1,
+      "name": "Guard the Tongue & Kind Speech"
     },
     {
-      "unit": 2
+      "unit": 2,
+      "name": "Noble Character, Restraint & Patience"
     },
     {
-      "unit": 3
+      "unit": 3,
+      "name": "Parents, Neighbours & Household Counsel"
     },
     {
-      "unit": 4
+      "unit": 4,
+      "name": "Impartial Justice Beyond Self-Interest"
     }
   ],
   "lessons": [
@@ -36,7 +40,7 @@
       "tier": 5,
       "unit": 1,
       "title": "No Mockery, No Spying",
-      "objective": "Name three harms of speech and suspicion",
+      "objective": "Identify and avoid the social harms of mockery, spying, and backbiting in Surah al-Hujurat 49:11-12.",
       "hook": "How many ways can careless words and suspicion hurt a community?",
       "sources": [
         {
@@ -60,36 +64,47 @@
           "quote": "do not spy on one another or backbite."
         }
       ],
-      "summary": "Surah al-Hujurat 49:11-12 warns against ridiculing others, and against spying and backbiting. Verse 12 also says to avoid much suspicion.",
+      "summary": "Surah al-Hujurat 49:11-12 protects communal dignity by prohibiting ridicule, spying, and backbiting, while urging believers to avoid unfounded suspicion toward one another.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "Which of these does 49:11-12 tell you not to do?",
           "options": [
+            "Seek thoughtful counsel from trusted peers",
             "Ridicule another people, spy, or backbite",
-            "Ask for advice",
-            "Keep promises"
+            "Keep commitments made in private and public"
           ],
-          "correct": 0,
-          "explanation": "The verses name ridicule, spying and backbiting."
+          "correct": 1,
+          "explanation": "Verses 49:11-12 explicitly prohibit mocking others, prying into private faults, and speaking behind people's backs."
         },
         {
           "type": "select",
           "prompt": "Your group chat starts mocking a classmate. What does 49:11 point you to?",
           "options": [
-            "Do not join in the ridicule",
-            "Join in, it is only a joke",
-            "Forward it to others"
+            "Join in briefly since it is only a joke",
+            "Forward the messages privately to friends",
+            "Refrain from joining in the ridicule"
+          ],
+          "correct": 2,
+          "explanation": "Surah al-Hujurat 49:11 forbids letting one group mock another, whether in person or online."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 49:12 warn against suspicion alongside spying and backbiting?",
+          "options": [
+            "Unchecked suspicion often leads people to pry and gossip",
+            "Careful observation replaces the need for trust",
+            "Suspicion helps communities detect hidden motives"
           ],
           "correct": 0,
-          "explanation": "The verse says not to let any people ridicule another people."
+          "explanation": "Suspicion feeds curiosity into others' private lives and fuels backbiting, eroding trust."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "353d65541f393851",
           "b34b4513b666defd"
@@ -102,7 +117,7 @@
       "tier": 5,
       "unit": 1,
       "title": "Kind Words",
-      "objective": "Choose kind speech in conflict",
+      "objective": "Practice kind, respectful speech even during tension in light of Surah al-Baqarah 2:83.",
       "hook": "What would change in your last argument if you had chosen kind words?",
       "sources": [
         {
@@ -116,36 +131,47 @@
           "quote": "speak kindly to people"
         }
       ],
-      "summary": "In Surah al-Baqarah 2:83, among the things Allah took a pledge about is to speak kindly to people.",
+      "summary": "Surah al-Baqarah 2:83 includes 'speak kindly to people' among foundational moral commitments, establishing gracious speech toward all as a core ethical duty.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What does 2:83 list among the commitments?",
           "options": [
-            "Speak kindly to people",
-            "Speak only when angry",
-            "Avoid people"
+            "Speak only when provoked",
+            "Withdraw from social contact",
+            "Speak kindly to people"
           ],
-          "correct": 0,
-          "explanation": "The verse says: speak kindly to people."
+          "correct": 2,
+          "explanation": "Among the solemn commitments in 2:83 is the clear instruction: 'speak kindly to people.'"
         },
         {
           "type": "select",
           "prompt": "A disagreement is heating up. Which choice matches the verse?",
           "options": [
-            "Keep your words kind",
-            "Raise your voice to win",
-            "Go silent and resent"
+            "Keep your words calm and kind",
+            "Raise your voice to win quickly",
+            "Stay silent while holding resentment"
           ],
           "correct": 0,
-          "explanation": "The clause asks for kind speech."
+          "explanation": "Speaking kindly de-escalates conflict while preserving both honesty and human dignity."
+        },
+        {
+          "type": "select",
+          "prompt": "Notice 2:83 says 'speak kindly to people' broadly. Whom does that include?",
+          "options": [
+            "Only close relatives and trusted friends",
+            "Everyone you encounter, regardless of agreement",
+            "Only elders and formal teachers"
+          ],
+          "correct": 1,
+          "explanation": "Saying 'to people' extends gracious, respectful speech universally without restricting it to insiders."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "12e8720ddbf69f67"
         ],
@@ -172,7 +198,7 @@
       "tier": 5,
       "unit": 2,
       "title": "Swallowing Anger",
-      "objective": "Practise restraint and forgiveness",
+      "objective": "Cultivate emotional restraint and readiness to pardon others as praised in Surah Al 'Imran 3:134.",
       "hook": "What does it take to hold back when you feel wronged?",
       "sources": [
         {
@@ -186,7 +212,7 @@
           "quote": "suppress their anger, and excuse [the faults of] the people"
         }
       ],
-      "summary": "Surah Al 'Imran 3:134 describes those who suppress their anger and excuse the faults of the people, and says Allah loves the virtuous.",
+      "summary": "Surah Al 'Imran 3:134 characterizes the virtuous (al-muhsinin) as those who restrain their anger and excuse people's faults, affirming that Allah loves those who act with excellence.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
@@ -194,28 +220,39 @@
           "prompt": "What does 3:134 say about anger?",
           "options": [
             "Suppress it",
-            "Let it out at once",
-            "Pass it on to others"
+            "Unleash it",
+            "Redirect it"
           ],
           "correct": 0,
-          "explanation": "The verse describes those who suppress their anger."
+          "explanation": "Surah Al 'Imran 3:134 describes the virtuous as those who 'suppress their anger.'"
         },
         {
           "type": "select",
           "prompt": "Someone makes a mistake that bothers you. Which response matches the verse?",
           "options": [
-            "Excuse their fault and let it go",
-            "Hold it against them forever",
-            "Get back at them"
+            "Hold the error against them permanently",
+            "Excuse their fault and move forward",
+            "Wait for a chance to get even later"
           ],
-          "correct": 0,
-          "explanation": "The verse says to excuse the faults of the people."
+          "correct": 1,
+          "explanation": "The verse pairs mastering anger with actively excusing people's faults."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 3:134 place 'excusing people' right after 'suppressing anger'?",
+          "options": [
+            "Holding quiet resentment counts as full forgiveness",
+            "Restraining anger is easier when paired with forgetting principles",
+            "True mastery moves beyond holding back to letting go of grudges"
+          ],
+          "correct": 2,
+          "explanation": "Swallowing anger prevents immediate harm; pardoning faults frees the heart from lingering bitterness."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "81dc9f60aa4d2fea"
         ],
@@ -227,7 +264,7 @@
       "tier": 5,
       "unit": 2,
       "title": "Patience and Prayer",
-      "objective": "Use patience as strength, not passivity",
+      "objective": "Draw strength from steadfast patience and prayer during adversity as taught in Surah al-Baqarah 2:153.",
       "hook": "How do you keep going when things are hard?",
       "sources": [
         {
@@ -241,36 +278,47 @@
           "quote": "Take recourse in patience and prayer; indeed Allah is with the patient."
         }
       ],
-      "summary": "Surah al-Baqarah 2:153 tells those who have faith to take recourse in patience and prayer, and says Allah is with the patient.",
+      "summary": "Surah al-Baqarah 2:153 instructs believers to seek help through patience and prayer during trials, offering the reassurance that Allah is with the patient.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What does 2:153 say to take recourse in?",
           "options": [
+            "Anger and hurried action",
             "Patience and prayer",
-            "Anger and haste",
-            "Distraction"
+            "Endless distraction"
           ],
-          "correct": 0,
-          "explanation": "The verse says: Take recourse in patience and prayer."
+          "correct": 1,
+          "explanation": "Surah al-Baqarah 2:153 calls believers to 'take recourse in patience and prayer.'"
         },
         {
           "type": "select",
           "prompt": "Who is Allah with, according to the verse?",
           "options": [
-            "The patient",
-            "Only the fast",
-            "Only the rich"
+            "Only the swift",
+            "Only the wealthy",
+            "The patient"
+          ],
+          "correct": 2,
+          "explanation": "The verse closes with the assurance: 'Indeed Allah is with the patient.'"
+        },
+        {
+          "type": "select",
+          "prompt": "In 2:153, why is patience paired with prayer rather than passive resignation?",
+          "options": [
+            "Prayer anchors endurance in active trust and strength from God",
+            "Patience means avoiding practical solutions to hardship",
+            "Prayer removes every difficulty without effort"
           ],
           "correct": 0,
-          "explanation": "Indeed Allah is with the patient."
+          "explanation": "Combining patience and prayer unites steady perseverance with spiritual connection to God."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "790acd6b593b957d"
         ],
@@ -282,7 +330,7 @@
       "tier": 5,
       "unit": 3,
       "title": "Honouring Parents",
-      "objective": "Show respect and gentleness to parents",
+      "objective": "Honor parents with gentle speech, patience, and humility as commanded in Surah al-Isra 17:23-24.",
       "hook": "What would gentleness toward your parents look like today?",
       "sources": [
         {
@@ -296,30 +344,41 @@
           "quote": "do not say to them, ‘Fie!’ And do not chide them, but speak to them noble words."
         }
       ],
-      "summary": "Surah al-Isra 17:23-24 enjoins kindness to parents: not saying \"Fie!\" to them, not chiding them, speaking noble words, and lowering the wing of humility to them out of mercy.",
+      "summary": "Surah al-Isra 17:23-24 forbids even the slightest expression of impatience ('Fie!') or harshness toward parents, calling instead for noble words, humility, and merciful care.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What does 17:23-24 say to speak to parents?",
           "options": [
-            "Noble words",
             "Sharp words",
-            "No words"
+            "Brief silence",
+            "Noble words"
           ],
-          "correct": 0,
-          "explanation": "The verse says to speak to them noble words."
+          "correct": 2,
+          "explanation": "Surah al-Isra 17:23 instructs speaking 'noble words' to parents, never harshness or dismissal."
         },
         {
           "type": "select",
           "prompt": "A parent repeats the same story for the third time. Which response fits the verse?",
           "options": [
-            "Listen patiently and answer gently",
-            "Sigh and say 'Fie!'",
-            "Walk away"
+            "Listen patiently and answer with kindness",
+            "Sigh loudly and show your irritation",
+            "Walk out before they finish speaking"
           ],
           "correct": 0,
-          "explanation": "The verse forbids saying 'Fie!' and chiding."
+          "explanation": "Even small signs of exasperation are forbidden; patience and noble speech honor parents' care."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 17:23 forbid even saying 'Fie!'—the smallest sigh of annoyance—to aging parents?",
+          "options": [
+            "Parents should never need assistance in old age",
+            "Small gestures of disrespect erode dignity and gratitude",
+            "Respect applies only when parents agree with you"
+          ],
+          "correct": 1,
+          "explanation": "Guarding even tone and sighs protects parents' dignity and honors years of loving care."
         }
       ],
       "status": "PREVIEW",
@@ -328,7 +387,7 @@
       ],
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "2007e443f74c287b"
         ],
@@ -340,7 +399,7 @@
       "tier": 5,
       "unit": 3,
       "title": "Neighbours and Friends",
-      "objective": "Widen kindness to neighbours and companions",
+      "objective": "Extend active kindness to parents, relatives, orphans, the needy, and both near and distant neighbours (Surah an-Nisa 4:36).",
       "hook": "Who lives closest to you, and how well do you know them?",
       "sources": [
         {
@@ -354,7 +413,7 @@
           "quote": "be good to parents, the relatives, the orphans, the needy, the near neighbour and the distant neighbour, the companion at your side"
         }
       ],
-      "summary": "Surah an-Nisa 4:36 calls for goodness toward parents, relatives, orphans, the needy, the near and the distant neighbour, and the companion at one's side.",
+      "summary": "Surah an-Nisa 4:36 widens the circle of moral care from parents and kin to orphans, the needy, both near and distant neighbours, and companions at one's side.",
       "mechanic": "verse_decoder",
       "questions": [
         {
@@ -362,22 +421,33 @@
           "prompt": "Which neighbours does 4:36 mention?",
           "options": [
             "The near neighbour and the distant neighbour",
-            "Only the near neighbour",
-            "Only those you like"
+            "Only the neighbour living next door",
+            "Only neighbours who share your views"
           ],
           "correct": 0,
-          "explanation": "The verse names both the near and the distant neighbour."
+          "explanation": "Surah an-Nisa 4:36 explicitly calls for goodness to both 'the near neighbour and the distant neighbour.'"
         },
         {
           "type": "select",
           "prompt": "Who else does the verse list for goodness?",
           "options": [
+            "Only influential leaders",
             "The orphans and the needy",
-            "Only rulers",
-            "Only friends"
+            "Only lifelong close friends"
           ],
-          "correct": 0,
-          "explanation": "The verse lists relatives, orphans and the needy."
+          "correct": 1,
+          "explanation": "The verse names parents, relatives, orphans, and the needy among those owed goodness."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 4:36 list 'the companion at your side' alongside family and neighbours?",
+          "options": [
+            "Travel companions need help more than family",
+            "Kindness should wait until relationships are formal",
+            "Everyday courtesy applies even to brief associates"
+          ],
+          "correct": 2,
+          "explanation": "Ethical care covers not only permanent ties but also classmates, coworkers, and companions alongside us."
         }
       ],
       "status": "PREVIEW",
@@ -386,7 +456,7 @@
       ],
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "bd163e12763ba054"
         ],
@@ -413,7 +483,7 @@
       "tier": 5,
       "unit": 4,
       "title": "Fair Even Against Yourself",
-      "objective": "Stand for justice when it costs you",
+      "objective": "Uphold impartial justice and truthful witness even when it cuts against self-interest or kin (Surah an-Nisa 4:135).",
       "hook": "When was it last hard to tell the truth because it counted against you?",
       "sources": [
         {
@@ -427,36 +497,47 @@
           "quote": "Be maintainers of justice and witnesses for the sake of Allah, even if it should be against yourselves or [your] parents and near relatives"
         }
       ],
-      "summary": "Surah an-Nisa 4:135 asks those who have faith to be maintainers of justice and witnesses for the sake of Allah, even when it goes against themselves, their parents or near relatives.",
+      "summary": "Surah an-Nisa 4:135 commands believers to stand firm as maintainers of justice and witnesses for Allah, even when truthfulness goes against themselves, their parents, or close relatives.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "Even against whom does 4:135 say to uphold justice?",
           "options": [
+            "Only distant strangers and rivals",
             "Yourselves, parents and near relatives",
-            "Only strangers",
-            "Only the powerful"
+            "Only officials holding public power"
           ],
-          "correct": 0,
-          "explanation": "The verse names yourselves, parents and near relatives."
+          "correct": 1,
+          "explanation": "Surah an-Nisa 4:135 names 'yourselves or [your] parents and near relatives' to show justice permits no favoritism."
         },
         {
           "type": "select",
           "prompt": "Your friend did wrong and you are asked to testify. Which choice fits the verse?",
           "options": [
-            "Testify truthfully for the sake of Allah",
-            "Shade the story to protect them",
-            "Refuse to answer"
+            "Soften the facts to shield your friend",
+            "Refuse to speak so nobody blames you",
+            "Testify truthfully for the sake of Allah"
+          ],
+          "correct": 2,
+          "explanation": "Being a witness for Allah requires truthful testimony even when personal loyalty pulls another way."
+        },
+        {
+          "type": "select",
+          "prompt": "How does standing for justice against one's own side ultimately protect a community?",
+          "options": [
+            "It builds trust that truth is not bent for favorites",
+            "It turns every friendship into rivalry",
+            "It excuses mistakes made by strangers"
           ],
           "correct": 0,
-          "explanation": "The verse asks for witnesses for the sake of Allah, even against near relatives."
+          "explanation": "Impartial justice assures everyone—weak or strong, insider or outsider—that truth comes before bias."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "27fd3eb286e535ef"
         ],
@@ -468,7 +549,7 @@
       "tier": 5,
       "unit": 4,
       "title": "Fair to Those You Dislike",
-      "objective": "Keep justice when you dislike someone",
+      "objective": "Refuse unfairness toward those you dislike and recognize fairness as close to Godwariness (Surah al-Ma'idah 5:8).",
       "hook": "Can you be fair to someone you do not like?",
       "sources": [
         {
@@ -482,36 +563,47 @@
           "quote": "ill feeling for a people should never lead you to be unfair. Be fair; that is nearer to Godwariness"
         }
       ],
-      "summary": "Surah al-Ma'idah 5:8 says that ill feeling for a people should never lead to unfairness, and that being fair is nearer to Godwariness.",
+      "summary": "Surah al-Ma'idah 5:8 warns that hostility or dislike toward a people must never push believers into unfairness, declaring that acting justly is nearer to Godwariness (taqwa).",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What should ill feeling for a people never lead you to, in 5:8?",
           "options": [
-            "Being unfair",
             "Being quiet",
-            "Being generous"
+            "Being cautious",
+            "Being unfair"
           ],
-          "correct": 0,
-          "explanation": "The verse says ill feeling should never lead you to be unfair."
+          "correct": 2,
+          "explanation": "Surah al-Ma'idah 5:8 warns plainly: 'ill feeling for a people should never lead you to be unfair.'"
         },
         {
           "type": "select",
           "prompt": "You dislike a coworker but must judge their work. Which response fits the verse?",
           "options": [
-            "Judge fairly",
-            "Mark them down",
-            "Ask someone else to do it"
+            "Judge their work fairly",
+            "Mark them down slightly",
+            "Pass the task to someone else"
           ],
           "correct": 0,
-          "explanation": "Be fair; that is nearer to Godwariness."
+          "explanation": "Fairness must hold steady regardless of personal likes or dislikes."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 5:8 say 'Be fair; that is nearer to Godwariness'?",
+          "options": [
+            "Fairness is mainly a legal formality",
+            "True piety is proven by fairness toward rivals",
+            "Godwariness applies only inside worship"
+          ],
+          "correct": 1,
+          "explanation": "Treating even disliked people justly demonstrates real reverence for God, not selective piety."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "114f01e3c4526de9"
         ],
@@ -523,7 +615,7 @@
       "tier": 5,
       "unit": 4,
       "title": "Tier 5 Checkpoint",
-      "objective": "Review Tier 5",
+      "objective": "Synthesize Tier 5's ethics of kind speech, emotional restraint, care for parents and neighbours, and impartial justice.",
       "hook": "Which habits of character do you want to practise this week?",
       "sources": [],
       "summary": "Five questions drawn from the verified lessons in Tier 5. Pass with 4 of 5; you can retry as often as you like.",
@@ -532,7 +624,7 @@
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": []
       }
     }

@@ -23,12 +23,16 @@ export const Header = ({
         type="button"
         onClick={open}
         aria-label={exitLabel}
-        className="flex size-11 shrink-0 items-center justify-center rounded-md text-wolf transition hover:bg-polar"
+        className="flex size-11 shrink-0 items-center justify-center rounded-md text-wolf transition-[background-color] hover:bg-polar"
       >
         <X className="size-7 stroke-[2.5]" />
       </button>
 
-      <Progress value={percentage} aria-label="Lesson progress" />
+      <Progress
+        value={percentage}
+        aria-label="Lesson progress"
+        className="min-w-0 flex-1"
+      />
 
       {combo >= 2 && (
         <div

@@ -1,5 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
+import { usePathname } from "next/navigation";
+
 import { LogoMark } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,8 +18,17 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { usePracticeModal } from "@/store/use-practice-modal";
 
 export const PracticeModal = () => {
+  const pathname = usePathname();
+  const prevPath = useRef(pathname);
   const isClient = useHydrated();
   const { isOpen, close } = usePracticeModal();
+
+  useEffect(() => {
+    if (prevPath.current !== pathname) {
+      prevPath.current = pathname;
+      close();
+    }
+  }, [pathname, close]);
 
   if (!isClient) return null;
 

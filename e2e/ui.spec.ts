@@ -100,6 +100,16 @@ test("in a lesson: 1 selects, Enter checks, the footer turns green or rose, the 
   await hydrated(page);
   await page.keyboard.press("Enter"); // source card -> first question
 
+  const waitFeedbackSettle = () =>
+    page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+          )
+        )
+    );
+
   // correct answer by keyboard
   const q1 = l.questions[0];
   if (q1.type !== "select") throw new Error("expected a select question");
@@ -118,6 +128,7 @@ test("in a lesson: 1 selects, Enter checks, the footer turns green or rose, the 
     "background-color",
     /^rgb\(2\d\d, 2\d\d, 2\d\d\)|^rgb\(2[2-3]\d/
   );
+  await waitFeedbackSettle();
   await page.keyboard.press("Enter");
 
   // wrong answer by keyboard
@@ -137,7 +148,25 @@ test("in a lesson: 1 selects, Enter checks, the footer turns green or rose, the 
     "correct"
   );
   await expect(page.getByTestId("explanation")).toBeVisible();
+  await waitFeedbackSettle();
   await page.keyboard.press("Enter");
+
+  for (const q of l.questions.slice(2)) {
+    if (q.type === "select") {
+      await page.keyboard.press(String(q.correct + 1));
+    } else {
+      for (let i = 0; i < q.items.length; i++) {
+        await page.getByTestId(`pool-${i}`).click();
+      }
+    }
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("footer")).toHaveAttribute(
+      "data-status",
+      "correct"
+    );
+    await waitFeedbackSettle();
+    await page.keyboard.press("Enter");
+  }
 
   await expect(page.getByTestId("lesson-done")).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(1);
@@ -314,6 +343,9 @@ test("animated kid companion and unit guidebook work on /learn", async ({
   await kid.click();
   await expect(page.getByRole("status").first()).toBeVisible();
 
-  await page.getByRole("button", { name: /Guidebook for/i }).first().click();
+  await page
+    .getByRole("button", { name: /Guidebook for/i })
+    .first()
+    .click();
   await expect(page.getByRole("dialog")).toContainText("1.1.1");
 });

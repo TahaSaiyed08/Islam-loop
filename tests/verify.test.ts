@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  closestMatch,
+  decodeEntities,
   htmlToText,
   pageCacheName,
+  parseLocator,
+  parseQaraiJson,
   parseQaraiTxt,
   verifyPageQuote,
   verifyQuranQuote,
@@ -145,5 +149,65 @@ describe("WebFetch evidence", () => {
   });
   it("fails without a record", () => {
     expect(checkWebfetchEvidence(quote, undefined).ok).toBe(false);
+  });
+});
+
+describe("Tier 5 adversarial verifier edge cases", () => {
+  it("decodeEntities handles valid entities and ignores out-of-range/surrogate code points without throwing", () => {
+    expect(decodeEntities("&#x2019;&#39;&mdash;&nbsp;")).toBe("’'— ");
+    expect(() =>
+      decodeEntities("&#x110000;&#9999999;&#xD800;&#xDFFF;")
+    ).not.toThrow();
+    expect(decodeEntities("&#x110000;")).toBe("&#x110000;");
+    expect(decodeEntities("&#xD800;")).toBe("&#xD800;");
+  });
+
+  it("parseLocator rejects reversed or zero ranges and closestMatch returns empty on empty inputs", () => {
+    expect(parseLocator("96:5-2")).toBeNull();
+    expect(parseLocator("0:1")).toBeNull();
+    expect(parseLocator("1:0")).toBeNull();
+    expect(verifyQuranQuote("x", "96:5-2", verses).ok).toBe(false);
+    expect(closestMatch("hello world", "")).toBe("");
+    expect(closestMatch("", "hello")).toBe("");
+  });
+
+  it("parseQaraiJson and htmlToText strip comments/style/noscript cleanly", () => {
+    const parsed = parseQaraiJson(
+      JSON.stringify({
+        data: {
+          surahs: [
+            {
+              number: 112,
+              ayahs: [{ numberInSurah: 1, text: "Say, He is Allah, the One." }],
+            },
+          ],
+        },
+      })
+    );
+    expect(parsed.get("112:1")).toBe("Say, He is Allah, the One.");
+    const stripped = htmlToText(
+      "<!-- secret --><style>body{}</style><noscript>skip</noscript><p>Keep</p><div>me</div>"
+    );
+    expect(stripped).not.toContain("secret");
+    expect(stripped).not.toContain("body{}");
+    expect(stripped).not.toContain("skip");
+    expect(stripped.replace(/\s+/g, " ").trim()).toBe("Keep me");
+  });
+
+  it("allows >25-word multi-verse quote only when it matches the complete joined range", () => {
+    const v = parseQaraiTxt(
+      [
+        "1|1|" + Array.from({ length: 15 }, (_, i) => `a${i}`).join(" "),
+        "1|2|" + Array.from({ length: 15 }, (_, i) => `b${i}`).join(" "),
+      ].join("\n")
+    );
+    const fullRange =
+      Array.from({ length: 15 }, (_, i) => `a${i}`).join(" ") +
+      " " +
+      Array.from({ length: 15 }, (_, i) => `b${i}`).join(" ");
+    expect(verifyQuranQuote(fullRange, "1:1-2", v).ok).toBe(true);
+    expect(
+      verifyQuranQuote(fullRange.replace("b14", "").trim(), "1:1-2", v).ok
+    ).toBe(false);
   });
 });

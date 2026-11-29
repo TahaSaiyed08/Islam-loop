@@ -34,7 +34,9 @@ export function parseLocator(loc: string) {
   if (!m) return null;
   const surah = Number(m[1]);
   const from = Number(m[2]);
-  return { surah, from, to: m[3] ? Number(m[3]) : from };
+  const to = m[3] ? Number(m[3]) : from;
+  if (surah < 1 || from < 1 || to < from) return null;
+  return { surah, from, to };
 }
 
 export type Check =
@@ -47,8 +49,11 @@ export function containsQuote(haystack: string, quote: string): boolean {
 
 /** The window of the haystack sharing the most words with the quote. */
 export function closestMatch(haystack: string, quote: string): string {
-  const hay = normalizeText(haystack).split(" ");
-  const q = normalizeText(quote).split(" ");
+  const normHay = normalizeText(haystack);
+  const normQuote = normalizeText(quote);
+  if (!normHay || !normQuote) return "";
+  const hay = normHay.split(" ");
+  const q = normQuote.split(" ");
   const qset = new Set(q.map((w) => w.toLowerCase()));
   const size = Math.min(q.length, hay.length);
   if (size === 0) return "";
@@ -127,7 +132,12 @@ export function decodeEntities(s: string): string {
         e[1].toLowerCase() === "x"
           ? parseInt(e.slice(2), 16)
           : parseInt(e.slice(1), 10);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+      return Number.isFinite(code) &&
+        code >= 0 &&
+        code <= 0x10ffff &&
+        (code < 0xd800 || code > 0xdfff)
+        ? String.fromCodePoint(code)
+        : m;
     }
     return NAMED[e.toLowerCase()] ?? m;
   });

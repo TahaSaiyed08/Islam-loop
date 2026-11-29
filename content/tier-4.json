@@ -3,16 +3,20 @@
   "name": "The Spirit of Worship",
   "units": [
     {
-      "unit": 1
+      "unit": 1,
+      "name": "Presence, Nearness & Inner Rest"
     },
     {
-      "unit": 2
+      "unit": 2,
+      "name": "Beginning in Praise & Gratitude"
     },
     {
-      "unit": 3
+      "unit": 3,
+      "name": "Daily Supplication & Turning Back"
     },
     {
-      "unit": 4
+      "unit": 4,
+      "name": "Worship Lived in Conduct & Charity"
     }
   ],
   "lessons": [
@@ -36,7 +40,7 @@
       "tier": 4,
       "unit": 1,
       "title": "\"I Am Near\"",
-      "objective": "Recognise God's nearness to the one who calls",
+      "objective": "Recognize divine nearness and responsiveness to the sincere caller in Surah al-Baqarah 2:186.",
       "hook": "What changes when you believe your call is heard?",
       "sources": [
         {
@@ -50,36 +54,47 @@
           "quote": "I am indeed nearmost. I answer the supplicant’s call when he calls Me."
         }
       ],
-      "summary": "Surah al-Baqarah 2:186 says God is near and answers the one who calls on Him, and it asks people to respond to Him and to have faith in Him.",
+      "summary": "Surah al-Baqarah 2:186 affirms God's direct closeness to humanity—declaring 'I am indeed nearmost' and promising to answer the supplicant's call—inviting sincere response and faith.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "What does 2:186 say about God's nearness?",
           "options": [
+            "He remains distant from human prayer",
             "I am indeed nearmost",
-            "He is far from the supplicant",
-            "He answers only the learned"
+            "He answers only formal scholars"
           ],
-          "correct": 0,
-          "explanation": "The verse says: I am indeed nearmost."
+          "correct": 1,
+          "explanation": "Surah al-Baqarah 2:186 reassures the caller with the direct assurance: 'I am indeed nearmost.'"
         },
         {
           "type": "select",
           "prompt": "What does God do when the supplicant calls, according to this quote?",
           "options": [
-            "Answers the call",
-            "Waits for a better time",
-            "Stays silent"
+            "Waits until circumstances improve",
+            "Remains silent during hardship",
+            "Answers the supplicant's call"
+          ],
+          "correct": 2,
+          "explanation": "The verse pledges: 'I answer the supplicant's call when he calls Me,' inviting trust in God's attentiveness."
+        },
+        {
+          "type": "select",
+          "prompt": "What does God's direct response in 2:186 imply for someone who feels unworthy to pray?",
+          "options": [
+            "No intermediary barrier blocks a sincere call to God",
+            "Supplication requires memorized scholarly formulas",
+            "Prayer should wait until every fault is removed"
           ],
           "correct": 0,
-          "explanation": "The quote says: I answer the supplicant's call when he calls Me."
+          "explanation": "Because Allah describes Himself as nearmost and responsive, any person may turn to Him directly in sincerity."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "673464bde40df98d"
         ],
@@ -91,7 +106,7 @@
       "tier": 4,
       "unit": 1,
       "title": "Hearts at Rest",
-      "objective": "Link remembrance of God to inner calm",
+      "objective": "Connect mindful remembrance of God (dhikr) with tranquility of heart in Surah ar-Ra'd 13:28.",
       "hook": "Where do you look for calm when your mind will not settle?",
       "sources": [
         {
@@ -105,36 +120,47 @@
           "quote": "Behold! The hearts find rest in Allah’s remembrance!"
         }
       ],
-      "summary": "Surah ar-Ra'd 13:28 links the remembrance of Allah with hearts finding rest.",
+      "summary": "Surah ar-Ra'd 13:28 identifies mindful remembrance of Allah as the true anchor of inner peace, teaching that restless hearts find lasting stillness when turned toward their Creator.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "According to 13:28, where do hearts find rest?",
           "options": [
-            "In Allah's remembrance",
-            "In busy distraction",
-            "In wealth"
+            "In endless busy distraction",
+            "In accumulated wealth and rank",
+            "In Allah's remembrance"
           ],
-          "correct": 0,
-          "explanation": "The verse says the hearts find rest in Allah's remembrance."
+          "correct": 2,
+          "explanation": "Surah ar-Ra'd 13:28 teaches that hearts find genuine rest specifically in Allah's remembrance."
         },
         {
           "type": "select",
           "prompt": "You feel restless before an exam. Which response matches 13:28?",
           "options": [
             "Pause and remember God to settle the heart",
-            "Scroll until the feeling passes",
-            "Argue with a friend"
+            "Scroll endlessly until the feeling passes",
+            "Vent your stress by arguing with a friend"
           ],
           "correct": 0,
-          "explanation": "The verse links remembrance of God with hearts finding rest."
+          "explanation": "Turning back to remembrance of God calms anxiety more deeply than distraction or conflict."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 13:28 contrast remembrance of Allah with other sources of comfort?",
+          "options": [
+            "Remembering God requires leaving daily work behind",
+            "Worldly distractions soothe briefly without grounding the heart",
+            "Inner peace comes only after all problems vanish"
+          ],
+          "correct": 1,
+          "explanation": "Remembrance anchors the heart in an unchanging reality, offering peace even amid life's uncertainties."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "ef2bd50ba0147d1a"
         ],
@@ -161,7 +187,7 @@
       "tier": 4,
       "unit": 2,
       "title": "Praise Before Asking",
-      "objective": "Notice that praise comes before requests",
+      "objective": "Observe how Surah al-Fatihah places praise and recognition of God before any personal request.",
       "hook": "Why might a prayer begin with praise before it asks for anything?",
       "sources": [
         {
@@ -185,7 +211,7 @@
           "quote": "Guide us on the straight path,"
         }
       ],
-      "summary": "Surah al-Fatihah 1:2-4 is praise of Allah: Lord of all the worlds, the All-beneficent, the All-merciful, Master of the Day of Retribution. The request in the surah, \"Guide us on the straight path\" (1:6), comes after these verses.",
+      "summary": "Surah al-Fatihah 1:2-6 models the etiquette of prayer: it begins with praising Allah as Lord of all the worlds, All-beneficent, All-merciful, and Master of Judgment before asking, 'Guide us on the straight path.'",
       "mechanic": "timeline_builder",
       "questions": [
         {
@@ -202,12 +228,23 @@
           "type": "select",
           "prompt": "What do verses 1:2-4 contain?",
           "options": [
+            "A request for material gain",
             "Praise of Allah",
-            "A request for wealth",
-            "A list of rules"
+            "A list of legal rulings"
           ],
-          "correct": 0,
-          "explanation": "These verses open with praise belonging to Allah."
+          "correct": 1,
+          "explanation": "Verses 1:2-4 open the surah with pure praise and recognition of Allah's mercy and sovereignty."
+        },
+        {
+          "type": "select",
+          "prompt": "Why is it meaningful that Surah al-Fatihah begins with praise before asking for guidance?",
+          "options": [
+            "It delays human needs until later chapters",
+            "It implies Allah is unaware of human struggles",
+            "It orients the heart toward gratitude and humility first"
+          ],
+          "correct": 2,
+          "explanation": "Beginning with praise puts human requests in the humble frame of gratitude toward a merciful Lord."
         }
       ],
       "status": "PREVIEW",
@@ -216,7 +253,7 @@
       ],
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "571cfc9d6ed129d6",
           "5c73ee9ef76139ca"
@@ -229,7 +266,7 @@
       "tier": 4,
       "unit": 2,
       "title": "Gratitude Increases",
-      "objective": "Connect gratitude with increase",
+      "objective": "Understand Surah Ibrahim 14:7's principle that active gratitude multiplies divine blessing.",
       "hook": "What happens to what you have when you notice it with thanks?",
       "sources": [
         {
@@ -243,7 +280,7 @@
           "quote": "If you are grateful, I will surely enhance you [in blessing]"
         }
       ],
-      "summary": "Surah Ibrahim 14:7 gives Allah's promise that gratitude is met with increase in blessing.",
+      "summary": "Surah Ibrahim 14:7 states Allah's clear promise that gratitude is met with increase in blessing, encouraging believers to recognize, appreciate, and responsibly steward what they have been given.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
@@ -251,28 +288,39 @@
           "prompt": "What is the promise in 14:7 for those who are grateful?",
           "options": [
             "Allah will surely enhance them in blessing",
-            "Nothing will change",
-            "They will be tested harder"
+            "Their circumstances will remain unchanged",
+            "They will immediately lose what they hold"
           ],
           "correct": 0,
-          "explanation": "The verse says: If you are grateful, I will surely enhance you."
+          "explanation": "Surah Ibrahim 14:7 pledges directly: 'If you are grateful, I will surely enhance you [in blessing].'"
         },
         {
           "type": "select",
           "prompt": "Which action matches the verse?",
           "options": [
-            "Thanking those who helped you and noticing what you have",
-            "Listing only what is missing",
-            "Waiting until you have everything"
+            "Focusing solely on whatever seems missing",
+            "Thanking helpers and noticing present blessings",
+            "Waiting to give thanks until nothing is lacking"
           ],
-          "correct": 0,
-          "explanation": "The verse links gratitude with increase."
+          "correct": 1,
+          "explanation": "Active gratitude recognizes both God's gifts and the kindness of people around us."
+        },
+        {
+          "type": "select",
+          "prompt": "How can gratitude increase blessing even when material possessions stay the same?",
+          "options": [
+            "By comparing your possessions with neighbours",
+            "By expecting rewards without daily effort",
+            "By deepening contentment and purposeful use of gifts"
+          ],
+          "correct": 2,
+          "explanation": "Gratitude transforms how a person perceives and uses blessings, cultivating contentment and goodness."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "4c5ce47143bfc51c"
         ],
@@ -299,7 +347,7 @@
       "tier": 4,
       "unit": 3,
       "title": "Turning Back",
-      "objective": "Understand repentance as returning, not despair",
+      "objective": "Understand repentance (tawbah) in Surah az-Zumar 39:53 as hopeful return to divine mercy rather than despair.",
       "hook": "When you have fallen short, is the door still open?",
       "sources": [
         {
@@ -313,30 +361,41 @@
           "quote": "do not despair of the mercy of Allah. Indeed Allah will forgive all sins."
         }
       ],
-      "summary": "Surah az-Zumar 39:53 tells those who have wronged themselves not to despair of Allah's mercy, and says Allah will forgive all sins.",
+      "summary": "Surah az-Zumar 39:53 calls upon those who have wronged themselves never to despair of Allah's mercy, affirming that God forgives all sins when a person turns back sincerely.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "What does 39:53 tell those who have committed excesses against themselves?",
           "options": [
+            "Assume it is already too late",
             "Do not despair of the mercy of Allah",
-            "It is too late",
-            "Hide it from everyone"
+            "Hide your remorse from everyone"
           ],
-          "correct": 0,
-          "explanation": "The verse says not to despair of Allah's mercy."
+          "correct": 1,
+          "explanation": "Surah az-Zumar 39:53 forbids despairing of Allah's mercy no matter how far someone has strayed."
         },
         {
           "type": "select",
           "prompt": "What does the verse say Allah will do?",
           "options": [
-            "Forgive all sins",
-            "Ignore the servant",
-            "Forgive only small mistakes"
+            "Overlook the sincere caller",
+            "Forgive only minor slip-ups",
+            "Forgive all sins"
+          ],
+          "correct": 2,
+          "explanation": "The verse affirms unequivocally: 'Indeed Allah will forgive all sins.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Why is despair considered a barrier to moral renewal in 39:53?",
+          "options": [
+            "Despair convinces people that change is pointless",
+            "Despair encourages deeper study of scripture",
+            "Despair makes people overly confident in virtue"
           ],
           "correct": 0,
-          "explanation": "Indeed Allah will forgive all sins."
+          "explanation": "Hope in divine mercy gives a person the courage to turn back and begin anew."
         }
       ],
       "status": "PREVIEW",
@@ -345,7 +404,7 @@
       ],
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "4ee4648ac1b32ef5"
         ],
@@ -372,7 +431,7 @@
       "tier": 4,
       "unit": 4,
       "title": "Prayer Shapes Conduct",
-      "objective": "Link prayer with turning away from wrongdoing",
+      "objective": "Connect regular prayer with moral restraint from harmful and indecent conduct in Surah al-'Ankabut 29:45.",
       "hook": "Can what you do in prayer change what you do outside it?",
       "sources": [
         {
@@ -386,36 +445,47 @@
           "quote": "Indeed the prayer restrains from indecent and wrongful conduct"
         }
       ],
-      "summary": "Surah al-'Ankabut 29:45 says that prayer restrains from indecent and wrongful conduct.",
+      "summary": "Surah al-'Ankabut 29:45 teaches that genuine prayer shapes ethical life outside worship by restraining a person from indecent and wrongful conduct.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What does 29:45 say prayer does?",
           "options": [
-            "Restrains from indecent and wrongful conduct",
-            "Replaces all other effort",
-            "Is only for special days"
+            "Replaces all other moral effort",
+            "Applies solely on sacred holidays",
+            "Restrains from indecent and wrongful conduct"
           ],
-          "correct": 0,
-          "explanation": "The verse says prayer restrains from indecent and wrongful conduct."
+          "correct": 2,
+          "explanation": "Surah al-'Ankabut 29:45 links true prayer with holding back from indecency and wrongdoing."
         },
         {
           "type": "select",
           "prompt": "After prayer you feel tempted to say something cruel. What does the verse point you to?",
           "options": [
-            "Let the prayer hold you back from wrongful conduct",
-            "Say it anyway",
-            "Say it quietly"
+            "Let awareness from prayer hold back cruel speech",
+            "Speak harshly since the prayer is already finished",
+            "Whisper the insult so nobody nearby hears it"
           ],
           "correct": 0,
-          "explanation": "Prayer is described as restraining from wrongful conduct."
+          "explanation": "The verse frames prayer as a living moral anchor that restrains harmful behavior afterward."
+        },
+        {
+          "type": "select",
+          "prompt": "What does 29:45 suggest if someone prays regularly yet remains harsh and dishonest?",
+          "options": [
+            "Outer routines matter more than treating people fairly",
+            "Their prayer has not yet reshaped their character",
+            "Prayer is unrelated to everyday ethics and speech"
+          ],
+          "correct": 1,
+          "explanation": "Because prayer is meant to restrain wrongdoing, real devotion should show up in honesty and kindness."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "68bea553b80b5b44"
         ],
@@ -427,7 +497,7 @@
       "tier": 4,
       "unit": 4,
       "title": "Giving as Worship",
-      "objective": "See charity as part of devotion",
+      "objective": "Recognize charitable giving as an act of worship whose spiritual value multiplies in Surah al-Baqarah 2:261.",
       "hook": "What grows when you give?",
       "sources": [
         {
@@ -441,7 +511,7 @@
           "quote": "The parable of those who spend their wealth in the way of Allah is that of a grain which grows seven ears"
         }
       ],
-      "summary": "Surah al-Baqarah 2:261 gives a parable: those who spend their wealth in the way of Allah are like a grain which grows seven ears, in every ear a hundred grains.",
+      "summary": "Surah al-Baqarah 2:261 illustrates generosity in God's way through the parable of a single grain sprouting seven ears—each bearing a hundred grains—showing how sincere giving grows far beyond what is spent.",
       "mechanic": "verse_decoder",
       "questions": [
         {
@@ -449,28 +519,39 @@
           "prompt": "In the parable of 2:261, what is spending in the way of Allah compared to?",
           "options": [
             "A grain which grows seven ears",
-            "A stone",
-            "A passing cloud"
+            "A stone resting in dry soil",
+            "A brief cloud passing overhead"
           ],
           "correct": 0,
-          "explanation": "The verse compares it to a grain which grows seven ears."
+          "explanation": "Surah al-Baqarah 2:261 compares spending in Allah's way to a single grain yielding seven ears."
         },
         {
           "type": "select",
           "prompt": "What does the image suggest about giving?",
           "options": [
-            "It grows many times over",
-            "It always shrinks what you have",
-            "It is wasted"
+            "Giving permanently diminishes your life",
+            "Giving multiplies in lasting good",
+            "Giving brings no meaningful return"
+          ],
+          "correct": 1,
+          "explanation": "The imagery of one grain yielding hundreds shows generosity multiplying far beyond its apparent cost."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 2:261 speak of spending 'in the way of Allah' rather than mere public donation?",
+          "options": [
+            "Sincere intention and care make giving true worship",
+            "Only large gifts visible to crowds carry real value",
+            "Charity requires waiting until one feels wealthy"
           ],
           "correct": 0,
-          "explanation": "One grain yields seven ears, in every ear a hundred grains."
+          "explanation": "Giving 'in the way of Allah' centers sincere devotion and compassion rather than showmanship."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "fd83b20de514970d"
         ],
@@ -482,7 +563,7 @@
       "tier": 4,
       "unit": 4,
       "title": "Tier 4 Checkpoint",
-      "objective": "Review Tier 4",
+      "objective": "Synthesize Tier 4's Qur'anic teachings on divine nearness, praise, gratitude, repentance, and worship in daily conduct.",
       "hook": "What has grown in your understanding of worship?",
       "sources": [],
       "summary": "Five questions drawn from the verified lessons in Tier 4. Pass with 4 of 5; you can retry as often as you like.",
@@ -491,7 +572,7 @@
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": []
       }
     }

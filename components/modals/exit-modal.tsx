@@ -1,6 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+
+import { usePathname, useRouter } from "next/navigation";
 
 import { KidCompanion } from "@/components/kid-companion";
 import { Button } from "@/components/ui/button";
@@ -17,8 +19,17 @@ import { useExitModal } from "@/store/use-exit-modal";
 
 export const ExitModal = () => {
   const router = useRouter();
+  const pathname = usePathname();
+  const prevPath = useRef(pathname);
   const isClient = useHydrated();
   const { isOpen, close } = useExitModal();
+
+  useEffect(() => {
+    if (prevPath.current !== pathname) {
+      prevPath.current = pathname;
+      close();
+    }
+  }, [pathname, close]);
 
   if (!isClient) return null;
 

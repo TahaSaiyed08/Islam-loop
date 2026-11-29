@@ -3,16 +3,20 @@
   "name": "The Prophet's Family",
   "units": [
     {
-      "unit": 1
+      "unit": 1,
+      "name": "Loyalty, Care & Steadfast Protection"
     },
     {
-      "unit": 2
+      "unit": 2,
+      "name": "Mercy, Simplicity & Guidance at Home"
     },
     {
-      "unit": 3
+      "unit": 3,
+      "name": "Dignity, Generosity & Courage Under Hardship"
     },
     {
-      "unit": 4
+      "unit": 4,
+      "name": "Supplication & Devotion for Others"
     }
   ],
   "lessons": [
@@ -62,6 +66,72 @@
       "draftReason": "Source not yet read: the exact passage and quote still need to be confirmed from the source page (Al-Islam.org could not be read by the build environment)."
     },
     {
+      "slug": "6.1.4",
+      "tier": 6,
+      "unit": 1,
+      "title": "Gratitude to God and Parents",
+      "objective": "Recognize how Surah Luqman 31:14 links thankfulness to God with loving gratitude toward one's parents.",
+      "hook": "Why does the Qur'an place thanking your parents right beside thanking God?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Luqman",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "31:14",
+          "url": "https://tanzil.net/#trans/en.qarai/31:14",
+          "quote": "We have enjoined man concerning his parents: His mother carried him through weakness upon weakness, and his weaning takes two years. Give thanks to Me and to your parents. To Me is the return."
+        }
+      ],
+      "summary": "Surah Luqman 31:14 recalls a mother's prolonged sacrifice through pregnancy and early nurturing, pairing gratitude to Allah directly with gratitude to parents.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Whose early sacrifice does 31:14 specifically recall when commanding kindness to parents?",
+          "options": [
+            "A mother's weakness upon weakness",
+            "A teacher who taught reading",
+            "A neighbour who offered shelter"
+          ],
+          "correct": 0,
+          "explanation": "The verse reminds us: 'His mother carried him through weakness upon weakness, and his weaning takes two years.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Whom does 31:14 command the believer to thank side by side?",
+          "options": [
+            "Only elders in public authority",
+            "Only friends of the same age",
+            "Allah and one's parents"
+          ],
+          "correct": 2,
+          "explanation": "Surah Luqman 31:14 pairs the command directly: 'Give thanks to Me and to your parents.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Why does remembering 'To Me is the return' reinforce kindness toward parents?",
+          "options": [
+            "Accountability before God guards family loyalty across life",
+            "Gratitude ends once children grow independent",
+            "Material gifts replace the need for respectful care"
+          ],
+          "correct": 0,
+          "explanation": "Knowing we return to God reminds us that honoring parents is a sacred ethical trust, not a temporary phase."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "21e71a94bca0cdc5"
+        ],
+        "method": "script"
+      }
+    },
+    {
       "slug": "6.2.1",
       "tier": 6,
       "unit": 2,
@@ -105,6 +175,138 @@
         "NAHJ Letter 31 (passage on youth and learning)"
       ],
       "draftReason": "Source not yet read: the exact passage and quote still need to be confirmed from the source page (Al-Islam.org could not be read by the build environment)."
+    },
+    {
+      "slug": "6.2.4",
+      "tier": 6,
+      "unit": 2,
+      "title": "Joy in Spouses and Offspring",
+      "objective": "Reflect on Surah al-Furqan 25:74's prayer for comfort in family life and moral leadership among the Godwary.",
+      "hook": "What do healthy households pray for—only comfort for themselves, or becoming an example of goodness for others?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Furqan",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "25:74",
+          "url": "https://tanzil.net/#trans/en.qarai/25:74",
+          "quote": "And those who say, ‘Our Lord! Give us joy and comfort in our spouses and offspring, and make us imams of the Godwary.’"
+        }
+      ],
+      "summary": "Surah al-Furqan 25:74 records a heartfelt prayer of righteous households: asking God for genuine joy and comfort in spouses and children while aspiring to lead the Godwary in moral excellence.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What do the believers in 25:74 ask God to grant in their spouses and offspring?",
+          "options": [
+            "Worldly fame and public acclaim",
+            "Wealth free from responsibility",
+            "Joy and comfort in family life"
+          ],
+          "correct": 2,
+          "explanation": "Surah al-Furqan 25:74 asks: 'Give us joy and comfort in our spouses and offspring.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What role among the Godwary does the prayer in 25:74 aspire to?",
+          "options": [
+            "Imams of the Godwary",
+            "Critics of the community",
+            "Observers from afar"
+          ],
+          "correct": 0,
+          "explanation": "The supplication concludes: 'and make us imams of the Godwary'—meaning models of righteousness."
+        },
+        {
+          "type": "select",
+          "prompt": "How do family warmth and moral example connect in 25:74?",
+          "options": [
+            "Moral leadership requires withdrawing from family ties",
+            "A household rooted in love inspires goodness in society",
+            "Comfort at home replaces concern for the wider world"
+          ],
+          "correct": 1,
+          "explanation": "The prayer unites affectionate family life with exemplary integrity among the Godwary."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "6e1b7522309de7bd"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "6.2.5",
+      "tier": 6,
+      "unit": 2,
+      "title": "Gratitude Across Generations",
+      "objective": "Trace how Surah al-Ahqaf 46:15 bridges gratitude for past parents, present righteousness, and prayer for future descendants.",
+      "hook": "When a person reaches maturity, how should they look backward toward their parents and forward toward the next generation?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Ahqaf",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "46:15",
+          "url": "https://tanzil.net/#trans/en.qarai/46:15",
+          "quote": "We have enjoined man to be kind to his parents. His mother has carried him in travail, and bore him in travail, and his gestation and weaning take thirty months. When he comes of age and reaches forty years, he says, ‘My Lord! Inspire me to give thanks for Your blessing with which You have blessed me and my parents, and that I may do righteous deeds which please You, and invest my descendants with righteousness. Indeed I have turned to you in penitence, and I am one of the Muslims.’"
+        }
+      ],
+      "summary": "Surah al-Ahqaf 46:15 recalls a mother's hardship in pregnancy and nurturing, then voices a mature prayer uniting thankfulness for blessings on oneself and one's parents, pleasing deeds, righteousness for descendants, and humble penitence.",
+      "mechanic": "timeline_builder",
+      "questions": [
+        {
+          "type": "order",
+          "prompt": "Order the four petitions in the prayer of Surah al-Ahqaf 46:15.",
+          "items": [
+            "Inspire me to give thanks for blessings on me and my parents",
+            "Enable me to do righteous deeds that please You",
+            "Invest my descendants with righteousness",
+            "Turn to You in penitence as a Muslim"
+          ],
+          "explanation": "The prayer in 46:15 moves from gratitude for parents and past blessings to present deeds, future descendants, and humble repentance."
+        },
+        {
+          "type": "select",
+          "prompt": "In 46:15, whose blessings does the mature believer ask to give thanks for?",
+          "options": [
+            "Personal achievements won independently",
+            "Blessings bestowed on oneself and one's parents",
+            "Only material wealth inherited in youth"
+          ],
+          "correct": 1,
+          "explanation": "The verse says: 'give thanks for Your blessing with which You have blessed me and my parents.'"
+        },
+        {
+          "type": "select",
+          "prompt": "What does asking God to 'invest my descendants with righteousness' reveal?",
+          "options": [
+            "Moral growth concerns only one's own lifetime",
+            "Parents cannot pray for their children's character",
+            "Mature faith cares deeply for the next generation's goodness"
+          ],
+          "correct": 2,
+          "explanation": "True maturity extends beyond self-interest to praying and working for righteousness across generations."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "4837a6449cdc6117"
+        ],
+        "method": "script"
+      }
     },
     {
       "slug": "6.3.1",
@@ -152,6 +354,138 @@
       "draftReason": "Source not yet read: the exact passage and quote still need to be confirmed from the source page (Al-Islam.org could not be read by the build environment)."
     },
     {
+      "slug": "6.3.4",
+      "tier": 6,
+      "unit": 3,
+      "title": "Selfless Care for the Vulnerable",
+      "objective": "Understand sincere, unselfish service to the needy, orphan, and captive in Surah al-Insan 76:8-9.",
+      "hook": "When you help someone who can never repay you—or even thank you—what reveals the true motive of your heart?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Insan",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "76:8–9",
+          "url": "https://tanzil.net/#trans/en.qarai/76:8",
+          "quote": "For the love of Him, they feed the needy, the orphan and the prisoner, [saying,] ‘We feed you only for the sake of Allah. We desire no reward from you, nor thanks."
+        }
+      ],
+      "summary": "Surah al-Insan 76:8-9 honors the righteous who, out of love for God, feed the needy, the orphan, and the prisoner purely for Allah's sake—asking neither repayment nor even verbal thanks.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Who do the righteous feed in 76:8?",
+          "options": [
+            "The needy, the orphan and the prisoner",
+            "Close friends, neighbours and relatives only",
+            "Prominent leaders and wealthy merchants"
+          ],
+          "correct": 0,
+          "explanation": "Surah al-Insan 76:8 names three vulnerable groups: the needy, the orphan, and the prisoner."
+        },
+        {
+          "type": "select",
+          "prompt": "In 76:9, what do they say they desire from those they feed?",
+          "options": [
+            "Public recognition for their generosity",
+            "No reward from them, nor thanks",
+            "Future favors when times are hard"
+          ],
+          "correct": 1,
+          "explanation": "They act 'only for the sake of Allah,' desiring 'no reward from you, nor thanks.'"
+        },
+        {
+          "type": "select",
+          "prompt": "You quietly help a struggling classmate who never thanks you afterward. Which outlook fits 76:8-9?",
+          "options": [
+            "Stop helping people who forget to thank you",
+            "Remind everyone nearby how much you gave",
+            "Stay content because the act was for God alone"
+          ],
+          "correct": 2,
+          "explanation": "Acting 'for the love of Him' frees generosity from needing applause or gratitude back."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "8a2941668118f7f0"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "6.3.5",
+      "tier": 6,
+      "unit": 3,
+      "title": "Humility and Mercy at Home",
+      "objective": "Practice humble care and prayer for parents in light of Surah al-Isra 17:24.",
+      "hook": "How do you repay care you received when you were too small to even remember it?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Isra",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "17:24",
+          "url": "https://tanzil.net/#trans/en.qarai/17:24",
+          "quote": "Lower the wing of humility to them, mercifully, and say, ‘My Lord! Have mercy on them, just as they reared me when I was [a] small [child]!’"
+        }
+      ],
+      "summary": "Surah al-Isra 17:24 teaches believers to lower the wing of humility toward parents out of mercy and to pray that Allah show them the same tenderness with which they raised us in childhood.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What posture toward parents does 17:24 command?",
+          "options": [
+            "Lowering the wing of humility mercifully",
+            "Speaking formally from a distance",
+            "Demonstrating personal independence first"
+          ],
+          "correct": 0,
+          "explanation": "Surah al-Isra 17:24 uses the tender image of lowering the wing of humility out of mercy."
+        },
+        {
+          "type": "select",
+          "prompt": "What reason does the prayer in 17:24 recall for asking God's mercy on parents?",
+          "options": [
+            "They hold high status in the neighbourhood",
+            "They reared us when we were small children",
+            "They never made any mistakes in life"
+          ],
+          "correct": 1,
+          "explanation": "The prayer asks God for mercy on them 'just as they reared me when I was [a] small [child].'"
+        },
+        {
+          "type": "select",
+          "prompt": "When an aging parent struggles with something you find simple, which attitude fits 17:24?",
+          "options": [
+            "Show quiet impatience so they learn faster",
+            "Take over abruptly without explaining",
+            "Assist with gentleness, humility, and prayer"
+          ],
+          "correct": 2,
+          "explanation": "Lowering the wing of humility means responding with gentle patience and heartfelt prayer for their wellbeing."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "a221828b77a21b43"
+        ],
+        "method": "script"
+      }
+    },
+    {
       "slug": "6.4.1",
       "tier": 6,
       "unit": 4,
@@ -186,17 +520,16 @@
       "tier": 6,
       "unit": 4,
       "title": "Tier 6 Checkpoint",
-      "objective": "Review Tier 6",
+      "objective": "Synthesize Tier 6's Qur'anic teachings on gratitude to parents, righteous family life, humility, and selfless care for the vulnerable.",
       "hook": "What have you learned about the Prophet's family?",
       "sources": [],
       "summary": "Five questions drawn from the verified lessons in Tier 6. Pass with 4 of 5; you can retry as often as you like.",
       "mechanic": "boss_checkpoint",
       "questions": [],
-      "status": "DRAFT",
-      "draftReason": "No verified lessons in this tier yet.",
+      "status": "PREVIEW",
       "verification": {
-        "passed": false,
-        "checkedAt": "2026-11-24",
+        "passed": true,
+        "checkedAt": "2026-11-29",
         "quoteHashes": []
       }
     }

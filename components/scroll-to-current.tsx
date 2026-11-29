@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ArrowDown, ArrowUp } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useProgress } from "@/store/use-progress";
 
 /**
  * Duolingo-style floating jump button on /learn: appears whenever the learner
@@ -12,14 +13,20 @@ import { Button } from "@/components/ui/button";
  */
 export function ScrollToCurrent() {
   const [direction, setDirection] = useState<"up" | "down" | null>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const ready = useProgress((s) => s.ready);
+  const completed = useProgress((s) => s.completed);
+  const placement = useProgress((s) => s.placement);
 
   useEffect(() => {
-    const el = document.querySelector<HTMLElement>(
-      '[data-testid="current-lesson"]'
-    );
-    if (!el) return;
-
     const update = () => {
+      const el = document.querySelector<HTMLElement>(
+        '[data-testid="current-lesson"]'
+      );
+      if (!el || !el.isConnected) {
+        setDirection(null);
+        return;
+      }
       const rect = el.getBoundingClientRect();
       if (rect.bottom < 80) setDirection("up");
       else if (rect.top > window.innerHeight - 100) setDirection("down");
@@ -27,20 +34,47 @@ export function ScrollToCurrent() {
     };
 
     update();
+    let rafId = 0;
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        update();
+      });
+    };
+
+    const root = document.getElementById("main") ?? document.body;
+    const observer = new MutationObserver((mutations) => {
+      const wrap = wrapperRef.current;
+      const relevant = mutations.some((m) => !wrap || !wrap.contains(m.target));
+      if (relevant) scheduleUpdate();
+    });
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-testid", "data-current"],
+    });
+
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update, { passive: true });
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [ready, completed, placement]);
 
   if (!direction) return null;
 
   const Icon = direction === "up" ? ArrowUp : ArrowDown;
 
   return (
-    <div className="fixed bottom-24 right-4 z-40 lg:bottom-6 lg:right-8">
+    <div
+      ref={wrapperRef}
+      className="fixed bottom-24 right-4 z-40 lg:bottom-6 lg:right-8"
+    >
       <Button
         type="button"
         variant="default"

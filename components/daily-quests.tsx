@@ -3,34 +3,36 @@
 import { CheckCircle2, Flame, Sparkles, Zap } from "lucide-react";
 
 import { Progress } from "@/components/ui/progress";
+import { DEFAULT_DAILY_GOAL_XP } from "@/lib/progress";
 import { useProgress } from "@/store/use-progress";
 
 export const DailyQuests = () => {
-  const { ready, points, completed, streak } = useProgress();
-  const xp = ready ? points : 0;
-  const doneCount = ready ? completed.length : 0;
+  const { ready, today, dailyGoalXp, streak } = useProgress();
+  const xpToday = ready ? today.xp : 0;
+  const lessonsToday = ready ? today.lessons : 0;
+  const goalXp = ready ? dailyGoalXp : DEFAULT_DAILY_GOAL_XP;
   const streakCount = ready ? streak : 0;
 
   const quests = [
     {
       id: "xp",
-      title: "Earn 20 XP",
-      current: Math.min(xp, 20),
-      target: 20,
+      title: `Earn ${goalXp} XP`,
+      current: Math.min(xpToday, goalXp),
+      target: goalXp,
       icon: Zap,
       iconColor: "text-sand-dark",
     },
     {
       id: "lesson",
       title: "Complete 1 lesson",
-      current: Math.min(doneCount, 1),
+      current: Math.min(lessonsToday, 1),
       target: 1,
       icon: Sparkles,
-      iconColor: "text-brand",
+      iconColor: "text-primary",
     },
     {
       id: "streak",
-      title: "Start a daily streak",
+      title: streakCount > 0 ? "Keep your daily streak" : "Start a daily streak",
       current: Math.min(streakCount, 1),
       target: 1,
       icon: Flame,
@@ -63,10 +65,14 @@ export const DailyQuests = () => {
           const complete = q.current >= q.target;
 
           return (
-            <li key={q.id} className="flex items-center gap-x-3">
+            <li
+              key={q.id}
+              data-testid={`daily-quest-${q.id}`}
+              className="flex items-center gap-x-3"
+            >
               <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-polar">
                 {complete ? (
-                  <CheckCircle2 aria-hidden className="size-7 text-brand" />
+                  <CheckCircle2 aria-hidden className="size-7 text-primary" />
                 ) : (
                   <Icon aria-hidden className={`size-7 ${q.iconColor}`} />
                 )}

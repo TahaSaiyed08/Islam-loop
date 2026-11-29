@@ -46,11 +46,11 @@
           "type": "select",
           "prompt": "According to 30:30, what is fitrah?",
           "options": [
+            "A habit picked up from one's surroundings",
             "The original nature endowed by Allah",
-            "A habit picked up from the surroundings",
-            "A rule agreed by a community"
+            "A custom agreed upon by a community"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The verse calls it the original nature endowed by Allah, according to which He originated mankind."
         },
         {
@@ -58,17 +58,28 @@
           "prompt": "Match \"fitrah\" to its meaning in 30:30.",
           "options": [
             "External habit",
-            "Original nature",
-            "Passing mood"
+            "Passing mood",
+            "Original nature"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "In this verse fitrah is the original nature endowed by Allah, not something learned from outside."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 30:30 urge people to set their heart on this religion?",
+          "options": [
+            "Because it aligns with their God-given innate nature",
+            "Because it replaces human reason with blind custom",
+            "Because it belongs to only one historical community"
+          ],
+          "correct": 0,
+          "explanation": "Surah al-Rum 30:30 grounds faith in fitrah, the original nature according to which Allah originated all mankind."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "3301a54c2464e856"
         ],
@@ -103,22 +114,22 @@
           "type": "select",
           "prompt": "In Saying 54, which is called the strongest support?",
           "options": [
-            "Consultation",
-            "Property",
+            "Material property",
+            "Wise consultation",
             "A loud argument"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The saying says there is no support like consultation."
         },
         {
           "type": "select",
           "prompt": "You face a big life decision and feel the urge to act at once. Which choice fits Saying 54?",
           "options": [
-            "Ask people of sound judgment for counsel first",
-            "Decide alone to save time",
-            "Follow whoever speaks loudest"
+            "Decide quickly without consulting anyone",
+            "Follow whichever opinion sounds loudest",
+            "Ask people of sound judgment for counsel first"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "Saying 54 treats consultation as the strongest support."
         }
       ],
@@ -126,7 +137,7 @@
       "draftReason": "Not yet verified — NAHJ Saying 54: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_2_letters_and_sayings_selections_sayings_and_preaching_amir_al_muminin_ali.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -152,36 +163,47 @@
           "quote": "By Time! Man is indeed in loss, except those who have faith and do righteous deeds, and enjoin one another to [follow] the truth, and enjoin one another to patience."
         }
       ],
-      "summary": "Surah al-'Asr 103:1-3 links faith and righteous deeds with mutually encouraging one another to truth and patience.",
+      "summary": "Surah al-'Asr 103:1-3 frames a purposeful life around four mutually reinforcing commitments: sincere faith, righteous action, encouraging one another to truth, and encouraging one another to patience.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "Which four things does Surah al-'Asr name as the way out of loss?",
           "options": [
-            "Faith, righteous deeds, urging one another to truth, urging one another to patience",
-            "Wealth, fame, power, leisure",
-            "Silence, travel, trade, study"
+            "Accumulated wealth, social influence, high rank, and comfortable leisure",
+            "Faith, righteous deeds, and urging one another to truth and patience",
+            "Private solitude, long journeys, quiet study, and commercial enterprise"
           ],
-          "correct": 0,
-          "explanation": "The verse lists faith, righteous deeds, and enjoining truth and patience on one another."
+          "correct": 1,
+          "explanation": "Surah al-'Asr 103:3 names faith, righteous deeds, and enjoining one another to truth and patience as the safeguard against loss."
         },
         {
           "type": "select",
           "prompt": "A friend is discouraged and wants to give up a good habit. Which response matches 103:3?",
           "options": [
-            "Encourage them gently to patience and to hold to what is true",
-            "Tell them it is their own business",
-            "Criticise them for being weak"
+            "Tell them their personal habits are solely their own affair",
+            "Rebuke them harshly so they feel ashamed of falling behind",
+            "Encourage them gently toward patience and holding to truth"
           ],
-          "correct": 0,
-          "explanation": "The surah describes people who enjoin one another to truth and patience."
+          "correct": 2,
+          "explanation": "The surah portrays believers supporting one another mutually toward truth and steadfast patience."
+        },
+        {
+          "type": "order",
+          "prompt": "Put the four pillars named in Surah al-'Asr 103:3 in the order the verse gives them.",
+          "items": [
+            "Have faith",
+            "Do righteous deeds",
+            "Enjoin one another to the truth",
+            "Enjoin one another to patience"
+          ],
+          "explanation": "Surah al-'Asr pairs inward faith and righteous action with mutual encouragement toward truth and patience."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "9aae218d6461456e"
         ],
@@ -207,30 +229,41 @@
           "quote": "Say, ‘He is Allah, the One. Allah is the All-embracing. He neither begat, nor was begotten, nor has He any equal.’"
         }
       ],
-      "summary": "Surah al-Ikhlas 112:1-4 presents God's absolute unity and incomparability in four brief verses.",
+      "summary": "Surah al-Ikhlas 112:1-4 articulates pure monotheism in four concise verses: God is One, All-embracing, uncreated and without offspring, and utterly incomparable to anything in creation.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "Which statement is in Surah al-Ikhlas?",
           "options": [
+            "He shares His authority with lesser powers in the heavens",
             "He neither begat, nor was begotten, nor has He any equal",
-            "He has a partner in creation",
-            "He is one of many powers"
+            "He takes physical form so human eyes may comprehend Him"
           ],
-          "correct": 0,
-          "explanation": "Verse 4 says He neither begat, nor was begotten, nor has any equal."
+          "correct": 1,
+          "explanation": "Verses 3-4 affirm that Allah neither begat, nor was begotten, nor has He any equal."
         },
         {
           "type": "select",
           "prompt": "Which idea do the words 'nor has He any equal' clear away?",
           "options": [
-            "That anything in creation is God's equal",
-            "That God is One",
-            "That God is all-embracing"
+            "That anything in creation is comparable to God",
+            "That Allah is the All-embracing Lord of all",
+            "That faith begins with recognizing divine unity"
           ],
           "correct": 0,
-          "explanation": "If nothing is His equal, no creature can be set beside Him."
+          "explanation": "Affirming that nothing is His equal rules out comparing any created being to God."
+        },
+        {
+          "type": "select",
+          "prompt": "What does the title \"Allah is the All-embracing\" (112:2) highlight alongside His oneness?",
+          "options": [
+            "That He depends on creation for praise",
+            "That He shares sovereignty with partners",
+            "That all creation depends on Him alone"
+          ],
+          "correct": 2,
+          "explanation": "Calling Allah the One and All-embracing affirms that everything depends on Him while nothing stands beside Him."
         }
       ],
       "status": "PREVIEW",
@@ -239,7 +272,7 @@
       ],
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "d0fef7b99db8a8e4"
         ],
@@ -284,22 +317,22 @@
           "type": "select",
           "prompt": "In Sermon 1, God is 'with everything'. In what way?",
           "options": [
-            "Not in physical nearness",
             "By sitting inside objects",
+            "Not in physical nearness",
             "By living in one place in the sky"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The sermon says He is with everything but not in physical nearness."
         },
         {
           "type": "select",
           "prompt": "Which way of speaking about God accidentally suggests a physical place?",
           "options": [
-            "'God sits up in the clouds, far from us'",
             "'God is with everything, but not in physical nearness'",
-            "'Nothing is like Him'"
+            "'Nothing is like Him in any created form'",
+            "'God sits up in the clouds, far from us'"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "Sitting somewhere implies physical space, which the sermon sets aside."
         }
       ],
@@ -307,7 +340,7 @@
       "draftReason": "Not yet verified — NAHJ Sermon 1: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_1_sermons_sermon_1_praise_due_allah_whose_worth_cannot_be_described.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null,
           "f16461b19291ef8c"
@@ -365,7 +398,7 @@
       "draftReason": "Not yet verified — NAHJ Sermon 1: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_1_sermons_sermon_1_praise_due_allah_whose_worth_cannot_be_described.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -400,11 +433,11 @@
           "type": "select",
           "prompt": "A friend asks you an obscure question about Islam you cannot answer. What does Saying 82 point you to?",
           "options": [
-            "Say honestly that you do not know",
-            "Give a confident guess",
-            "Change the subject"
+            "Give a confident guess to save face",
+            "Change the subject to something easier",
+            "Say honestly that you do not know"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "No one should feel ashamed of saying 'I do not know'."
         },
         {
@@ -412,8 +445,8 @@
           "prompt": "What does Saying 82 say about admitting you do not know?",
           "options": [
             "No one should be ashamed of it",
-            "It is a sign of weakness",
-            "Only teachers may say it"
+            "It is a sign of moral weakness",
+            "Only teachers are allowed to say it"
           ],
           "correct": 0,
           "explanation": "The saying removes the shame from honest ignorance."
@@ -423,7 +456,7 @@
       "draftReason": "Not yet verified — NAHJ Saying 82: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_2_letters_and_sayings_selections_sayings_and_preaching_amir_al_muminin_ali.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -458,22 +491,22 @@
           "type": "select",
           "prompt": "By what criterion should you test a tradition, according to Saying 98?",
           "options": [
-            "Intelligence, not mere hearing",
             "How many people share it",
+            "Intelligence, not mere hearing",
             "How dramatic it sounds"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "The saying says to use the criterion of intelligence, not mere hearing."
         },
         {
           "type": "select",
           "prompt": "A dramatic quote is going viral. Which response matches Saying 98?",
           "options": [
-            "Pause and examine it with understanding before passing it on",
-            "Share it right away",
-            "Share it only if it moves you"
+            "Share it immediately because others repeated it",
+            "Forward it at once if the phrasing moves you",
+            "Pause and examine it with understanding first"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "Saying 98 asks for active understanding rather than repeating words."
         }
       ],
@@ -481,7 +514,7 @@
       "draftReason": "Not yet verified — NAHJ Saying 98: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_2_letters_and_sayings_selections_sayings_and_preaching_amir_al_muminin_ali.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -526,11 +559,11 @@
           "type": "select",
           "prompt": "Which daily example matches 'action with the limbs'?",
           "options": [
+            "Quietly agreeing inside your head",
             "Helping a neighbour carry heavy shopping",
-            "Quietly agreeing in your head",
             "Saying you care without doing anything"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "Action with the limbs means belief shown through what you do."
         }
       ],
@@ -541,7 +574,7 @@
       "draftReason": "Not yet verified — NAHJ Saying 227: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_2_letters_and_sayings_selections_sayings_and_preaching_amir_al_muminin_ali.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -587,11 +620,11 @@
           "type": "select",
           "prompt": "Why does Letter 31 say not to be the slave of others?",
           "options": [
-            "Because Allah had made you free",
-            "Because others are unkind",
-            "Because freedom is rare"
+            "Because others are often unkind",
+            "Because personal freedom is rare",
+            "Because Allah had made you free"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "The letter gives the reason: Allah had made you free."
         },
         {
@@ -599,8 +632,8 @@
           "prompt": "Peer pressure pushes you to do something you disagree with. Which response keeps dignity and kindness?",
           "options": [
             "Decline politely without being unkind",
-            "Go along to avoid trouble",
-            "Mock the others"
+            "Go along quietly to avoid conflict",
+            "Mock them harshly for asking you"
           ],
           "correct": 0,
           "explanation": "Letter 31 asks you not to give up your dignity to others, without calling for unkindness."
@@ -610,7 +643,7 @@
       "draftReason": "Not yet verified — NAHJ Letter 31: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_2_letters_and_sayings_letter_31_advice_one_his_sons_after_returning_battle.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null,
           null
@@ -657,11 +690,11 @@
           "type": "select",
           "prompt": "Which motivation reflects gratitude-driven devotion?",
           "options": [
+            "Doing good solely to earn a reward",
             "Doing good because you feel thankful",
-            "Doing good only to earn a reward",
-            "Doing good out of fear"
+            "Doing good solely out of fear"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "Gratitude, not fear or reward, is the motive Saying 237 highlights."
         }
       ],
@@ -669,7 +702,7 @@
       "draftReason": "Not yet verified — NAHJ Saying 237: source unreachable: HTTP 403 (the site blocks automated readers; save the exact page by hand as .cache/pages/al_islam_org_nahjul_balagha_part_2_letters_and_sayings_selections_sayings_and_preaching_amir_al_muminin_ali.html)",
       "verification": {
         "passed": false,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ],
@@ -680,9 +713,9 @@
       "slug": "1.4.3",
       "tier": 1,
       "unit": 4,
-      "title": "Tier 1 Boss Checkpoint: Two Kinds of Humanity",
-      "objective": "Apply Letter 53's principle of universal human dignity across faith and background.",
-      "hook": "How should you treat someone who does not share your religious beliefs?",
+      "title": "Tier 1 Checkpoint: Foundations of Meaning",
+      "objective": "Synthesize Tier 1's verified themes: innate orientation toward truth (fitrah), purposeful use of time, and pure divine oneness.",
+      "hook": "How do our innate sense of truth, the value of our time, and pure faith in God fit together?",
       "sources": [
         {
           "key": "NAHJ",
@@ -696,14 +729,13 @@
           "quote": "they are of two kinds, either your brother in religion or one like you in creation."
         }
       ],
-      "summary": "Letter 53 instructs that every person belongs to one of two bonds, fellowship in faith or equality in shared human creation, establishing universal respect.",
-      "familyNote": "Imam Ali wrote this directive as a public-service principle for governing a diverse population with fairness (Letter 53).",
+      "summary": "Five questions drawn from the verified lessons in Tier 1, reviewing fitrah (30:30), purposeful living (103:1-3), and divine oneness (112:1-4). Pass with 4 of 5; you can retry as often as you like.",
       "mechanic": "boss_checkpoint",
       "questions": [],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           null
         ]

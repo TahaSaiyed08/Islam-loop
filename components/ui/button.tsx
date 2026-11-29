@@ -13,7 +13,7 @@ const sink =
   "active:border-b-0 active:border-t-4 active:border-t-transparent active:bg-clip-padding";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-2xl text-[15px] font-extrabold uppercase tracking-[0.8px] ring-offset-background transition-[filter,background-color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-2xl text-[15px] font-extrabold uppercase tracking-[0.8px] ring-offset-background transition-[filter] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {

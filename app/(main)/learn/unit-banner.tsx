@@ -49,73 +49,86 @@ export const UnitBanner = ({
       <div
         data-testid="unit-banner"
         className={cn(
-          "flex min-h-[98px] w-full items-center justify-between overflow-hidden rounded-2xl border-b-4 text-white lg:min-h-[118px] lg:gap-x-4 lg:p-4",
+          "flex w-full flex-col overflow-hidden rounded-2xl border-b-4 text-white lg:min-h-[118px] lg:flex-row lg:items-center lg:justify-between lg:gap-x-4 lg:p-4",
           theme.banner
         )}
       >
-        <div className="space-y-1 px-4 py-3 lg:space-y-1.5 lg:p-0">
-          <p className="flex flex-wrap items-center gap-x-3 text-[15px] font-extrabold uppercase leading-6 tracking-wide">
-            {label}
-            {preview && (
-              <span
-                data-testid="unit-preview"
-                className="rounded-lg bg-black/25 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide"
-              >
-                Preview
-              </span>
-            )}
-          </p>
-          <h3 className="text-[18px] font-extrabold leading-[22px] lg:text-[22px] lg:leading-[28px]">
-            {title}
-          </h3>
-        </div>
+        <div className="flex min-h-[98px] items-center justify-between lg:min-h-0 lg:flex-1">
+          <div className="min-w-0 flex-1 space-y-1 px-4 py-3 lg:space-y-1.5 lg:p-0">
+            <p className="flex flex-wrap items-center gap-x-3 text-[15px] font-extrabold uppercase leading-6 tracking-wide">
+              {label}
+              {preview && (
+                <span
+                  data-testid="unit-preview"
+                  className="rounded-lg bg-black/25 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide"
+                >
+                  Preview
+                </span>
+              )}
+            </p>
+            <h3 className="text-[18px] font-extrabold leading-[22px] lg:text-[22px] lg:leading-[28px]">
+              {title}
+            </h3>
+          </div>
 
-        <div className="flex shrink-0 items-center self-stretch lg:self-center">
-          {lessons.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setGuideOpen(true)}
-              aria-label={`Open guidebook for ${label}`}
-              data-testid="unit-guidebook"
-              className="flex min-h-[44px] w-[56px] shrink-0 items-center justify-center self-stretch border-l-2 border-black/15 transition hover:bg-white/10 lg:hidden"
-            >
-              <NotebookText aria-hidden className="size-6" />
-            </button>
-          )}
-
-          <div className="hidden items-center gap-x-2 lg:flex">
+          <div className="flex shrink-0 items-center self-stretch lg:self-center">
             {lessons.length > 0 && (
-              <Button
+              <button
                 type="button"
-                size="lg"
-                variant="secondary"
                 onClick={() => setGuideOpen(true)}
-                aria-label={
-                  href
-                    ? `Guidebook for ${label}`
-                    : `Overview for ${label}`
-                }
-                className="flex h-[54px] gap-x-2 border-2 border-b-4 border-black/20 bg-transparent px-4 hover:bg-black/10 active:border-b-2 active:border-t-2"
+                aria-label={`Open guidebook for ${label}`}
+                data-testid="unit-guidebook"
+                className="flex min-h-[44px] w-[56px] shrink-0 items-center justify-center self-stretch border-l-2 border-black/15 transition-[background-color] hover:bg-black/15 lg:hidden"
               >
                 <NotebookText aria-hidden className="size-6" />
-                {href ? "Guidebook" : "Overview"}
-              </Button>
+              </button>
             )}
-            {href && (
-              <Link href={href} prefetch className="shrink-0">
+
+            <div className="hidden items-center gap-x-2 lg:flex">
+              {lessons.length > 0 && (
                 <Button
+                  type="button"
                   size="lg"
                   variant="secondary"
-                  tabIndex={-1}
-                  className="flex h-[54px] gap-x-2 border-2 border-b-4 border-black/25 bg-black/15 px-4 hover:bg-black/25 active:border-b-2 active:border-t-2"
+                  onClick={() => setGuideOpen(true)}
+                  aria-label={
+                    href ? `Guidebook for ${label}` : `Overview for ${label}`
+                  }
+                  className="flex h-[54px] gap-x-2 border-2 border-b-4 border-black/20 bg-transparent px-4 hover:bg-black/10 active:border-b-2 active:border-t-2"
                 >
-                  <Play aria-hidden className="size-5 fill-current" />
-                  Continue
+                  <NotebookText aria-hidden className="size-6" />
+                  {href ? "Guidebook" : "Overview"}
                 </Button>
-              </Link>
-            )}
+              )}
+              {href && (
+                <Button
+                  asChild
+                  size="lg"
+                  variant="secondary"
+                  className="flex h-[54px] shrink-0 gap-x-2 border-2 border-b-4 border-black/25 bg-black/15 px-4 hover:bg-black/25 active:border-b-2 active:border-t-2"
+                >
+                  <Link href={href} prefetch>
+                    <Play aria-hidden className="size-5 fill-current" />
+                    Continue
+                  </Link>
+                </Button>
+              )}
+            </div>
           </div>
         </div>
+
+        {href && (
+          <Link
+            href={href}
+            prefetch
+            data-testid="unit-continue-mobile"
+            aria-label={`Continue ${label}`}
+            className="flex min-h-[44px] w-full items-center justify-center gap-x-2 border-t-2 border-black/15 bg-black/20 px-4 py-2 text-sm font-extrabold uppercase tracking-wide text-white transition-[background-color] hover:bg-black/30 lg:hidden"
+          >
+            <Play aria-hidden className="size-4 fill-current" />
+            Continue
+          </Link>
+        )}
       </div>
 
       <Dialog open={guideOpen} onOpenChange={setGuideOpen}>
@@ -139,9 +152,12 @@ export const UnitBanner = ({
               return (
                 <li key={l.slug}>
                   {locked ? (
-                    <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-swan bg-polar px-4 py-3 text-wolf opacity-75">
+                    <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-swan bg-polar px-4 py-3 text-wolf">
                       <div className="flex items-center gap-3">
-                        <Lock aria-hidden className="size-5 shrink-0 text-hare" />
+                        <Lock
+                          aria-hidden
+                          className="size-5 shrink-0 text-hare"
+                        />
                         <span className="font-bold">
                           {l.slug} · {l.title}
                         </span>
@@ -154,7 +170,7 @@ export const UnitBanner = ({
                     <Link
                       href={`/lesson/${l.slug}`}
                       onClick={() => setGuideOpen(false)}
-                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-swan bg-card px-4 py-3 text-eel transition hover:border-brand-line hover:bg-brand-soft"
+                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-swan bg-card px-4 py-3 text-eel transition-[border-color] hover:border-brand-line hover:bg-brand-soft"
                     >
                       <div className="flex items-center gap-3">
                         {complete ? (

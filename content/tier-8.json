@@ -3,16 +3,20 @@
   "name": "Justice & Reason",
   "units": [
     {
-      "unit": 1
+      "unit": 1,
+      "name": "Knowledge, Intellect & Contemplation"
     },
     {
-      "unit": 2
+      "unit": 2,
+      "name": "Moral Agency & Freedom of Conscience"
     },
     {
-      "unit": 3
+      "unit": 3,
+      "name": "Signs in Nature & Reasoned Tawhid"
     },
     {
-      "unit": 4
+      "unit": 4,
+      "name": "Justice, Kindness & Protecting the Weak"
     }
   ],
   "lessons": [
@@ -36,7 +40,7 @@
       "tier": 8,
       "unit": 1,
       "title": "Those Who Know",
-      "objective": "Value knowledge and learning",
+      "objective": "Appreciate the Qur'an's elevation of knowledge and thoughtful intellect in Surah az-Zumar 39:9.",
       "hook": "Is a person who knows the same as one who does not?",
       "sources": [
         {
@@ -50,36 +54,47 @@
           "quote": "Are those who know equal to those who do not know?"
         }
       ],
-      "summary": "Surah az-Zumar 39:9 asks whether those who know are equal to those who do not know, and says that only those who possess intellect take admonition.",
+      "summary": "Surah az-Zumar 39:9 poses a pointed rhetorical question—'Are those who know equal to those who do not know?'—highlighting that true admonition is grasped by people of intellect.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What question does 39:9 ask?",
           "options": [
+            "Who possesses the largest estate?",
             "Are those who know equal to those who do not know?",
-            "Who is the richest?",
-            "Who spoke first?"
+            "Who spoke first in the assembly?"
           ],
-          "correct": 0,
-          "explanation": "The verse asks: Are those who know equal to those who do not know?"
+          "correct": 1,
+          "explanation": "Surah az-Zumar 39:9 asks directly whether those who know and those who do not know can be considered equal."
         },
         {
           "type": "select",
           "prompt": "Who takes admonition, according to the verse?",
           "options": [
-            "Those who possess intellect",
-            "Only the old",
-            "Only the loud"
+            "Only the elderly",
+            "Only the loudest",
+            "Those of intellect"
+          ],
+          "correct": 2,
+          "explanation": "The verse concludes that it is specifically those who possess intellect who take admonition."
+        },
+        {
+          "type": "select",
+          "prompt": "In 39:9, what distinguishes real knowledge from mere accumulation of facts?",
+          "options": [
+            "Knowledge paired with intellect moves a person to heed truth",
+            "Facts matter only when used to win public debates",
+            "Learning replaces the need for humility in worship"
           ],
           "correct": 0,
-          "explanation": "Only those who possess intellect take admonition."
+          "explanation": "Linking knowledge with taking admonition shows that true understanding shapes moral awareness."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "0e8928979044b0ad"
         ],
@@ -91,7 +106,7 @@
       "tier": 8,
       "unit": 1,
       "title": "Reflecting on Creation",
-      "objective": "Link reflection with faith",
+      "objective": "Unite continual remembrance of God with thoughtful reflection on the natural order in Surah Al 'Imran 3:190-191.",
       "hook": "When did you last look at the sky and wonder?",
       "sources": [
         {
@@ -105,36 +120,47 @@
           "quote": "reflect on the creation of the heavens and the earth [and say], ‘Our Lord, You have not created this in vain!"
         }
       ],
-      "summary": "Surah Al 'Imran 3:190-191 describes people who remember Allah standing, sitting and lying on their sides, and reflect on the creation of the heavens and the earth.",
+      "summary": "Surah Al 'Imran 3:190-191 depicts people of intellect who remember Allah in every posture and reflect on the heavens and earth, recognizing creation as purposeful rather than created in vain.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "What do they reflect on, in 3:191?",
           "options": [
-            "The creation of the heavens and the earth",
-            "Their possessions",
-            "Other people's mistakes"
+            "Their accumulated wealth",
+            "Other people's private faults",
+            "The heavens and the earth"
           ],
-          "correct": 0,
-          "explanation": "The verse says they reflect on the creation of the heavens and the earth."
+          "correct": 2,
+          "explanation": "Verse 3:191 describes those who reflect deeply on the creation of the heavens and the earth."
         },
         {
           "type": "select",
           "prompt": "What do they say after reflecting?",
           "options": [
             "Our Lord, You have not created this in vain",
-            "This happened by itself",
-            "Nothing at all"
+            "All this order came into being by chance",
+            "Nothing lasting can be known from creation"
           ],
           "correct": 0,
-          "explanation": "They say: Our Lord, You have not created this in vain!"
+          "explanation": "Their reflection leads to recognition of purpose: 'Our Lord, You have not created this in vain!'"
+        },
+        {
+          "type": "select",
+          "prompt": "How does 3:191 bridge scientific wonder and spiritual devotion?",
+          "options": [
+            "It treats studying nature as a distraction from prayer",
+            "It pairs observing the cosmos with mindful praise of God",
+            "It reserves reflection strictly for quiet indoor worship"
+          ],
+          "correct": 1,
+          "explanation": "Remembering Allah while contemplating the heavens and earth unites inquiry with reverence."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "32281f1078f1756a"
         ],
@@ -161,7 +187,7 @@
       "tier": 8,
       "unit": 2,
       "title": "Each Soul's Effort",
-      "objective": "Own your actions",
+      "objective": "Affirm personal moral agency and accountability in Surah an-Najm 53:38-39.",
       "hook": "What is truly yours at the end of the day?",
       "sources": [
         {
@@ -175,7 +201,7 @@
           "quote": "nothing belongs to man except what he strives for"
         }
       ],
-      "summary": "Surah an-Najm 53:38-39 says that no bearer shall bear another's burden, and that nothing belongs to man except what he strives for.",
+      "summary": "Surah an-Najm 53:38-39 establishes individual moral responsibility: no soul bears another's burden, and what truly belongs to a human being is what they earnestly strive for.",
       "mechanic": "verse_decoder",
       "questions": [
         {
@@ -184,27 +210,38 @@
           "options": [
             "What he strives for",
             "What others strive for",
-            "Whatever he wishes"
+            "Whatever he merely wishes"
           ],
           "correct": 0,
-          "explanation": "Nothing belongs to man except what he strives for."
+          "explanation": "Surah an-Najm 53:39 declares that nothing belongs to a person except what they actively strive for."
         },
         {
           "type": "select",
           "prompt": "According to 53:38, what shall a bearer not do?",
           "options": [
-            "Bear another's burden",
             "Strive for himself",
-            "Learn"
+            "Bear another's burden",
+            "Learn from mistakes"
           ],
-          "correct": 0,
-          "explanation": "No bearer shall bear another's burden."
+          "correct": 1,
+          "explanation": "Verse 53:38 affirms that 'no bearer shall bear another's burden,' rooting justice in personal agency."
+        },
+        {
+          "type": "select",
+          "prompt": "Why is 'nothing belongs to man except what he strives for' both sobering and empowering?",
+          "options": [
+            "It implies inherited background decides everything",
+            "It discourages cooperation among neighbours",
+            "Effort matters morally while nobody else carries our choices"
+          ],
+          "correct": 2,
+          "explanation": "Personal accountability means we cannot pass off blame, yet sincere effort is never wasted."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "d14311f14df76b7f"
         ],
@@ -216,7 +253,7 @@
       "tier": 8,
       "unit": 2,
       "title": "No Compulsion",
-      "objective": "Understand that faith cannot be forced",
+      "objective": "Explain why faith requires free conviction rather than coercion in Surah al-Baqarah 2:256.",
       "hook": "Can anyone be made to believe?",
       "sources": [
         {
@@ -230,36 +267,47 @@
           "quote": "There is no compulsion in religion: rectitude has become distinct from error."
         }
       ],
-      "summary": "Surah al-Baqarah 2:256 begins by saying that there is no compulsion in religion, because rectitude has become distinct from error.",
+      "summary": "Surah al-Baqarah 2:256 declares unequivocally that 'there is no compulsion in religion,' grounding freedom of conscience in the clarity with which rectitude stands distinct from error.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
           "type": "select",
           "prompt": "What does the first part of 2:256 say?",
           "options": [
+            "Religion must be enforced by law",
             "There is no compulsion in religion",
-            "Religion must be enforced",
-            "Faith can be bought"
+            "Conviction can be bought with gifts"
           ],
-          "correct": 0,
-          "explanation": "The verse opens: There is no compulsion in religion."
+          "correct": 1,
+          "explanation": "Surah al-Baqarah 2:256 opens with the clear principle: 'There is no compulsion in religion.'"
         },
         {
           "type": "select",
           "prompt": "What does the verse say has become distinct from error?",
           "options": [
-            "Rectitude",
             "Wealth",
-            "Custom"
+            "Custom",
+            "Rectitude"
+          ],
+          "correct": 2,
+          "explanation": "The verse explains that 'rectitude has become distinct from error,' making coercion unnecessary and invalid."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 2:256 follow 'no compulsion' with 'rectitude has become distinct from error'?",
+          "options": [
+            "Clear truth persuades free minds rather than needing force",
+            "Force is needed whenever people disagree politely",
+            "Moral truth remains hidden from ordinary reason"
           ],
           "correct": 0,
-          "explanation": "The verse says rectitude has become distinct from error."
+          "explanation": "Genuine faith is an inner commitment of conscience convinced by clarity, never forced compliance."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "d309a8cf912e1be5"
         ],
@@ -286,7 +334,7 @@
       "tier": 8,
       "unit": 3,
       "title": "Signs for People of Reason",
-      "objective": "Read the natural world as signs",
+      "objective": "Read natural phenomena—night, day, seas, rain, and winds—as signs for reasoned reflection (Surah al-Baqarah 2:164).",
       "hook": "What in the natural world makes you stop and think?",
       "sources": [
         {
@@ -300,36 +348,47 @@
           "quote": "there are surely signs for a people who exercise their reason."
         }
       ],
-      "summary": "Surah al-Baqarah 2:164 lists signs in the creation of the heavens and the earth, the alternation of night and day, the ships at sea, the rain that revives the earth, the winds and the clouds, and says they are signs for a people who exercise their reason.",
+      "summary": "Surah al-Baqarah 2:164 points to the heavens and earth, the alternation of night and day, ships sailing the sea, life-giving rain, and shifting winds as intelligible signs for people who exercise reason.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "For whom are these signs, according to 2:164?",
           "options": [
-            "A people who exercise their reason",
-            "Only the learned",
-            "Only travellers"
+            "Only specialized scholars",
+            "Only distant travellers",
+            "People who use reason"
           ],
-          "correct": 0,
-          "explanation": "The verse says: signs for a people who exercise their reason."
+          "correct": 2,
+          "explanation": "Surah al-Baqarah 2:164 concludes that these natural wonders are signs 'for a people who exercise their reason.'"
         },
         {
           "type": "select",
           "prompt": "Which of these does the verse list as a sign?",
           "options": [
             "The alternation of night and day",
-            "A particular city",
-            "A coin"
+            "A monument inside a capital city",
+            "A rare coin from an ancient kingdom"
           ],
           "correct": 0,
-          "explanation": "The verse lists the alternation of night and day among the signs."
+          "explanation": "Among the cosmic and earthly signs listed in 2:164 is the regular alternation of night and day."
+        },
+        {
+          "type": "select",
+          "prompt": "What does 2:164 imply about the relationship between reason and the natural order?",
+          "options": [
+            "Everyday nature is too chaotic to reflect wisdom",
+            "Human reason can discern order and purpose in creation",
+            "Reason should ignore physical observations entirely"
+          ],
+          "correct": 1,
+          "explanation": "Calling natural cycles 'signs for a people who exercise their reason' honors reasoned inquiry into creation."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "6f7e3f67885fe304"
         ],
@@ -341,7 +400,7 @@
       "tier": 8,
       "unit": 3,
       "title": "Oneness Revisited",
-      "objective": "Connect reason and oneness",
+      "objective": "Revisit Surah al-Ikhlas 112:1-4 to connect divine transcendence with reasoned reflection on creation.",
       "hook": "How do reason and the oneness of God fit together?",
       "sources": [
         {
@@ -355,7 +414,7 @@
           "quote": "Say, ‘He is Allah, the One. Allah is the All-embracing. He neither begat, nor was begotten, nor has He any equal.’"
         }
       ],
-      "summary": "Surah al-Ikhlas 112:1-4 presents God's absolute unity and incomparability in four brief verses.",
+      "summary": "Surah al-Ikhlas 112:1-4 anchors reasoned theology in absolute divine unity: God is One, All-embracing, unbegotten and unbegetting, with nothing in creation comparable to Him.",
       "mechanic": "verse_decoder",
       "questions": [
         {
@@ -364,21 +423,32 @@
           "options": [
             "Nor has He any equal",
             "Allah is the All-embracing",
-            "Say"
+            "He is Allah, the One"
           ],
           "correct": 0,
-          "explanation": "Verse 4 says nor has He any equal."
+          "explanation": "The closing clause—'nor has He any equal'—affirms God's absolute incomparability."
         },
         {
           "type": "select",
           "prompt": "What does 112:1 call Allah?",
           "options": [
+            "One among many",
             "The One",
-            "One of many",
-            "Unknown"
+            "Unknowable"
           ],
-          "correct": 0,
-          "explanation": "The verse says: He is Allah, the One."
+          "correct": 1,
+          "explanation": "Surah al-Ikhlas 112:1 affirms: 'Say, He is Allah, the One.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Why does placing 112:1-4 after studying natural signs (2:164) clarify Tawhid?",
+          "options": [
+            "Creation itself becomes identical with the Creator",
+            "Reason shows the Creator is one part of nature",
+            "Signs point to one incomparable Creator, not a creature"
+          ],
+          "correct": 2,
+          "explanation": "Natural signs point beyond themselves to one transcendent Creator who has no equal within creation."
         }
       ],
       "status": "PREVIEW",
@@ -387,7 +457,7 @@
       ],
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "d0fef7b99db8a8e4"
         ],
@@ -414,7 +484,7 @@
       "tier": 8,
       "unit": 4,
       "title": "God Commands Justice",
-      "objective": "Name justice, kindness and generosity together",
+      "objective": "Embrace Surah an-Nahl 16:90's comprehensive command uniting justice, kindness, and care for kin while rejecting aggression.",
       "hook": "Why might justice and kindness be named side by side?",
       "sources": [
         {
@@ -428,36 +498,47 @@
           "quote": "Indeed Allah enjoins justice and kindness, and generosity towards relatives"
         }
       ],
-      "summary": "Surah an-Nahl 16:90 says that Allah enjoins justice, kindness and generosity towards relatives, and forbids indecency, wrongdoing and aggression.",
+      "summary": "Surah an-Nahl 16:90 sets out a balanced social ethic: Allah commands justice, kindness, and generosity toward relatives, while forbidding indecency, wrongdoing, and aggression.",
       "mechanic": "verse_decoder",
       "questions": [
         {
           "type": "select",
           "prompt": "Which three things does 16:90 say Allah enjoins?",
           "options": [
-            "Justice, kindness, and generosity towards relatives",
-            "Silence, travel, trade",
-            "Fame, wealth, rank"
+            "Silence, travel, and private commerce",
+            "Justice, kindness, and generosity to kin",
+            "Fame, abundance, and social prestige"
           ],
-          "correct": 0,
-          "explanation": "The verse lists justice, kindness, and generosity towards relatives."
+          "correct": 1,
+          "explanation": "Surah an-Nahl 16:90 pairs 'justice and kindness' directly with 'generosity towards relatives.'"
         },
         {
           "type": "select",
           "prompt": "What does the verse say Allah forbids?",
           "options": [
-            "Indecency, wrongdoing and aggression",
-            "Asking questions",
-            "Rest"
+            "Asking thoughtful questions",
+            "Taking needed daily rest",
+            "Indecency, wrongdoing, aggression"
+          ],
+          "correct": 2,
+          "explanation": "The verse forbids 'indecency, wrongdoing, and aggression,' guarding both personal and social ethics."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 16:90 pair justice ('adl) with kindness (ihsan) rather than stopping at justice alone?",
+          "options": [
+            "Justice secures rights, while kindness goes further in care",
+            "Kindness excuses people from honoring fair obligations",
+            "Justice applies only in courts while kindness is optional"
           ],
           "correct": 0,
-          "explanation": "The verse forbids indecency, wrongdoing, and aggression."
+          "explanation": "Justice gives everyone their rightful due; kindness and generosity enrich community beyond strict minimums."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "4ee463f6eb2229a7"
         ],
@@ -469,7 +550,7 @@
       "tier": 8,
       "unit": 4,
       "title": "Tier 8 Checkpoint",
-      "objective": "Review Tier 8",
+      "objective": "Synthesize Tier 8's foundations of knowledge, personal accountability, freedom of conscience, natural signs, and justice.",
       "hook": "How do justice and reason work together?",
       "sources": [],
       "summary": "Five questions drawn from the verified lessons in Tier 8. Pass with 4 of 5; you can retry as often as you like.",
@@ -478,7 +559,7 @@
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": []
       }
     }

@@ -3,16 +3,20 @@
   "name": "Reading Primary Texts",
   "units": [
     {
-      "unit": 1
+      "unit": 1,
+      "name": "Coherence & Context in the Qur'an"
     },
     {
-      "unit": 2
+      "unit": 2,
+      "name": "Studying Classical Compilations Carefully"
     },
     {
-      "unit": 3
+      "unit": 3,
+      "name": "Supplications as Ethical & Spiritual Texts"
     },
     {
-      "unit": 4
+      "unit": 4,
+      "name": "Critical Reading & Source Verification"
     }
   ],
   "lessons": [
@@ -51,7 +55,7 @@
       "tier": 9,
       "unit": 1,
       "title": "Context Before Conclusions",
-      "objective": "Avoid quoting a verse out of context",
+      "objective": "Read unclear passages in light of the Qur'an's clear, foundational verses rather than isolating single lines (Surah Al 'Imran 3:7).",
       "hook": "What goes wrong when one line is pulled out of its chapter?",
       "sources": [
         {
@@ -65,7 +69,7 @@
           "quote": "Parts of it are definitive verses, which are the mother of the Book"
         }
       ],
-      "summary": "Surah Al 'Imran 3:7 says that parts of the Book are definitive verses, which are the mother of the Book. Only this clause is used here.",
+      "summary": "Surah Al 'Imran 3:7 describes parts of the Book as 'definitive verses, which are the mother of the Book,' pointing readers to ground their understanding in clear foundational passages and context.",
       "mechanic": "scenario_dilemma",
       "questions": [
         {
@@ -73,28 +77,39 @@
           "prompt": "What does the quoted clause call the definitive verses?",
           "options": [
             "The mother of the Book",
-            "A later addition",
-            "Optional reading"
+            "A secondary appendix",
+            "Optional background"
           ],
           "correct": 0,
-          "explanation": "The clause says: Parts of it are definitive verses, which are the mother of the Book."
+          "explanation": "Surah Al 'Imran 3:7 calls the definitive verses 'the mother of the Book'—its clear foundation."
         },
         {
           "type": "select",
           "prompt": "The clause says parts of the Book are definitive verses. What does that tell you?",
           "options": [
-            "Some of its verses are definitive, and these are its core",
-            "Every verse is metaphorical",
-            "No verse is clear"
+            "Every verse is purely allegorical",
+            "No verse has a clear meaning",
+            "Clear definitive verses form its core"
+          ],
+          "correct": 2,
+          "explanation": "Calling definitive verses 'the mother of the Book' shows they anchor how other passages are understood."
+        },
+        {
+          "type": "select",
+          "prompt": "When encountering a difficult or ambiguous line in a primary text, what does 3:7 encourage?",
+          "options": [
+            "Anchor interpretation in clearer verses and full context",
+            "Build an immediate conclusion from that line alone",
+            "Share the line without checking its surrounding passage"
           ],
           "correct": 0,
-          "explanation": "The definitive verses are called the mother of the Book, its core."
+          "explanation": "Returning to clear foundational verses ('the mother of the Book') protects readers from out-of-context claims."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": [
           "122b634a54dda931"
         ],
@@ -211,11 +226,11 @@
       "tier": 9,
       "unit": 4,
       "title": "How This Site Checks Quotes",
-      "objective": "Understand the verification process",
+      "objective": "Understand this site's verbatim quote-verification workflow and why unverified lessons stay hidden.",
       "hook": "How can you tell that a quote on a website is really in its source?",
       "sources": [],
       "siteOnly": true,
-      "summary": "Every quote on this site is copied from its source page, or from the Qara'i translation for Qur'an verses. A checker looks the quote up in the source and it must match word for word. A lesson whose quote does not match stays hidden.",
+      "summary": "Every quote displayed on this site is copied verbatim from its source text and checked word for word by an automated verifier; any lesson whose quote fails or cannot be verified remains DRAFT and hidden.",
       "mechanic": "timeline_builder",
       "questions": [
         {
@@ -233,18 +248,29 @@
           "type": "select",
           "prompt": "What happens to a lesson whose quote does not match its source?",
           "options": [
-            "It stays hidden",
-            "It is shown with a warning",
+            "It is published with a small note",
+            "It stays hidden as a draft",
             "The quote is edited to fit"
           ],
-          "correct": 0,
-          "explanation": "A lesson whose quote fails verification stays hidden, and quotes are never edited to pass."
+          "correct": 1,
+          "explanation": "Lessons that fail verification remain DRAFT and hidden; quotes are never altered to force a pass."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does keeping unverified lessons hidden protect learners even if it leaves some units smaller?",
+          "options": [
+            "Shorter units reduce reading time for everyone",
+            "Automated tools cannot check Qur'an chapters",
+            "Trust requires showing only word-for-word verified sources"
+          ],
+          "correct": 2,
+          "explanation": "Strict verification guarantees that every visible lesson rests on an authentic, unedited quotation."
         }
       ],
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": []
       }
     },
@@ -253,7 +279,7 @@
       "tier": 9,
       "unit": 4,
       "title": "Tier 9 Checkpoint",
-      "objective": "Review Tier 9",
+      "objective": "Synthesize Tier 9's principles of contextual reading and strict verbatim source verification.",
       "hook": "How do you read a primary text carefully?",
       "sources": [],
       "summary": "Five questions drawn from the verified lessons in Tier 9. Pass with 4 of 5; you can retry as often as you like.",
@@ -262,7 +288,7 @@
       "status": "PREVIEW",
       "verification": {
         "passed": true,
-        "checkedAt": "2026-11-24",
+        "checkedAt": "2026-11-29",
         "quoteHashes": []
       }
     }

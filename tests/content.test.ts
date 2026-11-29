@@ -230,3 +230,136 @@ describe("placement questions", () => {
     expect(c.placement.map((p) => p.id)).toEqual(["2.1.1"]);
   });
 });
+
+describe("Tier 5 adversarial content & schema boundaries", () => {
+  it("handles empty catalogs, siteOnly lessons, cross source filtering, and invalid schemas", () => {
+    const empty = buildCatalog([], { questions: [] });
+    expect(empty.tiers).toEqual([]);
+    expect(empty.lessons).toEqual([]);
+
+    const siteOnly = makeLesson({
+      slug: "2.1.1",
+      sources: [],
+      siteOnly: true,
+      verification: { passed: true, checkedAt: "2026-11-27", quoteHashes: [] },
+    });
+    expect(lessonSchema.safeParse(siteOnly).success).toBe(true);
+    expect(
+      buildCatalog([tierFile(2, [siteOnly])], { questions: [] }).lessons
+    ).toHaveLength(1);
+
+    const cross = {
+      ...makeLesson().sources[0],
+      role: "cross" as const,
+      quote: "Cross.",
+    };
+    const withGoodCross = makeLesson({
+      sources: [makeLesson().sources[0], cross],
+    });
+    withGoodCross.verification!.quoteHashes = [
+      quoteHash(withGoodCross.sources[0].quote),
+      quoteHash(cross.quote),
+    ];
+    expect(
+      buildCatalog([tierFile(2, [withGoodCross])], { questions: [] }).lessons[0]
+        .sources
+    ).toHaveLength(2);
+
+    const withBadCross = makeLesson({
+      sources: [makeLesson().sources[0], cross],
+    });
+    withBadCross.verification!.quoteHashes = [
+      quoteHash(withBadCross.sources[0].quote),
+      null,
+    ];
+    expect(
+      buildCatalog([tierFile(2, [withBadCross])], { questions: [] }).lessons[0]
+        .sources
+    ).toHaveLength(1);
+
+    const mismatchHash = makeLesson();
+    mismatchHash.verification!.quoteHashes = [];
+    expect(isVisible(mismatchHash)).toBe(false);
+
+    const failedVerify = makeLesson();
+    failedVerify.verification!.passed = false;
+    expect(isVisible(failedVerify)).toBe(false);
+
+    expect(() => buildCatalog([{ bad: true }], { questions: [] })).toThrow();
+
+    expect(
+      tierFileSchema.safeParse(
+        tierFile(2, [makeLesson(), makeLesson({ slug: "2.1.1" })])
+      ).success
+    ).toBe(false);
+    expect(
+      tierFileSchema.safeParse(
+        tierFile(2, [makeLesson({ slug: "3.1.1", tier: 3 })])
+      ).success
+    ).toBe(false);
+
+    const orderTooShort = makeLesson({
+      mechanic: "timeline_builder",
+      questions: [
+        {
+          type: "order",
+          prompt: "Order",
+          items: ["a", "b"],
+          explanation: "e",
+        },
+        {
+          type: "select",
+          prompt: "q",
+          options: ["a", "b", "c"],
+          correct: 0,
+          explanation: "e",
+        },
+      ],
+    });
+    expect(lessonSchema.safeParse(orderTooShort).success).toBe(false);
+
+    const orderTooLong = makeLesson({
+      mechanic: "timeline_builder",
+      questions: [
+        {
+          type: "order",
+          prompt: "Order",
+          items: ["1", "2", "3", "4", "5", "6"],
+          explanation: "e",
+        },
+        {
+          type: "select",
+          prompt: "q",
+          options: ["a", "b", "c"],
+          correct: 0,
+          explanation: "e",
+        },
+      ],
+    });
+    expect(lessonSchema.safeParse(orderTooLong).success).toBe(false);
+
+    const tooFewPreview = makeLesson({
+      questions: [
+        {
+          type: "select",
+          prompt: "q1",
+          options: ["a", "b", "c"],
+          correct: 0,
+          explanation: "e",
+        },
+      ],
+    });
+    expect(lessonSchema.safeParse(tooFewPreview).success).toBe(false);
+
+    const tooManyPreview = makeLesson({
+      questions: [1, 2, 3, 4].map((n) => ({
+        type: "select" as const,
+        prompt: `q${n}`,
+        options: ["a", "b", "c"],
+        correct: 0,
+        explanation: "e",
+      })),
+    });
+    expect(lessonSchema.safeParse(tooManyPreview).success).toBe(false);
+  });
+});

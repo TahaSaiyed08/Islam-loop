@@ -1,0 +1,768 @@
+{
+  "tier": 13,
+  "name": "Inner Steadfastness, Hope & Reliance",
+  "units": [
+    {
+      "unit": 1,
+      "name": "Ease, Capacity & Trust"
+    },
+    {
+      "unit": 2,
+      "name": "Answering Evil with Good & Reconciliation"
+    },
+    {
+      "unit": 3,
+      "name": "Steadfastness & Guarding Against Greed"
+    },
+    {
+      "unit": 4,
+      "name": "The Soul at Peace"
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "13.1.1",
+      "tier": 13,
+      "unit": 1,
+      "title": "Ease Accompanies Hardship",
+      "objective": "Recognize the Qur'anic principle that ease accompanies hardship rather than merely following long after it.",
+      "hook": "When pressure mounts from every side, what does it mean to notice ease alongside difficulty rather than waiting for all trouble to vanish?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Sharh",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "94:5–6",
+          "url": "https://tanzil.net/#trans/en.qarai/94:5",
+          "quote": "Indeed ease accompanies hardship. Indeed ease accompanies hardship."
+        }
+      ],
+      "summary": "Surah al-Sharh 94:5–6 repeats twice that ease accompanies hardship. Scholarly commentators note two important emphases in the wording: ease is present with hardship, and the repetition reinforces steady hope when burdens feel heavy.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What relationship between ease and hardship is stated in 94:5–6?",
+          "options": [
+            "Ease arrives only after life ends",
+            "Ease accompanies every hardship",
+            "Ease is reserved for easy times"
+          ],
+          "correct": 1,
+          "explanation": "Both 94:5 and 94:6 state directly that ease accompanies hardship."
+        },
+        {
+          "type": "select",
+          "prompt": "Why is the statement 'Indeed ease accompanies hardship' repeated consecutively in 94:5–6?",
+          "options": [
+            "To emphasize steady assurance and hope during difficulty",
+            "To teach that hardship never affects anyone seriously",
+            "To suggest that effort is unnecessary during trials"
+          ],
+          "correct": 0,
+          "explanation": "Repeating the assurance in two successive verses reinforces hope in times of strain."
+        },
+        {
+          "type": "select",
+          "prompt": "A student faces a demanding week of exams and family duties. Which outlook aligns with 94:5–6?",
+          "options": [
+            "Assume nothing can improve until every obligation ends",
+            "Ignore responsibilities and wait for circumstances to shift",
+            "Look for pockets of support and relief while working through the trial"
+          ],
+          "correct": 2,
+          "explanation": "Seeing ease as accompanying hardship encourages steady perseverance alongside realistic hope."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "1e9dd725b3a7a7b3"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.1.2",
+      "tier": 13,
+      "unit": 1,
+      "title": "No Burden Beyond Capacity",
+      "objective": "Understand divine justice in moral responsibility as anchored to each soul's genuine capacity.",
+      "hook": "Does moral accountability demand the impossible, or does it measure a person fairly against what they can actually bear?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Baqarah",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "2:286",
+          "url": "https://tanzil.net/#trans/en.qarai/2:286",
+          "quote": "Allah does not task any soul beyond its capacity."
+        }
+      ],
+      "summary": "Surah al-Baqarah 2:286 establishes a foundational principle of moral responsibility: God never charges any soul beyond its capacity. Accountability is balanced by mercy, realistic capability, and individual fairness.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "According to 2:286, what limit governs the duties placed upon any soul?",
+          "options": [
+            "Allah does not task any soul beyond its capacity",
+            "Every person is held to identical outcomes regardless of means",
+            "Only scholars are accountable for fulfilling their duties"
+          ],
+          "correct": 0,
+          "explanation": "The verse states clearly that Allah does not task any soul beyond its capacity."
+        },
+        {
+          "type": "select",
+          "prompt": "How does 2:286 help someone overwhelmed by guilt over limitations they cannot control?",
+          "options": [
+            "It urges them to stop trying altogether",
+            "It reminds them that divine expectation respects real human limits",
+            "It teaches that intentions play no role in moral effort"
+          ],
+          "correct": 1,
+          "explanation": "Knowing God does not demand beyond capacity relieves despair and encourages honest effort."
+        },
+        {
+          "type": "select",
+          "prompt": "If a learner seeks practical guidance on how obligations apply in illness or hardship, what is the right step?",
+          "options": [
+            "Guess the easiest rule without checking",
+            "Assume all duties disappear permanently",
+            "Learn the practical rulings from a qualified teacher"
+          ],
+          "correct": 2,
+          "explanation": "While 2:286 sets the universal principle of capacity, practical legal details should be learned from a qualified teacher."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "67bcb493f68a11fb"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.1.3",
+      "tier": 13,
+      "unit": 1,
+      "title": "Trusting Reliance (Tawakkul)",
+      "objective": "Distinguish active reliance on God (tawakkul) from passivity by connecting faith with steady effort.",
+      "hook": "When outcomes remain outside your control after doing your part, what keeps anxiety from taking over?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Talaq",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "65:3",
+          "url": "https://tanzil.net/#trans/en.qarai/65:3",
+          "quote": "And whoever puts his trust in Allah, He will suffice him."
+        }
+      ],
+      "summary": "Surah al-Talaq 65:3 affirms that whoever places trust in Allah (tawakkul) finds Him sufficient. In Islamic ethical thought, reliance on God anchors the heart after responsible effort, freeing a person from panic over uncertain results.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What promise does 65:3 make to the person who puts their trust in Allah?",
+          "options": [
+            "They never face any test",
+            "He will suffice them",
+            "Everyone agrees with them"
+          ],
+          "correct": 1,
+          "explanation": "The verse states that whoever puts his trust in Allah, He will suffice him."
+        },
+        {
+          "type": "select",
+          "prompt": "You prepare thoroughly for a medical or job interview, yet still feel anxious about factors beyond your control. What reflects tawakkul?",
+          "options": [
+            "Do your responsible preparation and entrust the outcome to God",
+            "Skip preparation altogether to prove you have faith",
+            "Worry nonstop until every variable is guaranteed"
+          ],
+          "correct": 0,
+          "explanation": "Tawakkul pairs conscientious human effort with calm trust in God for the outcome."
+        },
+        {
+          "type": "select",
+          "prompt": "Which statement best captures the inner state described in 65:3?",
+          "options": [
+            "Depending on public praise for security",
+            "Avoiding all plans so nothing can fail",
+            "Finding sufficiency and steadiness in God"
+          ],
+          "correct": 2,
+          "explanation": "Relying on Allah means recognizing Him as sufficient when facing uncertainty."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "5588d2295ed438b2"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.2.1",
+      "tier": 13,
+      "unit": 2,
+      "title": "Repel Evil with What Is Best",
+      "objective": "Explain how answering hostility with excellence of character can transform enmity into friendship.",
+      "hook": "When someone treats you unfairly, what happens if you match their tone—versus responding with higher integrity?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Fussilat",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "41:34",
+          "url": "https://tanzil.net/#trans/en.qarai/41:34",
+          "quote": "Good and evil [conduct] are not equal. Repel [evil] with what is best. [If you do so,] he between whom and you was enmity, will then be as though he were a sympathetic friend."
+        }
+      ],
+      "summary": "Surah Fussilat 41:34 distinguishes good conduct from evil conduct and instructs believers to repel ill treatment with what is best. Responding with dignity and goodness can soften hostility and turn an opponent into a warm friend.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "According to 41:34, how should one respond to evil conduct?",
+          "options": [
+            "Match it with an equal harshness",
+            "Repel it with what is best",
+            "Retreat from all human contact"
+          ],
+          "correct": 1,
+          "explanation": "The verse directs believers to repel evil with what is best."
+        },
+        {
+          "type": "select",
+          "prompt": "What transformation does 41:34 describe when you answer hostility with the best conduct?",
+          "options": [
+            "An enemy can become like a sympathetic friend",
+            "Every disagreement ends immediately in court",
+            "The other person is forced to apologize"
+          ],
+          "correct": 0,
+          "explanation": "The verse says the one between whom and you was enmity becomes as though a sympathetic friend."
+        },
+        {
+          "type": "select",
+          "prompt": "A colleague makes a biting remark in a meeting. Which response applies 41:34?",
+          "options": [
+            "Return a sharper insult in front of everyone",
+            "Refuse to speak to them for the rest of the year",
+            "Answer calmly with fairness and address the work respectfully"
+          ],
+          "correct": 2,
+          "explanation": "Answering unfairness with composed, principled courtesy puts 'repel with what is best' into practice."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "c19daec843698c0f"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.2.2",
+      "tier": 13,
+      "unit": 2,
+      "title": "Excusing & Conciliating",
+      "objective": "Balance proportionality in justice with the higher ethical merit of pardoning and making peace.",
+      "hook": "Even when you are entitled to respond in kind to a wrong, why might choosing reconciliation carry a greater reward?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Shura",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "42:40",
+          "url": "https://tanzil.net/#trans/en.qarai/42:40",
+          "quote": "The requital of evil is an evil like it, so whoever excuses and conciliates, his reward lies with Allah. Indeed, He does not like the wrongdoers."
+        }
+      ],
+      "summary": "Surah al-Shura 42:40 acknowledges proportional redress while elevating pardon and reconciliation: whoever excuses and seeks peace has their reward directly with Allah, while warning against crossing into wrongdoing.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "In 42:40, what is promised to the person who excuses a wrong and conciliates?",
+          "options": [
+            "Immediate praise from onlookers",
+            "Their reward lies with Allah",
+            "Freedom from future tests"
+          ],
+          "correct": 1,
+          "explanation": "The verse states that whoever excuses and conciliates, his reward lies with Allah."
+        },
+        {
+          "type": "select",
+          "prompt": "What moral boundary does 42:40 set even while allowing proportional response?",
+          "options": [
+            "Allah does not like wrongdoers who exceed fairness",
+            "Reconciliation is required only among close kin",
+            "Silence is better than repairing any relationship"
+          ],
+          "correct": 0,
+          "explanation": "After permitting proportional requital and praising reconciliation, the verse warns that Allah does not like wrongdoers."
+        },
+        {
+          "type": "select",
+          "prompt": "A friend apologizes after spreading an unfair rumor about you. Which choice reflects 42:40?",
+          "options": [
+            "Spread a rumor about them to even the score",
+            "Demand a public humiliation before forgiving",
+            "Accept their apology and work toward peace"
+          ],
+          "correct": 2,
+          "explanation": "Excusing and conciliating breaks the cycle of harm and seeks reconciliation."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "d977a853b01550ed"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.2.3",
+      "tier": 13,
+      "unit": 2,
+      "title": "The Steadiest of Courses",
+      "objective": "Recognize that patient endurance paired with forgiveness reflects moral strength rather than weakness.",
+      "hook": "Why is holding back retaliation when you have the power to strike often harder—and stronger—than getting even?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Shura",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "42:43",
+          "url": "https://tanzil.net/#trans/en.qarai/42:43",
+          "quote": "As for someone who endures patiently and forgives—that is indeed the steadiest of courses."
+        }
+      ],
+      "summary": "Surah al-Shura 42:43 pairs two demanding virtues—patient endurance (sabr) and forgiveness—and calls choosing them 'the steadiest of courses,' affirming that moral resolve is shown through restraint and mercy.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "Which two qualities does 42:43 praise together as the steadiest of courses?",
+          "options": [
+            "Patient endurance and forgiveness",
+            "Strictness and constant suspicion",
+            "Pride and fierce debate"
+          ],
+          "correct": 0,
+          "explanation": "Verse 42:43 specifically joins enduring patiently with forgiving."
+        },
+        {
+          "type": "select",
+          "prompt": "How does 42:43 reframe forgiveness when someone assumes it looks weak?",
+          "options": [
+            "As a temporary tactic until revenge is possible",
+            "As the steadiest and most resolute course of action",
+            "As an obligation only for elders in a family"
+          ],
+          "correct": 1,
+          "explanation": "Calling it the steadiest of courses highlights the inner strength required to forgive."
+        },
+        {
+          "type": "select",
+          "prompt": "A relative repeatedly speaks impatiently during a stressful move. What puts 42:43 into practice?",
+          "options": [
+            "Keep a tally of every slight to bring up later",
+            "Walk out and refuse to help finish the move",
+            "Bear the moment patiently and let go of resentment"
+          ],
+          "correct": 2,
+          "explanation": "Combining patience under strain with forgiveness reflects the steadiness praised in 42:43."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "8416c41eee6c69b1"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.3.1",
+      "tier": 13,
+      "unit": 3,
+      "title": "Remaining Steadfast",
+      "objective": "Identify steadfastness (istiqamah) as remaining faithful in belief and conduct over time, bringing freedom from fear and grief.",
+      "hook": "Anyone can feel inspired for a day—what does it mean to stay grounded when excitement fades and pressure lingers?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah Fussilat",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "41:30",
+          "url": "https://tanzil.net/#trans/en.qarai/41:30",
+          "quote": "Indeed those who say, ‘Our Lord is Allah!’ and then remain steadfast, the angels descend upon them, [saying,] ‘Do not fear, nor be grieved!"
+        }
+      ],
+      "summary": "Surah Fussilat 41:30 joins affirming 'Our Lord is Allah!' with remaining steadfast (istiqamah). Faith is not a single moment of declaration; consistent integrity over time is met with calm reassurance against fear and grief.",
+      "mechanic": "root_word_match",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "In 41:30, what follows saying 'Our Lord is Allah!'?",
+          "options": [
+            "Remaining steadfast",
+            "Seeking public status",
+            "Avoiding all daily work"
+          ],
+          "correct": 0,
+          "explanation": "The verse specifies those who affirm Allah as Lord and then remain steadfast."
+        },
+        {
+          "type": "select",
+          "prompt": "Match 'istiqamah' as presented in 41:30 to its meaning.",
+          "options": [
+            "Sudden emotion that fades after a week",
+            "Consistent steadfastness in faith and conduct",
+            "Winning every argument about theology"
+          ],
+          "correct": 1,
+          "explanation": "Istiqamah means staying upright and steadfast after declaring faith."
+        },
+        {
+          "type": "select",
+          "prompt": "What reassurance is given to the steadfast in 41:30?",
+          "options": [
+            "They will never face hard work",
+            "They will gain unmatched wealth",
+            "Do not fear, nor be grieved"
+          ],
+          "correct": 2,
+          "explanation": "The verse quotes the reassuring call: 'Do not fear, nor be grieved!'"
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "0d72e82d66f5eb84"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.3.2",
+      "tier": 13,
+      "unit": 3,
+      "title": "Saved from One's Own Greed",
+      "objective": "Recognize inner stinginess and greed as barriers to flourishing, overcome through mindful generosity within one's ability.",
+      "hook": "What is harder to master: an outside obstacle, or the voice inside that says 'hold on to everything just for yourself'?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Taghabun",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "64:16",
+          "url": "https://tanzil.net/#trans/en.qarai/64:16",
+          "quote": "So be wary of Allah, as much as you can, and listen and obey, and spend [in the way of Allah]; that is better for yourselves. Those who are saved from their own greed—it is they who are the felicitous."
+        }
+      ],
+      "summary": "Surah al-Taghabun 64:16 pairs mindful Godwariness ('as much as you can') with listening, obeying, and generous spending. True flourishing belongs to those freed from the grip of their own greed.",
+      "mechanic": "verse_decoder",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "According to 64:16, who are described as the felicitous (truly thriving)?",
+          "options": [
+            "Those who accumulate the largest reserves",
+            "Those who are saved from their own greed",
+            "Those who never need help from anyone"
+          ],
+          "correct": 1,
+          "explanation": "The verse concludes: 'Those who are saved from their own greed—it is they who are the felicitous.'"
+        },
+        {
+          "type": "select",
+          "prompt": "How does 64:16 frame the call to be wary of Allah?",
+          "options": [
+            "As much as you can",
+            "Only in calm seasons",
+            "Apart from daily care"
+          ],
+          "correct": 0,
+          "explanation": "Verse 64:16 says: 'So be wary of Allah, as much as you can,' balancing sincerity with human capacity."
+        },
+        {
+          "type": "select",
+          "prompt": "Why does 64:16 say spending in good causes 'is better for yourselves'?",
+          "options": [
+            "Because giving guarantees applause from neighbors",
+            "Because money loses all practical value in daily life",
+            "Because generosity loosens greed's hold on the heart"
+          ],
+          "correct": 2,
+          "explanation": "Generous giving benefits the giver spiritually by freeing them from self-centered stinginess."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "eff59136e4155f74"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.3.3",
+      "tier": 13,
+      "unit": 3,
+      "title": "Striving & Guidance",
+      "objective": "Connect sincere moral effort with ongoing divine guidance along the paths of goodness.",
+      "hook": "Does guidance wait for you to sit still, or does it open up step by step as you earnestly strive toward the good?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-'Ankabut",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "29:69",
+          "url": "https://tanzil.net/#trans/en.qarai/29:69",
+          "quote": "As for those who strive in Us, We shall surely guide them in Our ways, and Allah is indeed with the virtuous."
+        }
+      ],
+      "summary": "Surah al-'Ankabut 29:69 promises that those who strive sincerely toward God are guided into His ways, affirming that Allah is with the virtuous (muhsinun) who pair perseverance with excellence of character.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "What promise does 29:69 give to those who strive sincerely toward God?",
+          "options": [
+            "We shall surely guide them in Our ways",
+            "They will immediately grasp every hidden mystery",
+            "They will never encounter moral questions again"
+          ],
+          "correct": 0,
+          "explanation": "The verse promises: 'As for those who strive in Us, We shall surely guide them in Our ways.'"
+        },
+        {
+          "type": "select",
+          "prompt": "In 29:69, who is Allah explicitly said to be with?",
+          "options": [
+            "The eloquent",
+            "The virtuous",
+            "The hasty"
+          ],
+          "correct": 1,
+          "explanation": "The verse closes by affirming that 'Allah is indeed with the virtuous.'"
+        },
+        {
+          "type": "select",
+          "prompt": "You want to improve your patience and honesty, though progress feels slow. What lesson does 29:69 offer?",
+          "options": [
+            "Wait until complete perfection arrives before trying",
+            "Replace daily effort with harsh self-criticism",
+            "Keep striving sincerely; guidance unfolds along the path"
+          ],
+          "correct": 2,
+          "explanation": "Verse 29:69 links earnest moral effort directly with increasing guidance."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "c0a8953aee6e57c1"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.4.1",
+      "tier": 13,
+      "unit": 4,
+      "title": "The Soul at Peace",
+      "objective": "Trace the serene homecoming of the tranquil soul (al-nafs al-mutma'innah) in Surah al-Fajr.",
+      "hook": "What is the inner stillness of a soul that returns to its Lord completely at peace?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Fajr",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "89:27–30",
+          "url": "https://tanzil.net/#trans/en.qarai/89:27",
+          "quote": "‘O soul at peace! Return to your Lord, pleased and pleasing! Then enter among My servants, and enter My paradise!’"
+        }
+      ],
+      "summary": "Surah al-Fajr 89:27–30 portrays the culmination of inner steadfastness: the soul at peace is addressed directly, invited to return to its Lord both pleased with Him and pleasing to Him, and welcomed among His servants into paradise.",
+      "mechanic": "timeline_builder",
+      "questions": [
+        {
+          "type": "order",
+          "prompt": "Put the closing call of Surah al-Fajr (89:27–30) in order.",
+          "items": [
+            "O soul at peace! (89:27)",
+            "Return to your Lord, pleased and pleasing! (89:28)",
+            "Then enter among My servants, (89:29)",
+            "and enter My paradise! (89:30)"
+          ],
+          "explanation": "Verses 89:27–30 move from addressing the tranquil soul, to returning pleased and pleasing, to joining God's servants and entering paradise."
+        },
+        {
+          "type": "select",
+          "prompt": "Which two words describe the relationship between the tranquil soul and its Lord in 89:28?",
+          "options": [
+            "Pleased and pleasing",
+            "Anxious and hurried",
+            "Boastful and victorious"
+          ],
+          "correct": 0,
+          "explanation": "Verse 89:28 calls the soul to return to its Lord 'pleased and pleasing!'"
+        },
+        {
+          "type": "select",
+          "prompt": "Before entering paradise in 89:30, what company is the soul invited to join in 89:29?",
+          "options": [
+            "Famous rulers of old",
+            "Among My servants",
+            "Solitude away from all"
+          ],
+          "correct": 1,
+          "explanation": "Verse 89:29 invites the soul: 'Then enter among My servants.'"
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "2902f9a003f73697"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.4.2",
+      "tier": 13,
+      "unit": 4,
+      "title": "Tested for Best Conduct",
+      "objective": "Understand life and mortality as a purposeful moral arena aimed at excellence of conduct rather than mere quantity of deeds.",
+      "hook": "If life is finite by design, what quality of action is it meant to bring out in us?",
+      "sources": [
+        {
+          "key": "QURAN",
+          "role": "primary",
+          "book": "The Holy Qur'an, Surah al-Mulk",
+          "author": "The Qur'an",
+          "translator": "Ali Quli Qara'i",
+          "locator": "67:2",
+          "url": "https://tanzil.net/#trans/en.qarai/67:2",
+          "quote": "He, who created death and life that He may test you [to see] which of you is best in conduct. And He is the All-mighty, the All-forgiving."
+        }
+      ],
+      "summary": "Surah al-Mulk 67:2 frames both death and life as purposeful creations designed to test who is 'best in conduct,' closing with two divine names—the All-mighty and the All-forgiving—that balance moral seriousness with hope.",
+      "mechanic": "scenario_dilemma",
+      "questions": [
+        {
+          "type": "select",
+          "prompt": "According to 67:2, what does the test of death and life seek to reveal?",
+          "options": [
+            "Who acquires the most worldly fame",
+            "Who avoids all difficult choices",
+            "Which of you is best in conduct"
+          ],
+          "correct": 2,
+          "explanation": "Verse 67:2 states the purpose is to test 'which of you is best in conduct.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Which pair of divine attributes closes Surah al-Mulk 67:2?",
+          "options": [
+            "The All-mighty, the All-forgiving",
+            "The First and Last, the All-seeing",
+            "The All-knowing, the All-subtle"
+          ],
+          "correct": 0,
+          "explanation": "The verse ends: 'And He is the All-mighty, the All-forgiving.'"
+        },
+        {
+          "type": "select",
+          "prompt": "Why is the phrase 'best in conduct' significant for everyday choices?",
+          "options": [
+            "It values rushing through tasks to increase numbers",
+            "It emphasizes quality, sincerity, and integrity in how we act",
+            "It applies only to public speeches rather than private habits"
+          ],
+          "correct": 1,
+          "explanation": "Focusing on 'best in conduct' prioritizes ethical quality and sincerity over quantity alone."
+        }
+      ],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": [
+          "b1048ad52327c8be"
+        ],
+        "method": "script"
+      }
+    },
+    {
+      "slug": "13.4.3",
+      "tier": 13,
+      "unit": 4,
+      "title": "Tier 13 Boss Checkpoint: Steadfastness & the Soul at Peace",
+      "objective": "Synthesize Tier 13 teachings on ease in hardship, capacity, tawakkul, reconciliation, steadfastness, and excellence of conduct.",
+      "hook": "How do inner trust, patient endurance, and forgiving strength weave together into a tranquil soul?",
+      "sources": [],
+      "summary": "Across Tier 13, Surah al-Sharh, al-Baqarah, Fussilat, al-Shura, al-Fajr, and al-Mulk trace an inward path: trusting God within human capacity, answering ill with goodness, resisting greed, and striving toward a soul at peace.",
+      "mechanic": "boss_checkpoint",
+      "questions": [],
+      "status": "PREVIEW",
+      "verification": {
+        "passed": true,
+        "checkedAt": "2026-11-29",
+        "quoteHashes": []
+      }
+    }
+  ]
+}
