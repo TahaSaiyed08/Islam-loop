@@ -29,7 +29,7 @@ export function ScrollToCurrent() {
       }
       const rect = el.getBoundingClientRect();
       if (rect.bottom < 80) setDirection("up");
-      else if (rect.top > window.innerHeight - 100) setDirection("down");
+      else if (rect.top > window.innerHeight + 48) setDirection("down");
       else setDirection(null);
     };
 
@@ -73,7 +73,7 @@ export function ScrollToCurrent() {
   return (
     <div
       ref={wrapperRef}
-      className="fixed bottom-24 right-4 z-40 lg:bottom-6 lg:right-8"
+      className="pointer-events-none sticky bottom-[90px] z-40 -mt-12 flex justify-end lg:bottom-6"
     >
       <Button
         type="button"
@@ -87,7 +87,7 @@ export function ScrollToCurrent() {
           );
           el?.scrollIntoView({ behavior: "smooth", block: "center" });
         }}
-        className="animate-duo-pop size-12 rounded-2xl shadow-md"
+        className="pointer-events-auto animate-duo-pop size-12 rounded-2xl shadow-md"
       >
         <Icon aria-hidden className="size-6 stroke-[2.75] text-primary" />
       </Button>

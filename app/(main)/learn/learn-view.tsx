@@ -410,9 +410,9 @@ export function LearnView({
             );
           })
         )}
-      </FeedWrapper>
 
-      <ScrollToCurrent />
+        <ScrollToCurrent />
+      </FeedWrapper>
     </div>
   );
 }

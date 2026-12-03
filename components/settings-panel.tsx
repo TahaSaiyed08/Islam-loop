@@ -46,7 +46,7 @@ export function SettingsPanel() {
           Choose light mode, dark mode, or follow your device setting.
         </p>
         <div
-          className="mt-4 grid grid-cols-3 gap-3"
+          className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3"
           role="radiogroup"
           aria-label="Theme"
         >

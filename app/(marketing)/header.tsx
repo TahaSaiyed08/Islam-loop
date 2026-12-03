@@ -16,9 +16,9 @@ export const Header = () => {
           prefetch
           className="flex items-center gap-x-3 pl-0 sm:pl-4"
         >
-          <LogoMark className="size-10" />
+          <LogoMark className="size-10 shrink-0" />
 
-          <span className="text-2xl font-extrabold tracking-wide text-primary">
+          <span className="whitespace-nowrap text-xl font-extrabold tracking-wide text-primary sm:text-2xl">
             {SITE_NAME}
           </span>
         </Link>
